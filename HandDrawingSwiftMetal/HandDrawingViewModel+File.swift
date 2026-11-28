@@ -9,10 +9,6 @@ import Metal
 import UIKit
 
 extension HandDrawingViewModel {
-    func isOpenFile(at index: Int) -> Bool {
-        guard let item = fileList.item(index) else { return false }
-        return item.fileURL == fileURL(projectName: project.currentProjectName)
-    }
 
     /// Scans the injected Documents directory and builds the file list.
     func setupFileListFromDocumentsDirectory() async {
@@ -23,7 +19,7 @@ extension HandDrawingViewModel {
                 includingPropertiesForKeys: nil
             )
         } catch {
-            Logger.error(error)
+            Core.Logger.error(error)
             fileURLs = []
         }
 
@@ -48,7 +44,7 @@ extension HandDrawingViewModel {
                     )
                 }
             } catch {
-                Logger.error(error)
+                Core.Logger.error(error)
                 return nil
             }
         }
@@ -72,8 +68,6 @@ extension HandDrawingViewModel {
         try apply(loaded, projectName: zipFileURL.baseName)
 
         try await onCanvasUpdate?()
-
-        showToast(.success)
     }
 
     /// Deletes the saved file at `index` from disk and the file list.
@@ -99,8 +93,6 @@ extension HandDrawingViewModel {
         try apply(loaded, projectName: zipFileURL.baseName)
 
         try await onCanvasUpdate?()
-
-        showToast(.success)
     }
 
     /// Renames a saved file on disk and updates the file list.
@@ -155,12 +147,19 @@ extension HandDrawingViewModel {
         thumbnail: UIImage?,
         zipFileURL: URL
     ) async throws {
+        let textureLayersSnapshot = undoableTextureLayers.snapshot
+        guard !textureLayersSnapshot.layers.isEmpty else {
+            throw NSError(
+                title: String(localized: "Error"),
+                message: String(localized: "Failed to save the texture layers")
+            )
+        }
         let updatedAt = Date()
 
         try await writeProject(
             content: .init(
                 thumbnail: thumbnail,
-                textureLayers: undoableTextureLayers.snapshot,
+                textureLayers: textureLayersSnapshot,
                 project: .init(project),
                 drawingTool: .init(drawingTool),
                 brushPalette: .init(brushPalette),
@@ -173,8 +172,6 @@ extension HandDrawingViewModel {
         project.update(updatedAt: updatedAt)
         upsertFile(thumbnail: thumbnail)
         fileList.sortItems()
-
-        showToast(.success)
     }
 
     func upsertFile(thumbnail: UIImage?) {
