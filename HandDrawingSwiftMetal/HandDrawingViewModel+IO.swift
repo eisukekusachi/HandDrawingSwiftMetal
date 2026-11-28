@@ -2,10 +2,11 @@
 //  Created by Eisuke Kusachi
 //
 
+import CanvasView
+import Combine
 import Core
 import FileView
 import Metal
-import TextureLayerView
 import UIKit
 
 extension HandDrawingViewModel {
@@ -125,17 +126,33 @@ extension HandDrawingViewModel {
             return ProjectContent(
                 thumbnail: nil,
                 textureLayers: newTextureLayers,
-                project: try .init(in: temporaryDirectoryURL),
-                drawingTool: try? .init(in: temporaryDirectoryURL),
-                brushPalette: try? .init(in: temporaryDirectoryURL),
-                eraserPalette: try? .init(in: temporaryDirectoryURL)
+                project: try ProjectSnapshot(in: temporaryDirectoryURL),
+                drawingTool: try? DrawingToolSnapshot(in: temporaryDirectoryURL),
+                brushPalette: try? BrushPaletteSnapshot(in: temporaryDirectoryURL),
+                eraserPalette: try? EraserPaletteSnapshot(in: temporaryDirectoryURL)
             )
         }
+    }
+
+    /// Clears the open canvas in memory and refreshes list metadata (no zip write until save).
+    func clearCanvas(
+        device: MTLDevice,
+        commandQueue: MTLCommandQueue
+    ) async throws {
+        try await makeBlankCanvas(
+            device: device,
+            commandQueue: commandQueue
+        )
+
+        project.update(updatedAt: Date())
+        upsertFile(thumbnail: nil)
+        fileList.sortItems()
+
+        try await onCanvasUpdate?()
     }
 }
 
 private extension HandDrawingViewModel {
-
     func saveBlankProject(
         to zipFileURL: URL,
         device: MTLDevice,
