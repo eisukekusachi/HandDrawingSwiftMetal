@@ -11,6 +11,7 @@ import Testing
 
 @testable import HandDrawingSwiftMetal
 
+@Suite(.serialized)
 @MainActor
 struct HandDrawingViewModelFileTests {
 

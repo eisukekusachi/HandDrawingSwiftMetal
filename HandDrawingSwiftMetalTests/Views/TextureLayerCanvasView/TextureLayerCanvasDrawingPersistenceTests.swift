@@ -9,6 +9,7 @@ import Testing
 import TextureLayerView
 @testable import HandDrawingSwiftMetal
 
+@Suite(.serialized)
 @MainActor
 struct TextureLayerCanvasDrawingPersistenceTests {
 
@@ -73,12 +74,9 @@ struct TextureLayerCanvasDrawingPersistenceTests {
         )
         #expect(subject.activeLayerId == layerId)
 
-        // Debounce (0.25s) plus Metal readback; allow extra time on slow CI runners.
-        try await Task.sleep(nanoseconds: 3_000_000_000)
+        #expect(try await TestUtils.waitUntil { subject.activeLayerId == nil })
 
         #expect(savedLayerIds == [layerId])
-        // Cleared after saveLayerData succeeds.
-        #expect(subject.activeLayerId == nil)
     }
 
     @Test
@@ -106,10 +104,8 @@ struct TextureLayerCanvasDrawingPersistenceTests {
             commandQueue: commandQueue
         )
 
-        try await Task.sleep(nanoseconds: 3_000_000_000)
+        #expect(try await TestUtils.waitUntil { subject.activeLayerId == nil })
 
-        // Cleared after a failed attempt so layer actions are not left blocked (data may still be only on GPU).
-        #expect(subject.activeLayerId == nil)
         try subject.throwIfUnsavedDrawing()
     }
 }

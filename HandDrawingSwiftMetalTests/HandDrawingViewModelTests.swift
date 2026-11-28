@@ -12,6 +12,7 @@ import TextureLayerView
 
 @testable import HandDrawingSwiftMetal
 
+@Suite(.serialized)
 @MainActor
 struct HandDrawingViewModelTests {
 
