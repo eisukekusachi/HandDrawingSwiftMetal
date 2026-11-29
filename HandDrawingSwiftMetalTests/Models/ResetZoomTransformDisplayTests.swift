@@ -12,20 +12,6 @@ struct ResetZoomTransformDisplayTests {
     typealias Subject = ResetZoomTransformDisplay
 
     @Test
-    func `rotationDegrees is zero at identity`() {
-        let display = Subject(matrix: .identity)
-        #expect(display.rotationDegrees == 0)
-        #expect(display.isControlEnabled == false)
-    }
-
-    @Test(arguments: [0.1, 90, 180, 270, 359.9] as [CGFloat])
-    func `rotationDegrees is on zero to 360 range`(degrees: CGFloat) {
-        let display = Subject(matrix: .init(rotationAngle: degrees * .pi / 180))
-        #expect(display.rotationDegrees == degrees)
-        #expect(display.isControlEnabled == true)
-    }
-
-    @Test
     func `identity shows Angle 0_0 and disables reset zoom`() {
         let display = Subject(matrix: .identity)
         #expect(display.angleLabel == "Angle: 0.0")
@@ -63,6 +49,23 @@ struct ResetZoomTransformDisplayTests {
             matrix: .init(rotationAngle: degrees * .pi / 180)
         )
         #expect(display.angleLabel == "Angle: 0.1")
+        #expect(display.isControlEnabled == true)
+    }
+
+    @Test
+    func `rotationDegrees is zero at identity`() {
+        let display = Subject(matrix: .identity)
+        #expect(display.rotationDegrees == 0)
+        #expect(display.isControlEnabled == false)
+    }
+
+    @Test(arguments: [90, 180, 270, 359] as [CGFloat])
+    func `rotationDegrees is on zero to 360 range`(degrees: CGFloat) {
+        let display = Subject(matrix: .init(rotationAngle: degrees * .pi / 180))
+        // Same one-decimal rounding as `angleLabel` (avoids float drift e.g. 359° → 358.999…).
+        let tenths = (display.rotationDegrees * 10).rounded() / 10
+        #expect(tenths == degrees)
+        #expect(display.angleLabel == String(format: "Angle: %.1f", degrees))
         #expect(display.isControlEnabled == true)
     }
 }

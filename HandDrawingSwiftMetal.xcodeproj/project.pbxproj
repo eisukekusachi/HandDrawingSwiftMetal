@@ -401,6 +401,7 @@
 				D426FC622E5C4B3000CC116D /* DrawingTools */,
 				D4F6B0052FBE120000C55A4D /* Project */,
 				D4C3A07C3069000100009F91 /* TextureLayers */,
+				D4E8C3052FA6030000469CB4 /* ResetZoomTransformDisplayTests.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -654,18 +655,9 @@
 			path = HandDrawingSwiftMetal;
 			sourceTree = "<group>";
 		};
-		D4E8C3062FA6030000469CB4 /* Extensions */ = {
-			isa = PBXGroup;
-			children = (
-				D4E8C3052FA6030000469CB4 /* ResetZoomTransformDisplayTests.swift */,
-			);
-			path = Extensions;
-			sourceTree = "<group>";
-		};
 		D4E1ECF22752388E00D4A23D /* HandDrawingSwiftMetalTests */ = {
 			isa = PBXGroup;
 			children = (
-				D4E8C3062FA6030000469CB4 /* Extensions */,
 				D402815830716E8400F25241 /* Dummy */,
 				D4E395062F95000100C55A4C /* Domain */,
 				D4F5A0652FBE0D0500C55A4D /* TestUtils */,
