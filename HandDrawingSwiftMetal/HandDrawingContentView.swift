@@ -6,8 +6,9 @@
 //
 
 import CanvasView
-import UIKit
 import Combine
+import CoreGraphics
+import UIKit
 
 final class HandDrawingContentView: UIView {
 
@@ -47,6 +48,10 @@ final class HandDrawingContentView: UIView {
 
     private var cancellables = Set<AnyCancellable>()
 
+    private var isResetTransformControlEnabled = true
+    private var isComponentsInteractionEnabled = true
+    private var resetTransformButtonWidthConstraint: NSLayoutConstraint?
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         instantiateNib()
@@ -65,6 +70,7 @@ final class HandDrawingContentView: UIView {
 
         clearCanvasButton.tintColor = .systemRed
 
+        applyResetTransformButtonLayout()
         addEvents()
     }
 
@@ -89,8 +95,31 @@ final class HandDrawingContentView: UIView {
         redoButton.isEnabled = state.isRedoEnabled
     }
 
+    func updateResetTransformButton(matrix: CGAffineTransform) {
+        let display = ResetZoomTransformDisplay(matrix: matrix)
+        isResetTransformControlEnabled = display.isControlEnabled
+        let accentColor = resetTransformButton.tintColor ?? .systemBlue
+        var configuration = resetTransformButton.configuration ?? .plain()
+        configuration.title = display.angleLabel
+        configuration.subtitle = nil
+        configuration.titleAlignment = .leading
+        configuration.contentInsets = .zero
+        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { container in
+            var container = container
+            container.font = UIFont.preferredFont(forTextStyle: .body)
+            return container
+        }
+        configuration.baseForegroundColor =
+            isResetTransformControlEnabled ? accentColor : .disabledControlLabel
+        resetTransformButton.configuration = configuration
+        resetTransformButton.isEnabled = true
+        applyResetTransformButtonLayout()
+        applyResetTransformButtonInteraction()
+    }
+
     func enableComponentsInteraction(_ isUserInteractionEnabled: Bool) {
-        resetTransformButton.isUserInteractionEnabled = isUserInteractionEnabled
+        isComponentsInteractionEnabled = isUserInteractionEnabled
+        applyResetTransformButtonInteraction()
         saveButton.isUserInteractionEnabled = isUserInteractionEnabled
         loadButton.isUserInteractionEnabled = isUserInteractionEnabled
 
@@ -112,6 +141,25 @@ final class HandDrawingContentView: UIView {
 }
 
 private extension HandDrawingContentView {
+    func applyResetTransformButtonLayout() {
+        resetTransformButton.titleLabel?.numberOfLines = 1
+        resetTransformButton.contentHorizontalAlignment = .leading
+        let width = ResetZoomTransformDisplay.angleLabelLayoutWidth
+        if let constraint = resetTransformButtonWidthConstraint {
+            constraint.constant = width
+        } else {
+            let constraint = resetTransformButton.widthAnchor.constraint(equalToConstant: width)
+            constraint.priority = .required
+            constraint.isActive = true
+            resetTransformButtonWidthConstraint = constraint
+        }
+    }
+
+    func applyResetTransformButtonInteraction() {
+        resetTransformButton.isUserInteractionEnabled =
+            isComponentsInteractionEnabled && isResetTransformControlEnabled
+    }
+
     func addEvents() {
         resetTransformButton.addAction(.init { [weak self] _ in
             self?.tapResetTransforming?()

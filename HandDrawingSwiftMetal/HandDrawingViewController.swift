@@ -221,6 +221,13 @@ extension HandDrawingViewController {
     }
 
     func bindData() {
+        canvasView.canvasTransform
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] matrix in
+                self?.contentView.updateResetTransformButton(matrix: matrix)
+            }
+            .store(in: &cancellables)
+
         Publishers.CombineLatest(
             canvasView.strokeLifecyclePhase.map(\.isActive),
             canvasView.transformLifecyclePhase.map(\.isActive)

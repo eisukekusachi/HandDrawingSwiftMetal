@@ -39,7 +39,7 @@
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IVg-Dj-hIn">
                     <rect key="frame" x="16.000000000000007" y="117.99999999999999" width="113.66666666666669" height="34.333333333333329"/>
                     <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Reset zoom"/>
+                    <buttonConfiguration key="configuration" style="plain" title="Angle: 0.0"/>
                 </button>
                 <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="P50-DK-emi">
                     <rect key="frame" x="175.66666666666663" y="117.99999999999999" width="201.33333333333337" height="34.333333333333329"/>
