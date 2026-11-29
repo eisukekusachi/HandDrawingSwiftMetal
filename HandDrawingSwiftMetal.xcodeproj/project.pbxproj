@@ -14,6 +14,9 @@
 		D4168DAB2E594E84007F7904 /* BrushPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4168DAA2E594E84007F7904 /* BrushPalette.swift */; };
 		D4168DAD2E594E9A007F7904 /* EraserPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4168DAC2E594E9A007F7904 /* EraserPalette.swift */; };
 		D4168DB02E594EE0007F7904 /* UIColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4168DAF2E594EE0007F7904 /* UIColorExtensions.swift */; };
+		D4E8C3012FA6030000469CB4 /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E8C3002FA6030000469CB4 /* ColorExtensions.swift */; };
+		D4E8C3022FA6030000469CB4 /* ResetZoomTransformDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E8C3042FA6030000469CB4 /* ResetZoomTransformDisplay.swift */; };
+		D4E8C3032FA6030000469CB4 /* ResetZoomTransformDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E8C3052FA6030000469CB4 /* ResetZoomTransformDisplayTests.swift */; };
 		D41C72192E6C47E200D524DE /* CoreDataBrushPaletteStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41C72182E6C47E200D524DE /* CoreDataBrushPaletteStorage.swift */; };
 		D41C721B2E6C73C300D524DE /* CoreDataEraserPaletteStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41C721A2E6C73C300D524DE /* CoreDataEraserPaletteStorage.swift */; };
 		D41CACE52B9C023900B8C7C5 /* UIViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41CACE42B9C023900B8C7C5 /* UIViewExtensions.swift */; };
@@ -153,6 +156,9 @@
 		D4168DAA2E594E84007F7904 /* BrushPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrushPalette.swift; sourceTree = "<group>"; };
 		D4168DAC2E594E9A007F7904 /* EraserPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraserPalette.swift; sourceTree = "<group>"; };
 		D4168DAF2E594EE0007F7904 /* UIColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIColorExtensions.swift; sourceTree = "<group>"; };
+		D4E8C3002FA6030000469CB4 /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
+		D4E8C3042FA6030000469CB4 /* ResetZoomTransformDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetZoomTransformDisplay.swift; sourceTree = "<group>"; };
+		D4E8C3052FA6030000469CB4 /* ResetZoomTransformDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetZoomTransformDisplayTests.swift; sourceTree = "<group>"; };
 		D41C72182E6C47E200D524DE /* CoreDataBrushPaletteStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataBrushPaletteStorage.swift; sourceTree = "<group>"; };
 		D41C721A2E6C73C300D524DE /* CoreDataEraserPaletteStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataEraserPaletteStorage.swift; sourceTree = "<group>"; };
 		D41CACE42B9C023900B8C7C5 /* UIViewExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIViewExtensions.swift; sourceTree = "<group>"; };
@@ -416,6 +422,7 @@
 				D41CACE42B9C023900B8C7C5 /* UIViewExtensions.swift */,
 				D49833F82E4A028200B6E89D /* UIStackViewExtensions.swift */,
 				D4168DAF2E594EE0007F7904 /* UIColorExtensions.swift */,
+				D4E8C3002FA6030000469CB4 /* ColorExtensions.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -647,9 +654,18 @@
 			path = HandDrawingSwiftMetal;
 			sourceTree = "<group>";
 		};
+		D4E8C3062FA6030000469CB4 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				D4E8C3052FA6030000469CB4 /* ResetZoomTransformDisplayTests.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
 		D4E1ECF22752388E00D4A23D /* HandDrawingSwiftMetalTests */ = {
 			isa = PBXGroup;
 			children = (
+				D4E8C3062FA6030000469CB4 /* Extensions */,
 				D402815830716E8400F25241 /* Dummy */,
 				D4E395062F95000100C55A4C /* Domain */,
 				D4F5A0652FBE0D0500C55A4D /* TestUtils */,
@@ -742,6 +758,7 @@
 				D426FC9D2E5DD8CD00CC116D /* DrawingTools */,
 				D48CA0722F3C18D3008C6E9E /* Undo */,
 				D4C3A0503069000100009F91 /* TextureLayers */,
+				D4E8C3042FA6030000469CB4 /* ResetZoomTransformDisplay.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -950,6 +967,8 @@
 				D480E5E32FCB5B5C006ABBC2 /* HandDrawingPopupOverlayContentView.swift in Sources */,
 				D49833F92E4A028200B6E89D /* UIStackViewExtensions.swift in Sources */,
 				D4168DB02E594EE0007F7904 /* UIColorExtensions.swift in Sources */,
+				D4E8C3012FA6030000469CB4 /* ColorExtensions.swift in Sources */,
+				D4E8C3022FA6030000469CB4 /* ResetZoomTransformDisplay.swift in Sources */,
 				D4CF05002B9D4CAF00849A2C /* UIButtonExtensions.swift in Sources */,
 				D41240CA2F77BE9800B757F8 /* UndoTitleObject.swift in Sources */,
 				D41240D22F77D4B700B757F8 /* TextureLayerUndoRegister.swift in Sources */,
@@ -1028,6 +1047,7 @@
 				D4F5A0682FBE0D0500C55A4D /* HandDrawingViewModelFileTests.swift in Sources */,
 				D4F6B0032FBE120000C55A4D /* ProjectSnapshotTests.swift in Sources */,
 				D4E395052F95000100C55A4C /* DocumentsProjectFileStorageTests.swift in Sources */,
+				D4E8C3032FA6030000469CB4 /* ResetZoomTransformDisplayTests.swift in Sources */,
 				D4E1ECF42752388E00D4A23D /* HandDrawingSwiftMetalTests.swift in Sources */,
 				D426FC9B2E5C895A00CC116D /* DrawingToolTests.swift in Sources */,
 				D426FC992E5C852E00CC116D /* EraserPaletteTests.swift in Sources */,

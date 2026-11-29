@@ -30,6 +30,11 @@ open class CanvasView: UIView, CanvasUpdating {
         viewModel.transformLifecycle.phasePublisher.eraseToAnyPublisher()
     }
 
+    /// Emits the canvas transform matrix when the canvas is presented.
+    public var canvasTransform: AnyPublisher<CGAffineTransform, Never> {
+        viewModel.canvasTransformSubject.eraseToAnyPublisher()
+    }
+
     /// Emits finger and pencil stroke lifecycle
     public var strokeLifecyclePhase: AnyPublisher<StrokeLifecycle, Never> {
         viewModel.strokeLifecycle.phasePublisher.eraseToAnyPublisher()

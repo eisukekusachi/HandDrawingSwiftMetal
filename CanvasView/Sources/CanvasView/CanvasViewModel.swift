@@ -28,6 +28,9 @@ final class CanvasViewModel {
     /// Emits canvas events.
     let canvasEventSubject = PassthroughSubject<CanvasEvent, Never>()
 
+    /// Emits the canvas view transform whenever the canvas is presented.
+    let canvasTransformSubject = PassthroughSubject<CGAffineTransform, Never>()
+
     /// Owns finger and pencil stroke lifecycle transitions.
     let strokeLifecycle = StrokeLifecycleManager()
 
@@ -405,8 +408,10 @@ private extension CanvasViewModel {
 extension CanvasViewModel {
     /// Presents `canvasTexture` to the screen
     func present() {
+        let matrix = transforming.matrix
+        canvasTransformSubject.send(matrix)
         canvasRenderer.drawCanvasTextureToDisplay(
-            matrix: transforming.matrix,
+            matrix: matrix,
             canvasTexture: canvasTexture
         )
     }

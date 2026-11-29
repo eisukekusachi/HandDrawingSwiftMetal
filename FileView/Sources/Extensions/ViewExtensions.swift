@@ -1,7 +1,5 @@
 //
-//  FileView
-//
-//  Created by Eisuke Kusachi on 2026/09/01.
+//  Created by Eisuke Kusachi
 //
 
 import SwiftUI
@@ -12,14 +10,14 @@ extension View {
         modifier(OnFirstAppearModifier(action: action))
     }
 
-    /// Disables the control and shows it in gray when `isDisabled` is true.
+    /// Blocks interaction and shows a readable gray when `isDisabled` is true.
     public func grayedOutWhenDisabled(
         _ isDisabled: Bool,
         enabledColor: Color = Color.accentColor,
-        disabledColor: Color = Color.gray.opacity(0.35)
+        disabledColor: Color = Color.secondary
     ) -> some View {
-        disabled(isDisabled)
-            .foregroundStyle(isDisabled ? disabledColor : enabledColor)
+        foregroundStyle(isDisabled ? disabledColor : enabledColor)
+            .allowsHitTesting(!isDisabled)
     }
 
     /// Cancel + destructive action confirmation alert.
