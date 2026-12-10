@@ -257,7 +257,7 @@ private extension TextureLayerUndoRegister {
             )
 
         } catch {
-            Logger.error(error)
+            Core.Logger.error(error)
         }
     }
 
@@ -280,7 +280,7 @@ private extension TextureLayerUndoRegister {
                 undoRedoObject
             )
         } catch {
-            Logger.error(error)
+            Core.Logger.error(error)
         }
     }
 }

@@ -177,7 +177,7 @@ private extension UndoCoordinator {
             canvasView.updateCanvasDisplay()
 
         } catch {
-            Logger.error(error)
+            Core.Logger.error(error)
         }
     }
 
@@ -211,7 +211,7 @@ private extension UndoCoordinator {
             try? await canvasView.updateFullCanvas()
 
         } catch {
-            Logger.error(error)
+            Core.Logger.error(error)
         }
     }
 

@@ -4,6 +4,7 @@
 
 import CanvasView
 import Combine
+import Core
 import FileView
 import PaletteEditView
 import PaletteView
@@ -262,7 +263,7 @@ extension HandDrawingViewController {
                     do {
                         try await self?.undoCoordinator.registerDrawingUndoAfterCommit()
                     } catch {
-                        Logger.error(error)
+                        Core.Logger.error(error)
                     }
                 }
             }
@@ -787,7 +788,7 @@ extension HandDrawingViewController {
     }
     @objc func didFinishSavingImage(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
         if let error {
-            Logger.error(error)
+            Core.Logger.error(error)
             showAlert(error)
         } else {
             viewModel.showToast(.success)
