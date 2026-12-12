@@ -86,16 +86,14 @@ final class UndoDrawing: ObservableObject {
         else { return nil }
 
         do {
-            try await inMemoryRepository
-                .addTexture(
-                    newTexture: undoTexture,
-                    id: undoTextureId
-                )
-            try await inMemoryRepository
-                .addTexture(
-                    newTexture: redoTexture,
-                    id: redoTextureId
-                )
+            try await inMemoryRepository.addTexture(
+                newTexture: undoTexture,
+                id: undoTextureId
+            )
+            try await inMemoryRepository.addTexture(
+                newTexture: redoTexture,
+                id: redoTextureId
+            )
 
             return .init(
                 undoObject: undoObject,

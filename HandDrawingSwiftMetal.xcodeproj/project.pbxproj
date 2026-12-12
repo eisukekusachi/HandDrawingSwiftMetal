@@ -28,7 +28,8 @@
 		D426FC9B2E5C895A00CC116D /* DrawingToolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D426FC9A2E5C895A00CC116D /* DrawingToolTests.swift */; };
 		D42C64932E5AFDDF0028F8DD /* DrawingTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = D42C64922E5AFDDF0028F8DD /* DrawingTool.swift */; };
 		D43726BD2E76D0D4006E6FCD /* CoreDataDrawingToolStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43726BC2E76D0D4006E6FCD /* CoreDataDrawingToolStorage.swift */; };
-		D442BD072F937F4D00C55A4C /* UndoCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D442BD062F937F4D00C55A4C /* UndoCoordinator.swift */; };
+		D442BD072F937F4D00C55A4C /* UndoCanvasCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D442BD062F937F4D00C55A4C /* UndoCanvasCoordinator.swift */; };
+		D4B2C0062FA8030000C55A4E /* UndoRegisterPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B2C0052FA8030000C55A4E /* UndoRegisterPayload.swift */; };
 		D4B2C0022FA8030000C55A4E /* UndoCanvasTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B2C0012FA8030000C55A4E /* UndoCanvasTarget.swift */; };
 		D4B2C0042FA8030000C55A4E /* TextureLayerPersisting.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B2C0032FA8030000C55A4E /* TextureLayerPersisting.swift */; };
 		D44624652F9C546B00BE4E8A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D44624642F9C546B00BE4E8A /* Localizable.xcstrings */; };
@@ -171,7 +172,8 @@
 		D426FC9A2E5C895A00CC116D /* DrawingToolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingToolTests.swift; sourceTree = "<group>"; };
 		D42C64922E5AFDDF0028F8DD /* DrawingTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingTool.swift; sourceTree = "<group>"; };
 		D43726BC2E76D0D4006E6FCD /* CoreDataDrawingToolStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataDrawingToolStorage.swift; sourceTree = "<group>"; };
-		D442BD062F937F4D00C55A4C /* UndoCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoCoordinator.swift; sourceTree = "<group>"; };
+		D442BD062F937F4D00C55A4C /* UndoCanvasCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoCanvasCoordinator.swift; sourceTree = "<group>"; };
+		D4B2C0052FA8030000C55A4E /* UndoRegisterPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoRegisterPayload.swift; sourceTree = "<group>"; };
 		D4B2C0012FA8030000C55A4E /* UndoCanvasTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoCanvasTarget.swift; sourceTree = "<group>"; };
 		D4B2C0032FA8030000C55A4E /* TextureLayerPersisting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayerPersisting.swift; sourceTree = "<group>"; };
 		D44624642F9C546B00BE4E8A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -473,6 +475,7 @@
 				D48CA06E2F3C18D3008C6E9E /* UndoRedoButtonState.swift */,
 				D48CA06F2F3C18D3008C6E9E /* UndoRedoObjectPair.swift */,
 				D48CA0702F3C18D3008C6E9E /* UndoTextureId.swift */,
+				D4B2C0052FA8030000C55A4E /* UndoRegisterPayload.swift */,
 			);
 			path = Undo;
 			sourceTree = "<group>";
@@ -729,7 +732,7 @@
 			isa = PBXGroup;
 			children = (
 				D4E396052F96000100C55A4C /* InMemoryTextureRepository.swift */,
-				D442BD062F937F4D00C55A4C /* UndoCoordinator.swift */,
+				D442BD062F937F4D00C55A4C /* UndoCanvasCoordinator.swift */,
 				D4B2C0012FA8030000C55A4E /* UndoCanvasTarget.swift */,
 				D48CA0712F3C18D3008C6E9E /* UndoDrawing.swift */,
 			);
@@ -973,7 +976,8 @@
 				D4B7E20A2F0C100300C55A4E /* EraserVerticalDiameterSlider.swift in Sources */,
 				D49C69232F23A64200B66608 /* CoreDataProjectStorage.swift in Sources */,
 				D4ACE9A42BA8587B0077C888 /* DialogPresenter.swift in Sources */,
-				D442BD072F937F4D00C55A4C /* UndoCoordinator.swift in Sources */,
+				D442BD072F937F4D00C55A4C /* UndoCanvasCoordinator.swift in Sources */,
+				D4B2C0062FA8030000C55A4E /* UndoRegisterPayload.swift in Sources */,
 				D4B2C0022FA8030000C55A4E /* UndoCanvasTarget.swift in Sources */,
 				D4B2C0042FA8030000C55A4E /* TextureLayerPersisting.swift in Sources */,
 				D41CACE52B9C023900B8C7C5 /* UIViewExtensions.swift in Sources */,

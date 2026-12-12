@@ -90,7 +90,9 @@ class HandDrawingViewController: UIViewController {
             inMemoryRepository: viewModel.dependencies.inMemoryTextureRepository,
             textureRepository: viewModel.dependencies.localTextureFileRepository,
             onRegisterUndo: { [weak self] undoObjectPair in
-                self?.undoCoordinator.registerUndo(undoObjectPair)
+                Task {
+                    await self?.undoCanvasCoordinator.registerUndo(.init(pair: undoObjectPair))
+                }
             },
             showError: { [weak self] error in
                 self?.viewModel.showError(error)
@@ -98,9 +100,9 @@ class HandDrawingViewController: UIViewController {
         )
     }()
 
-    private lazy var undoCoordinator: UndoCoordinator = {
+    private lazy var undoCanvasCoordinator: UndoCanvasCoordinator = {
         .init(
-            canvasView: canvasView,
+            undoCanvasTarget: canvasView,
             textureLayersState: viewModel.undoableTextureLayers,
             inMemoryTextureRepository: viewModel.dependencies.inMemoryTextureRepository
         )
@@ -198,10 +200,10 @@ class HandDrawingViewController: UIViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        // Set the undo limit
-        canvasView.undoManager?.levelsOfUndo = configuration.undoCount
-
-        undoCoordinator.setUndoManager(canvasView.undoManager)
+        undoCanvasCoordinator.attachUndoManagerIfNeeded(
+            undoCount: configuration.undoCount,
+            canvasUndoManager: canvasView.undoManager
+        )
     }
 
     override func viewDidLayoutSubviews() {
@@ -215,10 +217,7 @@ extension HandDrawingViewController {
     func initializeCanvas(_ textureSize: CGSize) async throws {
         try await canvasView.initializeCanvas(textureSize)
 
-        // Initialize the textures used for Undo
-        await undoCoordinator.initializeDrawingUndoTextures(
-            textureSize
-        )
+        await undoCanvasCoordinator.resetAll(with: textureSize)
     }
 
     func bindData() {
@@ -250,7 +249,7 @@ extension HandDrawingViewController {
             .sink { [weak self] previous, current in
                 if previous == .idle, current == .drawing {
                     Task {
-                        await self?.undoCoordinator.setUndoDrawingBeforeStroke()
+                        await self?.undoCanvasCoordinator.prepareRegisteringDrawingUndo()
                     }
                 }
             }
@@ -261,7 +260,7 @@ extension HandDrawingViewController {
             .sink { [weak self] in
                 Task {
                     do {
-                        try await self?.undoCoordinator.registerDrawingUndoAfterCommit()
+                        try await self?.undoCanvasCoordinator.registerDrawingUndoAfterCommit()
                     } catch {
                         Core.Logger.error(error)
                     }
@@ -422,10 +421,10 @@ extension HandDrawingViewController {
             }
             .store(in: &cancellables)
 
-        undoCoordinator.didChangeUndoState
+        undoCanvasCoordinator.didChangeUndoState
             .sink { [weak self] in
                 guard
-                    let undoManager = self?.undoCoordinator.undoManager
+                    let undoManager = self?.undoCanvasCoordinator.undoManager
                 else { return }
                 self?.contentView.setUndoRedoButtonState(
                     .init(undoManager)
@@ -475,10 +474,10 @@ extension HandDrawingViewController {
             self.updatePalettePopupOnToolSwitch(wasVisible: wasPaletteEditPopupVisible)
         }
         contentView.tapUndoButton = { [weak self] in
-            self?.undoCoordinator.undo()
+            self?.undoCanvasCoordinator.undo()
         }
         contentView.tapRedoButton = { [weak self] in
-            self?.undoCoordinator.redo()
+            self?.undoCanvasCoordinator.redo()
         }
 
     }
