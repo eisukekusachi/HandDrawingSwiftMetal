@@ -143,17 +143,3 @@ struct TextureLayersStateTests {
         }
     }
 }
-
-@MainActor
-final class TextureLayerCanvasUpdatingStub: TextureLayerCanvasUpdating {
-
-    var unsavedDrawingError: (any Error)?
-
-    func throwIfUnsavedDrawing() throws {
-        if let unsavedDrawingError { throw unsavedDrawingError }
-    }
-
-    func updateFullCanvas() async throws {}
-
-    func updateCanvasDisplay() {}
-}
