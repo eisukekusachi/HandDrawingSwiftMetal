@@ -87,11 +87,10 @@ class HandDrawingViewController: UIViewController {
     private lazy var textureLayerUndoRegister: TextureLayerUndoRegister = {
         .init(
             device: sharedDevice,
-            inMemoryRepository: viewModel.dependencies.inMemoryTextureRepository,
             textureRepository: viewModel.dependencies.localTextureFileRepository,
-            onRegisterUndo: { [weak self] undoObjectPair in
+            onRegisterUndo: { [weak self] payload in
                 Task {
-                    await self?.undoCanvasCoordinator.registerUndo(.init(pair: undoObjectPair))
+                    await self?.undoCanvasCoordinator.registerUndo(payload)
                 }
             },
             showError: { [weak self] error in
