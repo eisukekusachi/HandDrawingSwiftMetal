@@ -7,11 +7,7 @@ import Core
 import MetalKit
 import TextureLayerView
 
-/// Registers undo for texture-layer operations on `TextureLayersState`.
-///
-/// Builds `UndoRegisterPayload` (an `UndoRedoObjectPair`, and optionally `TextureWithId` for `addLayer` / `removeLayer`
-/// using on-disk layer files as the source) and delivers it via `onRegisterUndo`. `UndoCanvasCoordinator` performs
-/// in-memory storage and `UndoManager` registration.
+/// Registers undo for texture-layer operations.
 @MainActor
 final class TextureLayerUndoRegister {
 

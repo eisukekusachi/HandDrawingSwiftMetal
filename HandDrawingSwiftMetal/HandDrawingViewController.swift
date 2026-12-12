@@ -148,7 +148,9 @@ class HandDrawingViewController: UIViewController {
             canvasView: canvasView,
             onCanvasUpdate: { [weak self] in
                 guard let self else { return }
-                try await self.initializeCanvas(self.viewModel.textureSize)
+                let textureSize = self.viewModel.undoableTextureLayers.textureSize
+                try await self.canvasView.initializeCanvas(textureSize)
+                await self.undoCanvasCoordinator.resetAll(with: textureSize)
                 await self.viewModel.updateThumbnails(device: self.sharedDevice)
                 self.updateDrawingComponents()
             }
@@ -174,7 +176,12 @@ class HandDrawingViewController: UIViewController {
                     commandQueue: canvasView.sharedCommandQueue
                 )
 
-                try await initializeCanvas(textureSize)
+                try await canvasView.initializeCanvas(textureSize)
+                undoCanvasCoordinator.attachUndoManagerIfNeeded(
+                    undoCount: configuration.undoCount,
+                    canvasUndoManager: canvasView.undoManager
+                )
+                await undoCanvasCoordinator.resetAll(with: textureSize)
 
                 // Initialize the textures in DrawingRenderer
                 for renderer in drawingRenderers.values {
@@ -212,12 +219,6 @@ class HandDrawingViewController: UIViewController {
 }
 
 extension HandDrawingViewController {
-
-    func initializeCanvas(_ textureSize: CGSize) async throws {
-        try await canvasView.initializeCanvas(textureSize)
-
-        await undoCanvasCoordinator.resetAll(with: textureSize)
-    }
 
     func bindData() {
         canvasView.canvasTransform
@@ -262,6 +263,7 @@ extension HandDrawingViewController {
                         try await self?.undoCanvasCoordinator.registerDrawingUndoAfterCommit()
                     } catch {
                         Core.Logger.error(error)
+                        self?.viewModel.showError(error)
                     }
                 }
             }
@@ -422,12 +424,13 @@ extension HandDrawingViewController {
 
         undoCanvasCoordinator.didChangeUndoState
             .sink { [weak self] in
-                guard
-                    let undoManager = self?.undoCanvasCoordinator.undoManager
-                else { return }
-                self?.contentView.setUndoRedoButtonState(
-                    .init(undoManager)
-                )
+                guard let self else { return }
+                DispatchQueue.main.async {
+                    guard let undoManager = self.undoCanvasCoordinator.undoManager else { return }
+                    self.contentView.setUndoRedoButtonState(
+                        .init(undoManager)
+                    )
+                }
             }
             .store(in: &cancellables)
     }

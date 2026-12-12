@@ -122,6 +122,7 @@
 		D4E399012F96000200C55A4C /* TextureLayerCanvasUpdatingStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E399112F96000200C55A4C /* TextureLayerCanvasUpdatingStub.swift */; };
 		D4E399021F96000200C55A4C /* UndoCanvasTargetStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E399122F96000200C55A4C /* UndoCanvasTargetStub.swift */; };
 		D4E399031F96000200C55A4C /* UndoCanvasCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E399132F96000200C55A4C /* UndoCanvasCoordinatorTests.swift */; };
+		D4E399052F96000300C55A4C /* UndoRedoObjectPairTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E399152F96000300C55A4C /* UndoRedoObjectPairTests.swift */; };
 		D4F0BF062E38F79600C3E441 /* CanvasView in Frameworks */ = {isa = PBXBuildFile; productRef = D4F0BF052E38F79600C3E441 /* CanvasView */; };
 		D4F1A0012FBE010100C55A4D /* HandDrawingViewController+FileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F1A0002FBE010100C55A4D /* HandDrawingViewController+FileView.swift */; };
 		D4F1A0052FBE010200C55A4D /* HandDrawingViewModel+File.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F1A0042FBE010200C55A4D /* HandDrawingViewModel+File.swift */; };
@@ -273,6 +274,7 @@
 		D4E399112F96000200C55A4C /* TextureLayerCanvasUpdatingStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayerCanvasUpdatingStub.swift; sourceTree = "<group>"; };
 		D4E399122F96000200C55A4C /* UndoCanvasTargetStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoCanvasTargetStub.swift; sourceTree = "<group>"; };
 		D4E399132F96000200C55A4C /* UndoCanvasCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoCanvasCoordinatorTests.swift; sourceTree = "<group>"; };
+		D4E399152F96000300C55A4C /* UndoRedoObjectPairTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoRedoObjectPairTests.swift; sourceTree = "<group>"; };
 		D4F0BF042E38F78900C3E441 /* CanvasView */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = CanvasView; sourceTree = "<group>"; };
 		D4F1A0002FBE010100C55A4D /* HandDrawingViewController+FileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HandDrawingViewController+FileView.swift"; sourceTree = "<group>"; };
 		D4F1A0042FBE010200C55A4D /* HandDrawingViewModel+File.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HandDrawingViewModel+File.swift"; sourceTree = "<group>"; };
@@ -411,6 +413,7 @@
 			isa = PBXGroup;
 			children = (
 				D426FC622E5C4B3000CC116D /* DrawingTools */,
+				D4E399142F96000300C55A4C /* Undo */,
 				D4F6B0052FBE120000C55A4D /* Project */,
 				D4C3A07C3069000100009F91 /* TextureLayers */,
 				D4E8C3052FA6030000469CB4 /* ResetZoomTransformDisplayTests.swift */,
@@ -561,6 +564,14 @@
 				D4C3A0863069000100009F91 /* TextureLayers */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		D4E399142F96000300C55A4C /* Undo */ = {
+			isa = PBXGroup;
+			children = (
+				D4E399152F96000300C55A4C /* UndoRedoObjectPairTests.swift */,
+			);
+			path = Undo;
 			sourceTree = "<group>";
 		};
 		D4C3A0863069000100009F91 /* TextureLayers */ = {
@@ -1062,6 +1073,7 @@
 				D4E399012F96000200C55A4C /* TextureLayerCanvasUpdatingStub.swift in Sources */,
 				D4E399021F96000200C55A4C /* UndoCanvasTargetStub.swift in Sources */,
 				D4E399031F96000200C55A4C /* UndoCanvasCoordinatorTests.swift in Sources */,
+				D4E399052F96000300C55A4C /* UndoRedoObjectPairTests.swift in Sources */,
 				D4F5A0622FBE0D0500C55A4D /* TestUtils.swift in Sources */,
 				D4F5A0642FBE0D0500C55A4D /* HandDrawingViewModelTests.swift in Sources */,
 				D4F5A0682FBE0D0500C55A4D /* HandDrawingViewModelFileTests.swift in Sources */,
