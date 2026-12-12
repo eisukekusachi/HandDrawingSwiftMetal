@@ -10,7 +10,7 @@ import UIKit
 
 @preconcurrency import MetalKit
 
-open class CanvasView: UIView, CanvasUpdating {
+open class CanvasView: UIView, CanvasUpdating, CurrentTextureEditing {
 
     public var thumbnail: UIImage? {
         canvasTexture?.uiImage?.resizeWithAspectRatio(
