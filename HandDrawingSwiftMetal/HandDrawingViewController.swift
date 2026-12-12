@@ -145,7 +145,15 @@ class HandDrawingViewController: UIViewController {
             device: sharedDevice,
             commandQueue: canvasView.sharedCommandQueue,
             undoRegister: textureLayerUndoRegister,
-            canvasView: canvasView
+            canvasView: canvasView,
+            onCanvasUpdate: { [weak self] in
+                guard let self else { return }
+                let textureSize = self.viewModel.undoableTextureLayers.textureSize
+                try await self.canvasView.initializeCanvas(textureSize)
+                await self.undoCanvasCoordinator.resetAll(with: textureSize)
+                await self.viewModel.updateThumbnails(device: self.sharedDevice)
+                self.updateDrawingComponents()
+            }
         )
         layoutViews()
 
@@ -213,15 +221,6 @@ class HandDrawingViewController: UIViewController {
 extension HandDrawingViewController {
 
     func bindData() {
-        viewModel.setOnCanvasUpdate { [weak self] in
-            guard let self else { return }
-            let textureSize = self.viewModel.undoableTextureLayers.textureSize
-            try await self.canvasView.initializeCanvas(textureSize)
-            await self.undoCanvasCoordinator.resetAll(with: textureSize)
-            await self.viewModel.updateThumbnails(device: self.sharedDevice)
-            self.updateDrawingComponents()
-        }
-
         canvasView.canvasTransform
             .receive(on: DispatchQueue.main)
             .sink { [weak self] matrix in
