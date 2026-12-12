@@ -1,9 +1,11 @@
 //
-//  Created by Eisuke Kusachi
+//  UndoAdditionObject.swift
+//  HandDrawingSwiftMetal
+//
+//  Created by Eisuke Kusachi on 2025/06/26.
 //
 
 import Combine
-import Foundation
 import TextureLayerView
 
 /// An undo object for adding a texture layer

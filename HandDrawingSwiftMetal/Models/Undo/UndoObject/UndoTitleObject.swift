@@ -1,5 +1,8 @@
 //
-//  Created by Eisuke Kusachi
+//  UndoTitleObject.swift
+//  HandDrawingSwiftMetal
+//
+//  Created by Eisuke Kusachi on 2026/03/28.
 //
 
 import Combine

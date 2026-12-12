@@ -1,9 +1,11 @@
 //
-//  Created by Eisuke Kusachi
+//  UndoObjectProtocol.swift
+//  HandDrawingSwiftMetal
+//
+//  Created by Eisuke Kusachi on 2025/05/19.
 //
 
 import Combine
-import Foundation
 import TextureLayerView
 
 /// An undo object for drawing

@@ -1,5 +1,8 @@
 //
-//  Created by Eisuke Kusachi
+//  UndoVisibilityObject.swift
+//  HandDrawingSwiftMetal
+//
+//  Created by Eisuke Kusachi on 2025/12/21.
 //
 
 import Combine
