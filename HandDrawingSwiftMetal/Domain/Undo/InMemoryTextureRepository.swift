@@ -5,10 +5,8 @@
 import Core
 import MetalKit
 
-/// In-memory GPU textures for undo
+/// In-memory GPU textures.
 extension InMemoryTextureRepository {
-
-    /// App-wide instance of that cache.
     @MainActor
     public static let shared: MTLTextureRepositoryProtocol = InMemoryTextureRepository(
         textures: [:]

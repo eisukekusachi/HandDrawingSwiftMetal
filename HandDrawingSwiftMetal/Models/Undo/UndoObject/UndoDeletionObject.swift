@@ -1,11 +1,9 @@
 //
-//  UndoDeletionObject.swift
-//  HandDrawingSwiftMetal
-//
-//  Created by Eisuke Kusachi on 2025/06/26.
+//  Created by Eisuke Kusachi
 //
 
 import Combine
+import Foundation
 import TextureLayerView
 
 /// An undo object for removing a texture layer

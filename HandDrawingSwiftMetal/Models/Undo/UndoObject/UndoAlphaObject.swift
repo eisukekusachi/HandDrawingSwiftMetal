@@ -1,11 +1,9 @@
 //
-//  UndoAlphaObject.swift
-//  HandDrawingSwiftMetal
-//
-//  Created by Eisuke Kusachi on 2025/06/28.
+//  Created by Eisuke Kusachi
 //
 
 import Combine
+import Foundation
 import TextureLayerView
 
 /// An undo object for updating a texture layer

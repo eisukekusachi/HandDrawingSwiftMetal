@@ -1,8 +1,5 @@
 //
-//  UndoRedoObjectPair.swift
-//  HandDrawingSwiftMetal
-//
-//  Created by Eisuke Kusachi on 2024/12/31.
+//  Created by Eisuke Kusachi
 //
 
 import Foundation
