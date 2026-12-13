@@ -74,7 +74,7 @@ final class HandDrawingViewModel: ObservableObject {
 
     let dependencies: HandDrawingViewDependencies
 
-    /// Updates the canvas and drawing components.
+    /// Updates the canvas and drawing components after project state changes.
     private(set) var onCanvasUpdate: (@MainActor () async throws -> Void)?
 
     private var cancellables = Set<AnyCancellable>()
@@ -102,11 +102,8 @@ final class HandDrawingViewModel: ObservableObject {
         device: MTLDevice,
         commandQueue: MTLCommandQueue,
         undoRegister: TextureLayerUndoRegister,
-        canvasView: TextureLayerCanvasView,
-        onCanvasUpdate: @escaping @MainActor () async throws -> Void
+        canvasView: TextureLayerCanvasView
     ) {
-        self.onCanvasUpdate = onCanvasUpdate
-
         undoableTextureLayers.setup(
             device: device,
             commandQueue: commandQueue,
@@ -115,6 +112,10 @@ final class HandDrawingViewModel: ObservableObject {
         undoableTextureLayers.setUndo(undoRegister: undoRegister)
 
         fetchDataFromCoreDataIfAvailable()
+    }
+
+    func setOnCanvasUpdate(_ handler: @escaping @MainActor () async throws -> Void) {
+        onCanvasUpdate = handler
     }
 
     // MARK: - File view actions

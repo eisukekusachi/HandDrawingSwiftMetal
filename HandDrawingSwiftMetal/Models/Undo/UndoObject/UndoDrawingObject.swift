@@ -6,12 +6,13 @@
 //
 
 import Combine
+import Core
 import TextureLayerView
 
 /// An undo object for drawing
 final class UndoDrawingObject: UndoObject {
 
-    let undoTextureId: UndoTextureId? = UndoTextureId()
+    let undoTextureId: TextureId? = TextureId()
 
     let textureLayer: TextureLayerModel
 

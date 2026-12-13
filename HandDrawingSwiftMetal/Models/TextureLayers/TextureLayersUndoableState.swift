@@ -17,10 +17,8 @@ final class TextureLayersUndoableState: TextureLayersState {
 
     override func addLayer() async throws {
         guard let undoRegister else {
-            throw NSError(
-                title: String(localized: "Error"),
-                message: String(localized: "Undo is not set")
-            )
+            try await super.addLayer()
+            return
         }
         let count = layerModels.count
         try await super.addLayer()
@@ -30,10 +28,7 @@ final class TextureLayersUndoableState: TextureLayersState {
 
     override func removeLayer(id: LayerId) async throws -> Bool {
         guard let undoRegister else {
-            throw NSError(
-                title: String(localized: "Error"),
-                message: String(localized: "Undo is not set")
-            )
+            return try await super.removeLayer(id: id)
         }
         return try await undoRegister.removeLayer(in: self, id: id) {
             try await super.removeLayer(id: id)
@@ -42,10 +37,8 @@ final class TextureLayersUndoableState: TextureLayersState {
 
     override func renameLayer(id: LayerId, title: String) throws {
         guard let undoRegister else {
-            throw NSError(
-                title: String(localized: "Error"),
-                message: String(localized: "Undo is not set")
-            )
+            try super.renameLayer(id: id, title: title)
+            return
         }
         try undoRegister.renameLayer(in: self, id: id, title: title) {
             try super.renameLayer(id: id, title: title)
@@ -54,10 +47,8 @@ final class TextureLayersUndoableState: TextureLayersState {
 
     override func moveLayers(from source: IndexSet, to destination: Int) async throws {
         guard let undoRegister else {
-            throw NSError(
-                title: String(localized: "Error"),
-                message: String(localized: "Undo is not set")
-            )
+            try await super.moveLayers(from: source, to: destination)
+            return
         }
         try await undoRegister.moveLayer(in: self, source: source, destination: destination) {
             try await super.moveLayers(from: source, to: destination)
@@ -66,10 +57,8 @@ final class TextureLayersUndoableState: TextureLayersState {
 
     override func selectLayer(id: LayerId) async throws {
         guard let undoRegister else {
-            throw NSError(
-                title: String(localized: "Error"),
-                message: String(localized: "Undo is not set")
-            )
+            try await super.selectLayer(id: id)
+            return
         }
         try await undoRegister.selectLayer(in: self, id: id) {
             try await super.selectLayer(id: id)
@@ -78,10 +67,8 @@ final class TextureLayersUndoableState: TextureLayersState {
 
     override func setVisibility(id: LayerId, isVisible: Bool) async throws {
         guard let undoRegister else {
-            throw NSError(
-                title: String(localized: "Error"),
-                message: String(localized: "Undo is not set")
-            )
+            try await super.setVisibility(id: id, isVisible: isVisible)
+            return
         }
         try await undoRegister.changeVisibility(in: self, id: id, isVisible: isVisible) {
             try await super.setVisibility(id: id, isVisible: isVisible)

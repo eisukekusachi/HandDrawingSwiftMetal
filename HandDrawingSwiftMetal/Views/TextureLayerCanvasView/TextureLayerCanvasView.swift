@@ -9,7 +9,7 @@ import TextureLayerView
 
 @preconcurrency import MetalKit
 
-@objc public final class TextureLayerCanvasView: CanvasView, TextureLayerCanvasUpdating {
+@objc public final class TextureLayerCanvasView: CanvasView, UndoCanvasTarget {
 
     /// Persists the in-progress drawing on `currentTexture` to Storage.
     private let drawingPersistence: TextureLayerCanvasDrawingPersistence

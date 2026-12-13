@@ -6,13 +6,14 @@
 //
 
 import Combine
+import Core
 import TextureLayerView
 
 /// An undo object for removing a texture layer
 final class UndoDeletionObject: UndoObject {
 
     /// Not used
-    let undoTextureId: UndoTextureId? = UndoTextureId()
+    let undoTextureId: TextureId? = TextureId()
 
     let textureLayer: TextureLayerModel
 

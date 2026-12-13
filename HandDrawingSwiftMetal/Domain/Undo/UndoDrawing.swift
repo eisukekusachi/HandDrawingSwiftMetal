@@ -59,7 +59,7 @@ final class UndoDrawing: ObservableObject {
                 renderer: renderer
             )
         else {
-            Logger.error(String(format: String(localized: "Unable to find %@"), "undoTexture"))
+            Core.Logger.error(String(format: String(localized: "Unable to find %@"), "undoTexture"))
             return nil
         }
 
@@ -69,7 +69,7 @@ final class UndoDrawing: ObservableObject {
                 renderer: renderer
             )
         else {
-            Logger.error(String(format: String(localized: "Unable to find %@"), "redoTexture"))
+            Core.Logger.error(String(format: String(localized: "Unable to find %@"), "redoTexture"))
             return nil
         }
 
@@ -86,16 +86,14 @@ final class UndoDrawing: ObservableObject {
         else { return nil }
 
         do {
-            try await inMemoryRepository
-                .addTexture(
-                    newTexture: undoTexture,
-                    id: undoTextureId
-                )
-            try await inMemoryRepository
-                .addTexture(
-                    newTexture: redoTexture,
-                    id: redoTextureId
-                )
+            try await inMemoryRepository.addTexture(
+                newTexture: undoTexture,
+                id: undoTextureId
+            )
+            try await inMemoryRepository.addTexture(
+                newTexture: redoTexture,
+                id: redoTextureId
+            )
 
             return .init(
                 undoObject: undoObject,
@@ -103,7 +101,7 @@ final class UndoDrawing: ObservableObject {
             )
         } catch {
             // No action on error
-            Logger.error(error)
+            Core.Logger.error(error)
         }
 
         return nil
@@ -119,7 +117,7 @@ private extension UndoDrawing {
             let texture,
             let previousDrawingTextureForUndo
         else {
-            Logger.error(String(format: String(localized: "Unable to find %@"), "previousDrawingTextureForUndo"))
+            Core.Logger.error(String(format: String(localized: "Unable to find %@"), "previousDrawingTextureForUndo"))
             return
         }
 
@@ -130,7 +128,7 @@ private extension UndoDrawing {
             )
         } catch {
             // No action on error
-            Logger.error(error)
+            Core.Logger.error(error)
         }
     }
 }

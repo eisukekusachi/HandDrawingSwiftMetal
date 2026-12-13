@@ -6,10 +6,12 @@ import CanvasView
 import Combine
 import Core
 import Foundation
+import MetalKit
 import TextureLayerView
 
+/// Orchestrates undo registration and undo/redo.
 @MainActor
-final class UndoCoordinator {
+final class UndoCanvasCoordinator {
 
     private(set) var undoManager: UndoManager?
 
@@ -18,7 +20,9 @@ final class UndoCoordinator {
     }
     private let didChangeUndoStateSubject = PassthroughSubject<Void, Never>()
 
-    private let canvasView: TextureLayerCanvasView
+    private var undoDrawing: UndoDrawing?
+
+    private let undoCanvasTarget: any UndoCanvasTarget
 
     private let textureLayersState: TextureLayersState
 
@@ -29,41 +33,45 @@ final class UndoCoordinator {
 
     private var subscribedUndoObjects = Set<ObjectIdentifier>()
 
-    private var undoDrawing: UndoDrawing?
-
     init(
-        canvasView: TextureLayerCanvasView,
+        undoCanvasTarget: any UndoCanvasTarget,
         textureLayersState: TextureLayersState,
         inMemoryTextureRepository: MTLTextureRepositoryProtocol
     ) {
-        self.canvasView = canvasView
+        self.undoCanvasTarget = undoCanvasTarget
         self.textureLayersState = textureLayersState
         self.inMemoryTextureRepository = inMemoryTextureRepository
         self.undoDrawing = .init(
-            renderer: canvasView.renderer,
+            renderer: undoCanvasTarget.renderer,
             inMemoryRepository: inMemoryTextureRepository
         )
     }
 
-    func setUndoManager(_ undoManager: UndoManager?) {
-        // Set an initial value to prevent out-of-memory errors when no limit is applied
-        if undoManager?.levelsOfUndo == 0 {
-            undoManager?.levelsOfUndo = 8
+    /// Connects later because `undoManager` may be unavailable at `init` when the view is not yet in the hierarchy.
+    func attachUndoManagerIfNeeded(
+        undoCount: Int,
+        canvasUndoManager: UndoManager?
+    ) {
+        guard undoCount > 0 else {
+            Core.Logger.info("Skipped attaching UndoManager because undoCount is zero.")
+            return
+        }
+        guard undoManager == nil else {
+            return
+        }
+        guard let canvasUndoManager else {
+            Core.Logger.info("Skipped attaching UndoManager because canvasUndoManager is nil.")
+            return
         }
 
-        self.undoManager = undoManager
+        canvasUndoManager.levelsOfUndo = undoCount
+        undoManager = canvasUndoManager
 
-        self.didChangeUndoStateSubject.send()
+        didChangeUndoStateSubject.send()
     }
+}
 
-    func initializeDrawingUndoTextures(_ textureSize: CGSize) async {
-        // Initialize the textures used for Undo
-        undoDrawing?.initializeUndoTextures(
-            textureSize: textureSize
-        )
-        await resetUndo()
-    }
-
+extension UndoCanvasCoordinator {
     func undo() {
         guard let undoManager else { return }
         undoManager.undo()
@@ -74,36 +82,65 @@ final class UndoCoordinator {
         undoManager.redo()
         didChangeUndoStateSubject.send()
     }
-    func resetUndo() async {
-        guard let undoManager else { return }
+
+    func resetAll(with size: CGSize) async {
         await inMemoryTextureRepository.removeAll()
-        undoManager.removeAllActions()
+        undoDrawing?.initializeUndoTextures(textureSize: size)
+        undoManager?.removeAllActions()
         cancellables.removeAll()
         subscribedUndoObjects.removeAll()
+
         didChangeUndoStateSubject.send()
     }
 }
 
-extension UndoCoordinator {
-    func setUndoDrawingBeforeStroke() async {
+extension UndoCanvasCoordinator {
+    /// Prepares undo by keeping the layer texture from before the stroke.
+    func prepareRegisteringDrawingUndo() async {
+        guard undoManager != nil else { return }
         await undoDrawing?.setUndoDrawing(
-            texture: canvasView.currentTexture
+            texture: undoCanvasTarget.currentTexture
         )
     }
 
+    /// Registers an undo object with `UndoManager` for drawing.
     func registerDrawingUndoAfterCommit() async throws {
+        guard undoManager != nil else { return }
         guard
             let selectedLayer = textureLayersState.selectedLayerModel,
             let undoRedoObjectPair = try await undoDrawing?.pushUndoDrawingObject(
                 selectedLayer: selectedLayer,
-                texture: canvasView.currentTexture
+                texture: undoCanvasTarget.currentTexture
             )
         else {
             return
         }
-        registerUndo(undoRedoObjectPair)
+        await registerUndo(.init(pair: undoRedoObjectPair))
     }
 
+    /// Stores an optional in-memory texture from the payload, then registers with `UndoManager`.
+    func registerUndo(_ payload: UndoRegisterPayload) async {
+        guard undoManager != nil else { return }
+
+        if let textureWithId = payload.textureWithId {
+            do {
+                try await inMemoryTextureRepository.addTexture(
+                    newTexture: textureWithId.texture,
+                    id: textureWithId.id
+                )
+            } catch {
+                Core.Logger.error(error)
+                return
+            }
+        }
+
+        registerUndo(payload.pair)
+    }
+}
+
+private extension UndoCanvasCoordinator {
+
+    /// Registers an undo object with `UndoManager`. Redo re-registration calls this without storing textures again.
     func registerUndo(
         _ undoRedoObject: UndoRedoObjectPair
     ) {
@@ -121,11 +158,8 @@ extension UndoCoordinator {
 
         didChangeUndoStateSubject.send()
     }
-}
 
-private extension UndoCoordinator {
-
-    private func performUndo(_ undoObject: UndoObject) {
+    func performUndo(_ undoObject: UndoObject) {
         Task { [weak self] in
             if let undoObject = undoObject as? UndoDrawingObject {
                 await self?.performDrawingUndo(undoObject)
@@ -154,30 +188,30 @@ private extension UndoCoordinator {
             let undoTextureId = undoObject.undoTextureId,
             let newTexture = try? await MTLTextureCreator.duplicateTexture(
                 texture: inMemoryTextureRepository.texture(undoTextureId),
-                renderer: canvasView.renderer
+                renderer: undoCanvasTarget.renderer
             )
         else { return }
 
         do {
             let textureLayerId = undoObject.textureLayer.id
-            textureLayersState.selectLayerForUndo(textureLayerId)
+            textureLayersState.selectLayer(textureLayerId)
 
             let textureData = try await newTexture.data(
-                device: canvasView.renderer.device,
-                commandQueue: canvasView.renderer.commandQueue
+                device: undoCanvasTarget.renderer.device,
+                commandQueue: undoCanvasTarget.renderer.commandQueue
             )
 
-            try await canvasView.saveTextureToLocal(
+            try await undoCanvasTarget.saveTextureToLocal(
                 layerId: textureLayerId,
                 textureData: textureData
             )
             textureLayersState.updateLayerThumbnail(textureLayerId, thumbnail: newTexture.makeThumbnail())
 
-            try? canvasView.setCurrentTexture(newTexture)
-            canvasView.updateCanvasDisplay()
+            try? undoCanvasTarget.setCurrentTexture(newTexture)
+            undoCanvasTarget.updateCanvasDisplay()
 
         } catch {
-            Logger.error(error)
+            Core.Logger.error(error)
         }
     }
 
@@ -188,30 +222,30 @@ private extension UndoCoordinator {
             let undoTextureId = undoObject.undoTextureId,
             let newTexture = try? await MTLTextureCreator.duplicateTexture(
                 texture: inMemoryTextureRepository.texture(undoTextureId),
-                renderer: canvasView.renderer
+                renderer: undoCanvasTarget.renderer
             )
         else { return }
 
         do {
             let textureData = try await newTexture.data(
-                device: canvasView.renderer.device,
-                commandQueue: canvasView.renderer.commandQueue
+                device: undoCanvasTarget.renderer.device,
+                commandQueue: undoCanvasTarget.renderer.commandQueue
             )
-            try await canvasView.saveTextureToLocal(
+            try await undoCanvasTarget.saveTextureToLocal(
                 layerId: undoObject.textureLayer.id,
                 textureData: textureData
             )
 
-            textureLayersState.insertLayerForUndo(
+            textureLayersState.insertLayer(
                 layer: undoObject.textureLayer,
                 thumbnail: newTexture.makeThumbnail(),
                 at: undoObject.insertIndex
             )
 
-            try? await canvasView.updateFullCanvas()
+            try? await undoCanvasTarget.updateFullCanvas()
 
         } catch {
-            Logger.error(error)
+            Core.Logger.error(error)
         }
     }
 
@@ -226,57 +260,57 @@ private extension UndoCoordinator {
            return
         }
 
-        textureLayersState.removeLayerForUndo(layerIndexToDelete: index)
+        textureLayersState.removeLayer(layerIndexToDelete: index)
 
         Task {
-            try? await canvasView.updateFullCanvas()
+            try? await undoCanvasTarget.updateFullCanvas()
         }
     }
 
     func performMoveUndo(
         _ undoObject: UndoMoveObject
     ) {
-        textureLayersState.moveLayerForUndo(indices: undoObject.indices)
+        textureLayersState.moveLayer(indices: undoObject.indices)
 
         Task {
-            try? await canvasView.updateFullCanvas()
+            try? await undoCanvasTarget.updateFullCanvas()
         }
     }
 
     func performSelectUndo(
         _ undoObject: UndoSelectionObject
     ) async {
-        textureLayersState.selectLayerForUndo(undoObject.textureLayer.id)
+        textureLayersState.selectLayer(undoObject.textureLayer.id)
 
-        try? await canvasView.updateFullCanvas()
+        try? await undoCanvasTarget.updateFullCanvas()
     }
 
     func performAlphaUndo(
         _ undoObject: UndoAlphaObject
     ) async {
-        textureLayersState.updateForUndo(
+        textureLayersState.update(
             undoObject.textureLayer.id,
             alpha: undoObject.textureLayer.alpha
         )
 
-        canvasView.updateCanvasDisplay()
+        undoCanvasTarget.updateCanvasDisplay()
     }
 
     func performVisibilityUndo(
         _ undoObject: UndoVisibilityObject
     ) async {
-        textureLayersState.updateForUndo(
+        textureLayersState.update(
             undoObject.textureLayer.id,
             isVisible: undoObject.textureLayer.isVisible
         )
 
-        try? await canvasView.updateFullCanvas()
+        try? await undoCanvasTarget.updateFullCanvas()
     }
 
     func performTitleUndo(
         _ undoObject: UndoTitleObject
     ) async {
-        textureLayersState.updateForUndo(
+        textureLayersState.update(
             undoObject.textureLayer.id,
             title: undoObject.textureLayer.title
         )

@@ -7,7 +7,7 @@ import Foundation
 
 @preconcurrency import MetalKit
 
-/// Stores layer texture data as files on local disk, keyed by id.
+/// Stores layer texture data as files on local disk, keyed by `LayerId`.
 public final class LocalTextureFileRepository: MTLTextureDataRepositoryProtocol {
 
     private let fileManager: FileManaging

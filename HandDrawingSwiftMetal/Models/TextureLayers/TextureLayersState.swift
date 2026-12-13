@@ -232,7 +232,7 @@ class TextureLayersState: ObservableObject, TextureLayersProtocol, TextureLayers
     }
 }
 
-private extension TextureLayersState {
+extension TextureLayersState {
     func insertLayer(
         layer: TextureLayerModel,
         thumbnail: UIImage?,
@@ -300,42 +300,5 @@ private extension TextureLayersState {
         if let thumbnail {
             thumbnails[id] = thumbnail
         }
-    }
-}
-
-// MARK: - Undo replay
-
-extension TextureLayersState {
-
-    /// Applies layer list changes for undo/redo without `throwIfUnsavedDrawing`.
-    func insertLayerForUndo(
-        layer: TextureLayerModel,
-        thumbnail: UIImage?,
-        at index: Int
-    ) {
-        insertLayer(layer: layer, thumbnail: thumbnail, at: index)
-    }
-
-    @discardableResult
-    func removeLayerForUndo(layerIndexToDelete index: Int) -> Bool {
-        removeLayer(layerIndexToDelete: index)
-    }
-
-    func moveLayerForUndo(indices: MoveLayerIndices) {
-        moveLayer(indices: indices)
-    }
-
-    func selectLayerForUndo(_ id: LayerId) {
-        selectLayer(id)
-    }
-
-    func updateForUndo(
-        _ id: LayerId,
-        title: String? = nil,
-        alpha: Int? = nil,
-        isVisible: Bool? = nil,
-        thumbnail: UIImage? = nil
-    ) {
-        update(id, title: title, alpha: alpha, isVisible: isVisible, thumbnail: thumbnail)
     }
 }

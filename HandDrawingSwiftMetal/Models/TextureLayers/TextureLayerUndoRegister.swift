@@ -7,18 +7,16 @@ import Core
 import MetalKit
 import TextureLayerView
 
+/// Registers undo for texture-layer operations.
 @MainActor
 final class TextureLayerUndoRegister {
 
     private let device: MTLDevice
 
-    /// Holds the `MTLTexture` copied for undo. Kept in memory because undo needs fast access.
-    private let inMemoryRepository: MTLTextureRepositoryProtocol
-
-    /// Texture data for the current layer. Adding or removing a layer copies it into an `MTLTexture` for undo.
+    /// On-disk layer files. Source for texture copies in `addLayer` / `removeLayer` undo payloads.
     private let textureRepository: MTLTextureDataRepositoryProtocol
 
-    private let onRegisterUndo: ((UndoRedoObjectPair) -> Void)?
+    private let onRegisterUndo: ((UndoRegisterPayload) -> Void)?
 
     private let showError: (Error) -> Void
 
@@ -26,13 +24,11 @@ final class TextureLayerUndoRegister {
 
     init(
         device: MTLDevice,
-        inMemoryRepository: MTLTextureRepositoryProtocol,
         textureRepository: MTLTextureDataRepositoryProtocol,
-        onRegisterUndo: ((UndoRedoObjectPair) -> Void)? = nil,
+        onRegisterUndo: ((UndoRegisterPayload) -> Void)? = nil,
         showError: @escaping (Error) -> Void = { _ in }
     ) {
         self.device = device
-        self.inMemoryRepository = inMemoryRepository
         self.textureRepository = textureRepository
         self.onRegisterUndo = onRegisterUndo
         self.showError = showError
@@ -57,16 +53,21 @@ final class TextureLayerUndoRegister {
             return
         }
 
-        await registerAdditionUndo(
-            newTexture: newTexture,
-            undoRedoObject: .init(
-                undoObject: UndoDeletionObject(
-                    layerToBeDeleted: layer
-                ),
-                redoObject: UndoAdditionObject(
-                    layerToBeAdded: layer,
-                    at: layerIndex
-                )
+        let pair = UndoRedoObjectPair(
+            undoObject: UndoDeletionObject(
+                layerToBeDeleted: layer
+            ),
+            redoObject: UndoAdditionObject(
+                layerToBeAdded: layer,
+                at: layerIndex
+            )
+        )
+        guard let textureId = pair.redoObject.undoTextureId else { return }
+
+        onRegisterUndo?(
+            .init(
+                pair: pair,
+                textureWithId: .init(texture: newTexture, id: textureId)
             )
         )
     }
@@ -95,16 +96,21 @@ final class TextureLayerUndoRegister {
 
         guard try await perform() else { return false }
 
-        try await registerDeletionUndo(
-            restorationTexture: texture,
-            undoRedoObject: .init(
-                undoObject: UndoAdditionObject(
-                    layerToBeAdded: layer,
-                    at: layerIndex
-                ),
-                redoObject: UndoDeletionObject(
-                    layerToBeDeleted: layer
-                )
+        let pair = UndoRedoObjectPair(
+            undoObject: UndoAdditionObject(
+                layerToBeAdded: layer,
+                at: layerIndex
+            ),
+            redoObject: UndoDeletionObject(
+                layerToBeDeleted: layer
+            )
+        )
+        guard let textureId = pair.undoObject.undoTextureId else { return true }
+
+        onRegisterUndo?(
+            .init(
+                pair: pair,
+                textureWithId: .init(texture: texture, id: textureId)
             )
         )
         return true
@@ -124,11 +130,13 @@ final class TextureLayerUndoRegister {
 
         onRegisterUndo?(
             .init(
-                undoObject: UndoTitleObject(
-                    layer: undoLayer
-                ),
-                redoObject: UndoTitleObject(
-                    layer: redoLayer
+                pair: .init(
+                    undoObject: UndoTitleObject(
+                        layer: undoLayer
+                    ),
+                    redoObject: UndoTitleObject(
+                        layer: redoLayer
+                    )
                 )
             )
         )
@@ -148,11 +156,13 @@ final class TextureLayerUndoRegister {
 
         onRegisterUndo?(
             .init(
-                undoObject: UndoVisibilityObject(
-                    layer: undoLayer
-                ),
-                redoObject: UndoVisibilityObject(
-                    layer: redoLayer
+                pair: .init(
+                    undoObject: UndoVisibilityObject(
+                        layer: undoLayer
+                    ),
+                    redoObject: UndoVisibilityObject(
+                        layer: redoLayer
+                    )
                 )
             )
         )
@@ -171,11 +181,13 @@ final class TextureLayerUndoRegister {
 
         onRegisterUndo?(
             .init(
-                undoObject: UndoSelectionObject(
-                    layer: undoLayer
-                ),
-                redoObject: UndoSelectionObject(
-                    layer: redoLayer
+                pair: .init(
+                    undoObject: UndoSelectionObject(
+                        layer: undoLayer
+                    ),
+                    redoObject: UndoSelectionObject(
+                        layer: redoLayer
+                    )
                 )
             )
         )
@@ -199,8 +211,10 @@ final class TextureLayerUndoRegister {
 
         onRegisterUndo?(
             .init(
-                undoObject: redoObject.reversedObject,
-                redoObject: redoObject
+                pair: .init(
+                    undoObject: redoObject.reversedObject,
+                    redoObject: redoObject
+                )
             )
         )
     }
@@ -218,69 +232,18 @@ final class TextureLayerUndoRegister {
             else { return }
             onRegisterUndo?(
                 .init(
-                    undoObject: UndoAlphaObject(
-                        layer: item,
-                        alpha: previousAlpha
-                    ),
-                    redoObject: UndoAlphaObject(
-                        layer: item,
-                        alpha: item.alpha
+                    pair: .init(
+                        undoObject: UndoAlphaObject(
+                            layer: item,
+                            alpha: previousAlpha
+                        ),
+                        redoObject: UndoAlphaObject(
+                            layer: item,
+                            alpha: item.alpha
+                        )
                     )
                 )
             )
-        }
-    }
-}
-
-private extension TextureLayerUndoRegister {
-
-    func registerAdditionUndo(
-        newTexture: MTLTexture?,
-        undoRedoObject: UndoRedoObjectPair
-    ) async {
-        guard
-            let newTexture,
-            let undoTextureId = undoRedoObject.redoObject.undoTextureId
-        else {
-            return
-        }
-
-        do {
-            try await inMemoryRepository
-                .addTexture(
-                    newTexture: newTexture,
-                    id: undoTextureId
-                )
-
-            onRegisterUndo?(
-                undoRedoObject
-            )
-
-        } catch {
-            Logger.error(error)
-        }
-    }
-
-    func registerDeletionUndo(
-        restorationTexture: MTLTexture,
-        undoRedoObject: UndoRedoObjectPair
-    ) async throws {
-        guard let undoTextureId = undoRedoObject.undoObject.undoTextureId else {
-            return
-        }
-
-        do {
-            try await inMemoryRepository
-                .addTexture(
-                    newTexture: restorationTexture,
-                    id: undoTextureId
-                )
-
-            onRegisterUndo?(
-                undoRedoObject
-            )
-        } catch {
-            Logger.error(error)
         }
     }
 }

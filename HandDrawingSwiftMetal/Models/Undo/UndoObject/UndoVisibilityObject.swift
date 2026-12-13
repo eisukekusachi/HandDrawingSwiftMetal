@@ -6,12 +6,13 @@
 //
 
 import Combine
+import Core
 import TextureLayerView
 
 /// An undo object for reverting layer visibility
 final class UndoVisibilityObject: UndoObject {
 
-    let undoTextureId: UndoTextureId? = nil
+    let undoTextureId: TextureId? = nil
 
     let textureLayer: TextureLayerModel
 
