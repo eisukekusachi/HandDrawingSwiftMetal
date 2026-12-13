@@ -12,15 +12,14 @@ struct UndoRedoObjectPairTests {
 
     typealias Subject = UndoRedoObjectPair
 
-    private let layer = TextureLayerModel.generate(title: "layer")
-
     @Test
     func `reversed swaps undo and redo objects`() {
-        let undo = UndoTitleObject(layer: layer)
-        let redo = UndoTitleObject(
+        let layer: TextureLayerModel = .generate(title: "layer0")
+        let undo: UndoTitleObject = .init(layer: layer)
+        let redo: UndoTitleObject = .init(
             layer: .init(
                 id: layer.id,
-                title: "renamed",
+                title: "layer1",
                 alpha: layer.alpha,
                 isVisible: layer.isVisible
             )
