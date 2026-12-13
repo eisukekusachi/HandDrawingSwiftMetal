@@ -263,8 +263,8 @@ extension HandDrawingViewController {
                     do {
                         try await self?.undoCanvasCoordinator.registerDrawingUndoAfterCommit()
                     } catch {
+                        // Log only. a failed drawing undo must not interrupt stroking with an alert.
                         Core.Logger.error(error)
-                        self?.viewModel.showError(error)
                     }
                 }
             }
