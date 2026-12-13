@@ -6,12 +6,13 @@
 //
 
 import Combine
+import Core
 import TextureLayerView
 
 /// An undo object for adding a texture layer
 final class UndoAdditionObject: UndoObject {
 
-    let undoTextureId: UndoTextureId? = UndoTextureId()
+    let undoTextureId: TextureId? = TextureId()
 
     /// The layer added by undo
     let textureLayer: TextureLayerModel

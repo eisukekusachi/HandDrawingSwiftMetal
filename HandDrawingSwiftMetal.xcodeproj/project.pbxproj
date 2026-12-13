@@ -48,7 +48,6 @@
 		D48CA0752F3C18D3008C6E9E /* UndoSelectionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA06B2F3C18D3008C6E9E /* UndoSelectionObject.swift */; };
 		D48CA0762F3C18D3008C6E9E /* UndoDrawingObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA0682F3C18D3008C6E9E /* UndoDrawingObject.swift */; };
 		D48CA0772F3C18D3008C6E9E /* UndoMoveObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA0692F3C18D3008C6E9E /* UndoMoveObject.swift */; };
-		D48CA0782F3C18D3008C6E9E /* UndoTextureId.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA0702F3C18D3008C6E9E /* UndoTextureId.swift */; };
 		D48CA0792F3C18D3008C6E9E /* UndoRedoObjectPair.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA06F2F3C18D3008C6E9E /* UndoRedoObjectPair.swift */; };
 		D48CA07A2F3C18D3008C6E9E /* UndoRedoButtonState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA06E2F3C18D3008C6E9E /* UndoRedoButtonState.swift */; };
 		D48CA07B2F3C18D3008C6E9E /* UndoObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA06A2F3C18D3008C6E9E /* UndoObject.swift */; };
@@ -201,7 +200,6 @@
 		D48CA06C2F3C18D3008C6E9E /* UndoVisibilityObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoVisibilityObject.swift; sourceTree = "<group>"; };
 		D48CA06E2F3C18D3008C6E9E /* UndoRedoButtonState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoRedoButtonState.swift; sourceTree = "<group>"; };
 		D48CA06F2F3C18D3008C6E9E /* UndoRedoObjectPair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoRedoObjectPair.swift; sourceTree = "<group>"; };
-		D48CA0702F3C18D3008C6E9E /* UndoTextureId.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoTextureId.swift; sourceTree = "<group>"; };
 		D48CA0712F3C18D3008C6E9E /* UndoDrawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoDrawing.swift; sourceTree = "<group>"; };
 		D49833F82E4A028200B6E89D /* UIStackViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIStackViewExtensions.swift; sourceTree = "<group>"; };
 		D49C691E2F23A3F400B66608 /* ProjectStorage.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ProjectStorage.xcdatamodel; sourceTree = "<group>"; };
@@ -485,7 +483,6 @@
 				D48CA06D2F3C18D3008C6E9E /* UndoObject */,
 				D48CA06E2F3C18D3008C6E9E /* UndoRedoButtonState.swift */,
 				D48CA06F2F3C18D3008C6E9E /* UndoRedoObjectPair.swift */,
-				D48CA0702F3C18D3008C6E9E /* UndoTextureId.swift */,
 				D4B2C0052FA8030000C55A4E /* UndoRegisterPayload.swift */,
 			);
 			path = Undo;
@@ -977,7 +974,6 @@
 				D48CA0752F3C18D3008C6E9E /* UndoSelectionObject.swift in Sources */,
 				D48CA0762F3C18D3008C6E9E /* UndoDrawingObject.swift in Sources */,
 				D48CA0772F3C18D3008C6E9E /* UndoMoveObject.swift in Sources */,
-				D48CA0782F3C18D3008C6E9E /* UndoTextureId.swift in Sources */,
 				D48CA0792F3C18D3008C6E9E /* UndoRedoObjectPair.swift in Sources */,
 				D48CA07A2F3C18D3008C6E9E /* UndoRedoButtonState.swift in Sources */,
 				D48CA07B2F3C18D3008C6E9E /* UndoObject.swift in Sources */,

@@ -6,12 +6,13 @@
 //
 
 import Combine
+import Core
 import Foundation
 import TextureLayerView
 
 protocol UndoObject: AnyObject {
     /// The texture ID used for the undo operation
-    var undoTextureId: UndoTextureId? { get }
+    var undoTextureId: TextureId? { get }
 
     /// The texture layer targeted by the undo operation
     var textureLayer: TextureLayerModel { get }

@@ -10,9 +10,9 @@ import Foundation
 public struct TextureWithId {
 
     public let texture: MTLTexture
-    public let id: UUID
+    public let id: TextureId
 
-    public init(texture: MTLTexture, id: UUID) {
+    public init(texture: MTLTexture, id: TextureId) {
         self.texture = texture
         self.id = id
     }

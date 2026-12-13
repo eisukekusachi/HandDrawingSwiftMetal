@@ -6,6 +6,7 @@
 //
 
 import Combine
+import Core
 import Foundation
 import TextureLayerView
 
@@ -13,7 +14,7 @@ import TextureLayerView
 final class UndoMoveObject: UndoObject {
 
     /// Not used
-    let undoTextureId: UndoTextureId? = nil
+    let undoTextureId: TextureId? = nil
 
     let textureLayer: TextureLayerModel
 

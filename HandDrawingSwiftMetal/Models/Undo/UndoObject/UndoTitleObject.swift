@@ -6,12 +6,13 @@
 //
 
 import Combine
+import Core
 import TextureLayerView
 
 /// An undo object for reverting layer selection
 final class UndoTitleObject: UndoObject {
 
-    let undoTextureId: UndoTextureId? = nil
+    let undoTextureId: TextureId? = nil
 
     let textureLayer: TextureLayerModel
 
