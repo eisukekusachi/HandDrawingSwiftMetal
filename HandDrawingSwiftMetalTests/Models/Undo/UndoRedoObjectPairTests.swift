@@ -10,6 +10,8 @@ import TextureLayerView
 @MainActor
 struct UndoRedoObjectPairTests {
 
+    typealias Subject = UndoRedoObjectPair
+
     private let layer = TextureLayerModel.generate(title: "layer")
 
     @Test
@@ -23,8 +25,11 @@ struct UndoRedoObjectPairTests {
                 isVisible: layer.isVisible
             )
         )
-        let pair = UndoRedoObjectPair(undoObject: undo, redoObject: redo)
-        let reversed = pair.reversed()
+        let subject = Subject(
+            undoObject: undo,
+            redoObject: redo
+        )
+        let reversed = subject.reversed()
 
         #expect(reversed.undoObject === redo)
         #expect(reversed.redoObject === undo)
