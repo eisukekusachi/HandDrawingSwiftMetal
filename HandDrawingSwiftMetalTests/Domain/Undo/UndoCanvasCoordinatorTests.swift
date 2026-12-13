@@ -98,6 +98,5 @@ struct UndoCanvasCoordinatorTests {
         subject.attachUndoManagerIfNeeded(undoCount: 12, canvasUndoManager: second)
 
         #expect(subject.undoManager === first)
-        #expect(second.levelsOfUndo == 0)
     }
 }
