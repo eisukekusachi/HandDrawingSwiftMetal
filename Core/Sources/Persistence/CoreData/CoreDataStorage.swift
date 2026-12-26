@@ -15,16 +15,10 @@ public final class CoreDataStorage {
     /// Core Data stack backed by **SQLite on disk** (default for the app).
     public init(
         xcdatamodeldName: String,
-        bundle: Bundle = .main,
+        bundle: Bundle? = nil,
         excludeFromBackup: Bool = true
     ) {
-        guard
-            let modelURL = bundle.url(forResource: xcdatamodeldName, withExtension: "momd"),
-            let model = NSManagedObjectModel(contentsOf: modelURL)
-        else {
-            fatalError("Failed to load Core Data model '\(xcdatamodeldName)' from bundle: \(bundle)")
-        }
-
+        let model = Self.managedObjectModel(named: xcdatamodeldName, bundle: bundle)
         container = NSPersistentContainer(name: xcdatamodeldName, managedObjectModel: model)
 
         container.loadPersistentStores { _, error in
@@ -39,14 +33,8 @@ public final class CoreDataStorage {
     }
 
     /// Core Data stack backed by **in-memory store** (discarded on `deinit`).
-    public init(inMemory xcdatamodeldName: String, bundle: Bundle = .main) {
-        guard
-            let modelURL = bundle.url(forResource: xcdatamodeldName, withExtension: "momd"),
-            let model = NSManagedObjectModel(contentsOf: modelURL)
-        else {
-            fatalError("Failed to load Core Data model '\(xcdatamodeldName)' from bundle: \(bundle)")
-        }
-
+    public init(inMemory xcdatamodeldName: String, bundle: Bundle? = nil) {
+        let model = Self.managedObjectModel(named: xcdatamodeldName, bundle: bundle)
         container = NSPersistentContainer(name: xcdatamodeldName, managedObjectModel: model)
 
         // In-memory store. nothing is written to disk.
@@ -62,6 +50,17 @@ public final class CoreDataStorage {
 
         container.viewContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         container.viewContext.automaticallyMergesChangesFromParent = true
+    }
+
+    private static func managedObjectModel(named xcdatamodeldName: String, bundle: Bundle?) -> NSManagedObjectModel {
+        let bundle = bundle ?? Bundle.module
+        guard
+            let modelURL = bundle.url(forResource: xcdatamodeldName, withExtension: "momd"),
+            let model = NSManagedObjectModel(contentsOf: modelURL)
+        else {
+            fatalError("Failed to load Core Data model '\(xcdatamodeldName)' from bundle: \(bundle)")
+        }
+        return model
     }
 
     private static func excludeStoreFilesFromBackup(container: NSPersistentContainer) {

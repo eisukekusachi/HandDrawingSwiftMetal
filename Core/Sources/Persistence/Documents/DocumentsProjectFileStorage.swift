@@ -2,7 +2,6 @@
 //  Created by Eisuke Kusachi
 //
 
-import Core
 import Foundation
 
 private enum DocumentsProjectFileStorageStaging {
@@ -12,15 +11,15 @@ private enum DocumentsProjectFileStorageStaging {
 /// Project zip files in the Documents directory: zip/unzip session workflows and related file I/O.
 /// Each session uses a disposable staging directory under the system temp folder.
 @MainActor
-final class DocumentsProjectFileStorage {
+public final class DocumentsProjectFileStorage {
 
     private let fileManager: FileManaging
     private let zipHandler: ZipHandling
 
     /// Parent of per-session staging directories (`UUID` each).
-    let stagingRootURL: URL
+    public let stagingRootURL: URL
 
-    init(
+    public init(
         fileManager: FileManaging,
         zipHandler: ZipHandling? = nil,
         stagingRootName: String = "TmpFolder"
@@ -33,7 +32,7 @@ final class DocumentsProjectFileStorage {
     }
 
     /// Stages files under a temp directory, zips them to `dst`, then removes the staging directory.
-    func withZippedContents(
+    public func withZippedContents(
         to dst: URL,
         _ operation: (_ stagingDirectory: URL) async throws -> Void
     ) async throws {
@@ -51,7 +50,7 @@ final class DocumentsProjectFileStorage {
     }
 
     /// Unzips `src` into a temp staging directory, runs `operation`, then removes the staging directory.
-    func withUnzippedContents<T>(
+    public func withUnzippedContents<T>(
         from src: URL,
         _ operation: (_ stagingDirectory: URL) async throws -> T
     ) async throws -> T {
@@ -66,12 +65,12 @@ final class DocumentsProjectFileStorage {
     }
 
     /// Removes a project zip (or file) at `url`.
-    func removeFile(at url: URL) throws {
+    public func removeFile(at url: URL) throws {
         try fileManager.removeItem(at: url)
     }
 
     /// Renames a project zip in Documents (e.g. after the user renames the project).
-    func renameFile(src: URL, dst: URL) throws {
+    public func renameFile(src: URL, dst: URL) throws {
         if fileManager.fileExists(atPath: dst.path),
             // fileExists does not distinguish letter case, so skip remove when
             // only the case differs; otherwise the source file would be deleted.
@@ -91,7 +90,7 @@ private extension DocumentsProjectFileStorage {
         return sanitized.isEmpty ? DocumentsProjectFileStorageStaging.defaultRootName : sanitized
     }
 
-    func withStagingDirectory<T>(
+    public func withStagingDirectory<T>(
         _ operation: (_ stagingDirectory: URL) async throws -> T
     ) async throws -> T {
         let stagingDirectory = stagingRootURL.appendingPathComponent(UUID().uuidString)

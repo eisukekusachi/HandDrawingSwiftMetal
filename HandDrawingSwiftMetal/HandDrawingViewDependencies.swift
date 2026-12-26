@@ -44,9 +44,15 @@ final class HandDrawingViewDependencies {
         documentsProjectFileStorage: DocumentsProjectFileStorage? = nil,
         localTextureFileRepository: MTLTextureDataRepositoryProtocol? = nil,
         textureRepository: MTLTextureRepositoryProtocol? = nil,
-        projectCoreDataStorage: CoreDataStorage = CoreDataStorage(xcdatamodeldName: "ProjectStorage"),
-        textureLayersCoreDataStorage: CoreDataStorage = CoreDataStorage(xcdatamodeldName: "TextureLayerStorage"),
-        drawingToolCoreDataStorage: CoreDataStorage = CoreDataStorage(xcdatamodeldName: "DrawingToolStorage")
+        projectCoreDataStorage: CoreDataStorage = CoreDataStorage(
+            xcdatamodeldName: "ProjectStorage"
+        ),
+        textureLayersCoreDataStorage: CoreDataStorage = CoreDataStorage(
+            xcdatamodeldName: "TextureLayerStorage"
+        ),
+        drawingToolCoreDataStorage: CoreDataStorage = CoreDataStorage(
+            xcdatamodeldName: "DrawingToolStorage"
+        )
     ) {
         self.fileManager = fileManager ?? FileManagerWrapper()
         self.documentsProjectFileStorage = documentsProjectFileStorage ?? DocumentsProjectFileStorage(

@@ -10,7 +10,6 @@
 		D40CDF072B4128670059527E /* ColorAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D40CDF062B4128670059527E /* ColorAssets.xcassets */; };
 		D41240CA2F77BE9800B757F8 /* UndoTitleObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41240C92F77BE9800B757F8 /* UndoTitleObject.swift */; };
 		D41240D22F77D4B700B757F8 /* TextureLayerUndoRegister.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41240D12F77D4B700B757F8 /* TextureLayerUndoRegister.swift */; };
-		D4168DA92E594E4D007F7904 /* DrawingToolStorage.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = D4168DA72E594E4D007F7904 /* DrawingToolStorage.xcdatamodeld */; };
 		D4168DAB2E594E84007F7904 /* BrushPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4168DAA2E594E84007F7904 /* BrushPalette.swift */; };
 		D4168DAD2E594E9A007F7904 /* EraserPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4168DAC2E594E9A007F7904 /* EraserPalette.swift */; };
 		D4168DB02E594EE0007F7904 /* UIColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4168DAF2E594EE0007F7904 /* UIColorExtensions.swift */; };
@@ -55,11 +54,9 @@
 		D48CA07D2F3C18D3008C6E9E /* UndoAlphaObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA0662F3C18D3008C6E9E /* UndoAlphaObject.swift */; };
 		D48CA07E2F3C18D3008C6E9E /* UndoAdditionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48CA0652F3C18D3008C6E9E /* UndoAdditionObject.swift */; };
 		D49833F92E4A028200B6E89D /* UIStackViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49833F82E4A028200B6E89D /* UIStackViewExtensions.swift */; };
-		D49C691F2F23A3F400B66608 /* ProjectStorage.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = D49C691D2F23A3F400B66608 /* ProjectStorage.xcdatamodeld */; };
 		D49C69232F23A64200B66608 /* CoreDataProjectStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49C69222F23A64200B66608 /* CoreDataProjectStorage.swift */; };
 		D49C69252F23A69100B66608 /* ProjectData.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49C69242F23A69100B66608 /* ProjectData.swift */; };
 		D49C693C2F249C6B00B66608 /* ProjectSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49C693B2F249C6B00B66608 /* ProjectSnapshot.swift */; };
-		D49C69482F2EE29C00B66608 /* TextureLayerStorage.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = D49C69462F2EE29C00B66608 /* TextureLayerStorage.xcdatamodeld */; };
 		D49C694A2F2EE85400B66608 /* CoreDataTextureLayerStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49C69492F2EE85400B66608 /* CoreDataTextureLayerStorage.swift */; };
 		D49C694C2F2EF0C400B66608 /* CoreDataSaveDebounceMilliseconds.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49C694B2F2EF0C400B66608 /* CoreDataSaveDebounceMilliseconds.swift */; };
 		D49D7DD22F4A9FC000B178EF /* ProjectConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49D7DD12F4A9FBE00B178EF /* ProjectConfiguration.swift */; };
@@ -76,7 +73,6 @@
 		D4C3A05A3069000100009F91 /* RemoveLayerIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C3A0593069000100009F91 /* RemoveLayerIndex.swift */; };
 		D4C3A05C3069000100009F91 /* MoveLayerIndices.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C3A05B3069000100009F91 /* MoveLayerIndices.swift */; };
 		D4C3A0633069000100009F91 /* TextureLayersState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C3A0623069000100009F91 /* TextureLayersState.swift */; };
-		D4C3A06B3069000100009F91 /* TimeStampFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C3A06A3069000100009F91 /* TimeStampFormatter.swift */; };
 		D4C3A0713069000100009F91 /* TextureLayersStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C3A0703069000100009F91 /* TextureLayersStateTests.swift */; };
 		D4C3A0733069000100009F91 /* TextureLayersSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C3A0723069000100009F91 /* TextureLayersSnapshotTests.swift */; };
 		D4C3A0753069000100009F91 /* AddLayerIndexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C3A0743069000100009F91 /* AddLayerIndexTests.swift */; };
@@ -98,7 +94,6 @@
 		D4C4C0072F94000100C55A4C /* TextureLayersCompositingProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C4C1072F94000100C55A4C /* TextureLayersCompositingProtocol.swift */; };
 		D4C4C0092F94000100C55A4C /* UnselectedTextureLayers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C4C1092F94000100C55A4C /* UnselectedTextureLayers.swift */; };
 		D4C4C00A2F94000100C55A4C /* Debouncer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C4C10A2F94000100C55A4C /* Debouncer.swift */; };
-		D4C4C00C2F94000100C55A4C /* Collection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C4C10C2F94000100C55A4C /* Collection.swift */; };
 		D4C4C00D2F94000100C55A4C /* MTLCommandBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C4C10D2F94000100C55A4C /* MTLCommandBuffer.swift */; };
 		D4C4C00E2F94000100C55A4C /* UnselectedTextureLayersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C4C10E2F94000100C55A4C /* UnselectedTextureLayersTests.swift */; };
 		D4F2A0122F96000200C55A4C /* TextureLayerCanvasDrawingPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F2A0112F96000200C55A4C /* TextureLayerCanvasDrawingPersistenceTests.swift */; };
@@ -114,10 +109,8 @@
 		D4E1ECFE2752388E00D4A23D /* HandDrawingSwiftMetalUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E1ECFD2752388E00D4A23D /* HandDrawingSwiftMetalUITests.swift */; };
 		D4E1ED002752388E00D4A23D /* HandDrawingSwiftMetalUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E1ECFF2752388E00D4A23D /* HandDrawingSwiftMetalUITestsLaunchTests.swift */; };
 		D4E2A1012FCD010100C55A4D /* PaletteEditView in Frameworks */ = {isa = PBXBuildFile; productRef = D4E2A1032FCD010100C55A4D /* PaletteEditView */; };
-		D4E395022F95000100C55A4C /* DocumentsProjectFileStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E395012F95000100C55A4C /* DocumentsProjectFileStorage.swift */; };
 		D4E395052F95000100C55A4C /* DocumentsProjectFileStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E395042F95000100C55A4C /* DocumentsProjectFileStorageTests.swift */; };
 		D4E396022F96000100C55A4C /* LocalTextureFileRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E396012F96000100C55A4C /* LocalTextureFileRepository.swift */; };
-		D4E396062F96000100C55A4C /* InMemoryTextureRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E396052F96000100C55A4C /* InMemoryTextureRepository.swift */; };
 		D4E399012F96000200C55A4C /* TextureLayerCanvasUpdatingStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E399112F96000200C55A4C /* TextureLayerCanvasUpdatingStub.swift */; };
 		D4E399021F96000200C55A4C /* UndoCanvasTargetStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E399122F96000200C55A4C /* UndoCanvasTargetStub.swift */; };
 		D4E399031F96000200C55A4C /* UndoCanvasCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E399132F96000200C55A4C /* UndoCanvasCoordinatorTests.swift */; };
@@ -157,7 +150,6 @@
 		D40CDF062B4128670059527E /* ColorAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = ColorAssets.xcassets; sourceTree = "<group>"; };
 		D41240C92F77BE9800B757F8 /* UndoTitleObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoTitleObject.swift; sourceTree = "<group>"; };
 		D41240D12F77D4B700B757F8 /* TextureLayerUndoRegister.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayerUndoRegister.swift; sourceTree = "<group>"; };
-		D4168DA82E594E4D007F7904 /* DrawingToolStorage.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DrawingToolStorage.xcdatamodel; sourceTree = "<group>"; };
 		D4168DAA2E594E84007F7904 /* BrushPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrushPalette.swift; sourceTree = "<group>"; };
 		D4168DAC2E594E9A007F7904 /* EraserPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraserPalette.swift; sourceTree = "<group>"; };
 		D4168DAF2E594EE0007F7904 /* UIColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIColorExtensions.swift; sourceTree = "<group>"; };
@@ -202,11 +194,9 @@
 		D48CA06F2F3C18D3008C6E9E /* UndoRedoObjectPair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoRedoObjectPair.swift; sourceTree = "<group>"; };
 		D48CA0712F3C18D3008C6E9E /* UndoDrawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoDrawing.swift; sourceTree = "<group>"; };
 		D49833F82E4A028200B6E89D /* UIStackViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIStackViewExtensions.swift; sourceTree = "<group>"; };
-		D49C691E2F23A3F400B66608 /* ProjectStorage.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ProjectStorage.xcdatamodel; sourceTree = "<group>"; };
 		D49C69222F23A64200B66608 /* CoreDataProjectStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataProjectStorage.swift; sourceTree = "<group>"; };
 		D49C69242F23A69100B66608 /* ProjectData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectData.swift; sourceTree = "<group>"; };
 		D49C693B2F249C6B00B66608 /* ProjectSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectSnapshot.swift; sourceTree = "<group>"; };
-		D49C69472F2EE29C00B66608 /* TextureLayerStorage.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = TextureLayerStorage.xcdatamodel; sourceTree = "<group>"; };
 		D49C69492F2EE85400B66608 /* CoreDataTextureLayerStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataTextureLayerStorage.swift; sourceTree = "<group>"; };
 		D49C694B2F2EF0C400B66608 /* CoreDataSaveDebounceMilliseconds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataSaveDebounceMilliseconds.swift; sourceTree = "<group>"; };
 		D49D7DD12F4A9FBE00B178EF /* ProjectConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectConfiguration.swift; sourceTree = "<group>"; };
@@ -223,7 +213,6 @@
 		D4C3A0593069000100009F91 /* RemoveLayerIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveLayerIndex.swift; sourceTree = "<group>"; };
 		D4C3A05B3069000100009F91 /* MoveLayerIndices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveLayerIndices.swift; sourceTree = "<group>"; };
 		D4C3A0623069000100009F91 /* TextureLayersState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayersState.swift; sourceTree = "<group>"; };
-		D4C3A06A3069000100009F91 /* TimeStampFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeStampFormatter.swift; sourceTree = "<group>"; };
 		D4C3A0703069000100009F91 /* TextureLayersStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayersStateTests.swift; sourceTree = "<group>"; };
 		D4C3A0723069000100009F91 /* TextureLayersSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayersSnapshotTests.swift; sourceTree = "<group>"; };
 		D4C3A0743069000100009F91 /* AddLayerIndexTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLayerIndexTests.swift; sourceTree = "<group>"; };
@@ -245,7 +234,6 @@
 		D4C4C1072F94000100C55A4C /* TextureLayersCompositingProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayersCompositingProtocol.swift; sourceTree = "<group>"; };
 		D4C4C1092F94000100C55A4C /* UnselectedTextureLayers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnselectedTextureLayers.swift; sourceTree = "<group>"; };
 		D4C4C10A2F94000100C55A4C /* Debouncer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debouncer.swift; sourceTree = "<group>"; };
-		D4C4C10C2F94000100C55A4C /* Collection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Collection.swift; sourceTree = "<group>"; };
 		D4C4C10D2F94000100C55A4C /* MTLCommandBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MTLCommandBuffer.swift; sourceTree = "<group>"; };
 		D4C4C10E2F94000100C55A4C /* UnselectedTextureLayersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnselectedTextureLayersTests.swift; sourceTree = "<group>"; };
 		D4F2A0112F96000200C55A4C /* TextureLayerCanvasDrawingPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayerCanvasDrawingPersistenceTests.swift; sourceTree = "<group>"; };
@@ -265,10 +253,8 @@
 		D4E1ECFD2752388E00D4A23D /* HandDrawingSwiftMetalUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandDrawingSwiftMetalUITests.swift; sourceTree = "<group>"; };
 		D4E1ECFF2752388E00D4A23D /* HandDrawingSwiftMetalUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandDrawingSwiftMetalUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		D4E2A1022FCD010100C55A4D /* PaletteEditView */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = PaletteEditView; sourceTree = "<group>"; };
-		D4E395012F95000100C55A4C /* DocumentsProjectFileStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentsProjectFileStorage.swift; sourceTree = "<group>"; };
 		D4E395042F95000100C55A4C /* DocumentsProjectFileStorageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentsProjectFileStorageTests.swift; sourceTree = "<group>"; };
 		D4E396012F96000100C55A4C /* LocalTextureFileRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalTextureFileRepository.swift; sourceTree = "<group>"; };
-		D4E396052F96000100C55A4C /* InMemoryTextureRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryTextureRepository.swift; sourceTree = "<group>"; };
 		D4E399112F96000200C55A4C /* TextureLayerCanvasUpdatingStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLayerCanvasUpdatingStub.swift; sourceTree = "<group>"; };
 		D4E399122F96000200C55A4C /* UndoCanvasTargetStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoCanvasTargetStub.swift; sourceTree = "<group>"; };
 		D4E399132F96000200C55A4C /* UndoCanvasCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoCanvasCoordinatorTests.swift; sourceTree = "<group>"; };
@@ -389,7 +375,6 @@
 		D43E7681309ECBC000272262 /* Documents */ = {
 			isa = PBXGroup;
 			children = (
-				D4E395012F95000100C55A4C /* DocumentsProjectFileStorage.swift */,
 			);
 			path = Documents;
 			sourceTree = "<group>";
@@ -430,7 +415,6 @@
 		D47FD3E52E2B20C600F3F514 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
-				D4C4C10C2F94000100C55A4C /* Collection.swift */,
 				D4C4C10D2F94000100C55A4C /* MTLCommandBuffer.swift */,
 				D4CF04FF2B9D4CAF00849A2C /* UIButtonExtensions.swift */,
 				D41CACE42B9C023900B8C7C5 /* UIViewExtensions.swift */,
@@ -446,9 +430,6 @@
 			children = (
 				D4E1ECE52752388E00D4A23D /* Assets.xcassets */,
 				D40CDF062B4128670059527E /* ColorAssets.xcassets */,
-				D4168DA72E594E4D007F7904 /* DrawingToolStorage.xcdatamodeld */,
-				D49C691D2F23A3F400B66608 /* ProjectStorage.xcdatamodeld */,
-				D49C69462F2EE29C00B66608 /* TextureLayerStorage.xcdatamodeld */,
 				D44624642F9C546B00BE4E8A /* Localizable.xcstrings */,
 			);
 			path = Resources;
@@ -492,7 +473,6 @@
 			isa = PBXGroup;
 			children = (
 				D4C4C10A2F94000100C55A4C /* Debouncer.swift */,
-				D4C3A06A3069000100009F91 /* TimeStampFormatter.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -756,7 +736,6 @@
 		D4E398032F95000100C55A4C /* Undo */ = {
 			isa = PBXGroup;
 			children = (
-				D4E396052F96000100C55A4C /* InMemoryTextureRepository.swift */,
 				D442BD062F937F4D00C55A4C /* UndoCanvasCoordinator.swift */,
 				D4B2C0012FA8030000C55A4E /* UndoCanvasTarget.swift */,
 				D48CA0712F3C18D3008C6E9E /* UndoDrawing.swift */,
@@ -967,8 +946,6 @@
 				D4D02E412E5AA47B0064ECC3 /* DrawingToolType.swift in Sources */,
 				D48CA0732F3C18D3008C6E9E /* UndoVisibilityObject.swift in Sources */,
 				D46EDFD32F80FDE9008A2A89 /* HandDrawingViewDependencies.swift in Sources */,
-				D4E395022F95000100C55A4C /* DocumentsProjectFileStorage.swift in Sources */,
-				D4E396062F96000100C55A4C /* InMemoryTextureRepository.swift in Sources */,
 				D4E396022F96000100C55A4C /* LocalTextureFileRepository.swift in Sources */,
 				D48CA0742F3C18D3008C6E9E /* UndoDeletionObject.swift in Sources */,
 				D48CA0752F3C18D3008C6E9E /* UndoSelectionObject.swift in Sources */,
@@ -1006,7 +983,6 @@
 				D4B2C0042FA8030000C55A4E /* TextureLayerPersisting.swift in Sources */,
 				D41CACE52B9C023900B8C7C5 /* UIViewExtensions.swift in Sources */,
 				D41C721B2E6C73C300D524DE /* CoreDataEraserPaletteStorage.swift in Sources */,
-				D4168DA92E594E4D007F7904 /* DrawingToolStorage.xcdatamodeld in Sources */,
 				D48A7DD129DAB81800D235B1 /* Toast.swift in Sources */,
 				D4F525732EAC96BE00439FFF /* ToastMessage.swift in Sources */,
 				D49C69252F23A69100B66608 /* ProjectData.swift in Sources */,
@@ -1025,8 +1001,6 @@
 				D49D7DD22F4A9FC000B178EF /* ProjectConfiguration.swift in Sources */,
 				D480E5E12FCB44FD006ABBC2 /* PassthroughHostingView.swift in Sources */,
 				D4E1ECDF2752388C00D4A23D /* SceneDelegate.swift in Sources */,
-				D49C69482F2EE29C00B66608 /* TextureLayerStorage.xcdatamodeld in Sources */,
-				D49C691F2F23A3F400B66608 /* ProjectStorage.xcdatamodeld in Sources */,
 				D4168DAB2E594E84007F7904 /* BrushPalette.swift in Sources */,
 				D4C3A0543069000100009F91 /* TextureLayersSnapshot.swift in Sources */,
 				D4C3A0563069000100009F91 /* TextureLayerModel.swift in Sources */,
@@ -1035,7 +1009,6 @@
 				D4C3A05C3069000100009F91 /* MoveLayerIndices.swift in Sources */,
 				D4C3A0633069000100009F91 /* TextureLayersState.swift in Sources */,
 				D4C3A0813069000100009F91 /* TextureLayersUndoableState.swift in Sources */,
-				D4C3A06B3069000100009F91 /* TimeStampFormatter.swift in Sources */,
 				D4C4C0012F94000100C55A4C /* TextureLayerCanvasUpdating.swift in Sources */,
 				D4C4C0022F94000100C55A4C /* TextureLayerCanvasView.swift in Sources */,
 				D4F2A0022F96000100C55A4C /* TextureLayerCanvasDrawingPersistence.swift in Sources */,
@@ -1047,7 +1020,6 @@
 				D4C4C0072F94000100C55A4C /* TextureLayersCompositingProtocol.swift in Sources */,
 				D4C4C0092F94000100C55A4C /* UnselectedTextureLayers.swift in Sources */,
 				D4C4C00A2F94000100C55A4C /* Debouncer.swift in Sources */,
-				D4C4C00C2F94000100C55A4C /* Collection.swift in Sources */,
 				D4C4C00D2F94000100C55A4C /* MTLCommandBuffer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1473,36 +1445,6 @@
 /* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
-		D4168DA72E594E4D007F7904 /* DrawingToolStorage.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				D4168DA82E594E4D007F7904 /* DrawingToolStorage.xcdatamodel */,
-			);
-			currentVersion = D4168DA82E594E4D007F7904 /* DrawingToolStorage.xcdatamodel */;
-			path = DrawingToolStorage.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
-		};
-		D49C691D2F23A3F400B66608 /* ProjectStorage.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				D49C691E2F23A3F400B66608 /* ProjectStorage.xcdatamodel */,
-			);
-			currentVersion = D49C691E2F23A3F400B66608 /* ProjectStorage.xcdatamodel */;
-			path = ProjectStorage.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
-		};
-		D49C69462F2EE29C00B66608 /* TextureLayerStorage.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				D49C69472F2EE29C00B66608 /* TextureLayerStorage.xcdatamodel */,
-			);
-			currentVersion = D49C69472F2EE29C00B66608 /* TextureLayerStorage.xcdatamodel */;
-			path = TextureLayerStorage.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
-		};
 /* End XCVersionGroup section */
 	};
 	rootObject = D4E1ECD12752388C00D4A23D /* Project object */;
