@@ -209,15 +209,15 @@ extension HandDrawingViewModelTests {
             localTextureFileRepository: localTextureFileRepository,
             projectCoreDataStorage: CoreDataStorage(
                 inMemory: "ProjectStorage",
-                bundle: Bundle(for: CoreDataProjectStorage.self)
+                bundle: CoreDataModels.bundle
             ),
             textureLayersCoreDataStorage: textureLayersCoreDataStorage ?? CoreDataStorage(
                 inMemory: "TextureLayerStorage",
-                bundle: Bundle(for: CoreDataTextureLayerStorage.self)
+                bundle: CoreDataModels.bundle
             ),
             drawingToolCoreDataStorage: CoreDataStorage(
                 inMemory: "DrawingToolStorage",
-                bundle: Bundle(for: CoreDataDrawingToolStorage.self)
+                bundle: CoreDataModels.bundle
             )
         )
     }
@@ -234,7 +234,7 @@ extension HandDrawingViewModelTests.SetupTextureLayers {
     private func makeInMemoryCoreDataStorage() -> CoreDataStorage {
         CoreDataStorage(
             inMemory: "TextureLayerStorage",
-            bundle: Bundle(for: CoreDataTextureLayerStorage.self)
+            bundle: CoreDataModels.bundle
         )
     }
 
