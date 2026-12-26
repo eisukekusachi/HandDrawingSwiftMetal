@@ -200,16 +200,13 @@ fileprivate func dependencies(
         documentsProjectFileStorage: documentsProjectFileStorage,
         localTextureFileRepository: localTextureFileRepository,
         projectCoreDataStorage: CoreDataStorage(
-            inMemory: "ProjectStorage",
-            bundle: CoreDataModels.bundle
+            inMemory: "ProjectStorage"
         ),
         textureLayersCoreDataStorage: CoreDataStorage(
-            inMemory: "TextureLayerStorage",
-            bundle: CoreDataModels.bundle
+            inMemory: "TextureLayerStorage"
         ),
         drawingToolCoreDataStorage: CoreDataStorage(
-            inMemory: "DrawingToolStorage",
-            bundle: CoreDataModels.bundle
+            inMemory: "DrawingToolStorage"
         )
     )
 }
