@@ -51,15 +51,26 @@ final class HandDrawingContentView: UIView {
     private var isResetTransformControlEnabled = true
     private var isComponentsInteractionEnabled = true
     private var resetTransformButtonWidthConstraint: NSLayoutConstraint?
+    private var didLoadEmbeddedContent = false
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        instantiateNib()
-        commonInit()
+        loadEmbeddedContentIfNeeded()
     }
+
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        instantiateNib()
+    }
+
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        loadEmbeddedContentIfNeeded()
+    }
+
+    private func loadEmbeddedContentIfNeeded() {
+        guard !didLoadEmbeddedContent else { return }
+        didLoadEmbeddedContent = true
+        assert(instantiateNib(), "Failed to load HandDrawingContentView.xib from Feature module bundle.")
         commonInit()
     }
 

@@ -802,8 +802,8 @@ extension HandDrawingViewController {
 
     public static func create(
         configuration: ProjectConfiguration
-    ) -> Self {
-        let viewController = Self()
+    ) -> HandDrawingViewController {
+        let viewController = HandDrawingViewController(nibName: "HandDrawingViewController", bundle: .module)
         viewController.configuration = configuration
         return viewController
     }

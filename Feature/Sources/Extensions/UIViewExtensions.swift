@@ -9,13 +9,16 @@ import UIKit
 
 extension UIView {
 
-    func instantiateNib() {
+    @discardableResult
+    func instantiateNib(bundle: Bundle = .module) -> Bool {
         let nibName = String(describing: type(of: self))
-        if let nib = Bundle.main.loadNibNamed(nibName, owner: self, options: nil)?.first as? UIView {
-            nib.frame = bounds
-            nib.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-            addSubview(nib)
+        guard let nib = bundle.loadNibNamed(nibName, owner: self, options: nil)?.first as? UIView else {
+            return false
         }
+        nib.frame = bounds
+        nib.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        addSubview(nib)
+        return true
     }
 
 }
