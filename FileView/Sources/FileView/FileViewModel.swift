@@ -47,9 +47,10 @@ final class FileViewModel: ObservableObject {
     var isSelectedFileOpen: Bool {
         guard
             let index = selectedIndex,
-            let item = fileList.item(index)
+            let item = fileList.item(index),
+            let currentOpenProjectTitle
         else { return false }
-        return item.fileURL == currentOpenFileURL
+        return item.title == currentOpenProjectTitle
     }
 
     /// Whether the delete confirmation dialog is presented
@@ -63,8 +64,8 @@ final class FileViewModel: ObservableObject {
 
     /// Stable reference to the selected item, used to keep selection after the list changes
     private weak var selectedItem: FileItem?
-    /// File URL of the canvas that is currently open outside this list
-    private var currentOpenFileURL: URL?
+    /// Title of the project that is currently open outside this list
+    private var currentOpenProjectTitle: String?
 
     /// Callbacks for create, rename, delete, and open actions
     private let eventHandler: FileViewEventHandler?
@@ -73,18 +74,17 @@ final class FileViewModel: ObservableObject {
 
     init(
         fileList: FileList,
-        currentOpenFileURL: URL? = nil,
+        currentOpenProjectTitle: String? = nil,
         eventHandler: FileViewEventHandler? = nil
     ) {
         self.fileList = fileList
         self.eventHandler = eventHandler
-        self.currentOpenFileURL = currentOpenFileURL
+        self.currentOpenProjectTitle = currentOpenProjectTitle
 
-        let initialIndex = fileList.index(fileURL: currentOpenFileURL)
-        // `didSet` does not run for property initialization, so set `selectedItem` explicitly
-        // before subscribing to `$items` (which would otherwise clear the selection).
-        self.selectedIndex = initialIndex
-        self.selectedItem = initialIndex.flatMap { fileList.item($0) }
+        let initialIndex = fileList.index(title: currentOpenProjectTitle ?? "")
+        let resolvedIndex = currentOpenProjectTitle == nil ? nil : initialIndex
+        self.selectedIndex = resolvedIndex
+        self.selectedItem = resolvedIndex.flatMap { fileList.item($0) }
 
         fileList.$items
             .sink { [weak self] items in
@@ -98,13 +98,6 @@ final class FileViewModel: ObservableObject {
             }
             .store(in: &cancellables)
     }
-
-    func setup(
-        selectedFileURL: URL? = nil
-    ) {
-        currentOpenFileURL = selectedFileURL
-        selectedIndex = fileList.index(fileURL: selectedFileURL)
-    }
 }
 
 extension FileViewModel {
@@ -113,8 +106,8 @@ extension FileViewModel {
 
         if selectedIndex != index {
             selectedIndex = index
-        } else if item.fileURL != currentOpenFileURL {
-            eventHandler?.onSelectItem(item.fileURL)
+        } else if item.title != currentOpenProjectTitle {
+            eventHandler?.onSelectItem(index)
         } else {
             requestingDismiss.send()
         }
@@ -155,7 +148,7 @@ extension FileViewModel {
             fileList.item(index) != nil
         else { return }
 
-        let isOpenFile = fileList.item(index)?.fileURL == currentOpenFileURL
+        let isOpenFile = fileList.item(index)?.title == currentOpenProjectTitle
 
         eventHandler?.onTapRename(index, draftName)
 
@@ -163,7 +156,7 @@ extension FileViewModel {
         selectedIndex = fileList.index(title: updatedItem.title)
 
         if isOpenFile {
-            currentOpenFileURL = updatedItem.fileURL
+            currentOpenProjectTitle = updatedItem.title
         }
     }
 

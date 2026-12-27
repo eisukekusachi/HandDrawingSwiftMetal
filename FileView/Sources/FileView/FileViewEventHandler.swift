@@ -10,12 +10,13 @@ public struct FileViewEventHandler {
     let onTapCreate: () -> Void
     let onTapRename: (Int, String) -> Void
     let onTapDelete: (Int) -> Void
-    let onSelectItem: (URL) -> Void
+    let onSelectItem: (Int) -> Void
+
     public init(
         onTapCreate: @escaping () -> Void,
         onTapRename: @escaping (Int, String) -> Void,
         onTapDelete: @escaping (Int) -> Void,
-        onSelectItem: @escaping (URL) -> Void
+        onSelectItem: @escaping (Int) -> Void
     ) {
         self.onTapCreate = onTapCreate
         self.onTapRename = onTapRename

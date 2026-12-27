@@ -9,7 +9,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HandDrawingContentView" customModule="HandDrawingSwiftMetal" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HandDrawingContentView" customModule="Feature">
             <connections>
                 <outlet property="baseView" destination="Rri-Cz-Fww" id="uqQ-av-Sq0"/>
                 <outlet property="brushDiameterView" destination="UxJ-dV-AbQ" id="bsG-sU-Tdc"/>

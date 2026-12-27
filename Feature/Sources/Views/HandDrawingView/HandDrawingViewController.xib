@@ -9,7 +9,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HandDrawingViewController" customModule="HandDrawingSwiftMetal" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HandDrawingViewController" customModule="Feature">
             <connections>
                 <outlet property="activityIndicatorView" destination="R1e-kl-sI1" id="8L1-6K-oZj"/>
                 <outlet property="contentView" destination="BPH-O1-Mzr" id="oXA-KF-xiY"/>
@@ -21,7 +21,7 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BPH-O1-Mzr" customClass="HandDrawingContentView" customModule="HandDrawingSwiftMetal" customModuleProvider="target">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BPH-O1-Mzr" customClass="HandDrawingContentView" customModule="Feature">
                     <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                 </view>

@@ -9,7 +9,7 @@ import MetalKit
 import Testing
 import TextureLayerView
 import UIKit
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 @MainActor
 struct TextureLayersStateTests {

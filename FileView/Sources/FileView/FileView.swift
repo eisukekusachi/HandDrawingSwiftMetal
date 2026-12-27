@@ -25,13 +25,13 @@ public struct FileView: View {
         strings: FileViewStrings = .init(),
         icons: FileViewIcons = .init(),
         eventHandler: FileViewEventHandler? = nil,
-        currentOpenFileURL: URL? = nil
+        currentOpenProjectTitle: String? = nil
     ) {
         self._fileList = ObservedObject(wrappedValue: fileList)
         self._viewModel = StateObject(
             wrappedValue: FileViewModel(
                 fileList: fileList,
-                currentOpenFileURL: currentOpenFileURL,
+                currentOpenProjectTitle: currentOpenProjectTitle,
                 eventHandler: eventHandler
             )
         )
@@ -293,19 +293,15 @@ private enum FileViewPreviewData {
         fileSuffix: "zip",
         items: [
             .init(
-                thumbnail: FileViewPreviewData.thumbnail(color: .systemBlue),
-                fileURL: URL(fileURLWithPath: "/tmp/Test.zip")
+                title: "Test",
+                thumbnail: FileViewPreviewData.thumbnail(color: .systemBlue)
             ),
             .init(
-                thumbnail: FileViewPreviewData.thumbnail(color: .systemOrange),
-                fileURL: URL(fileURLWithPath: "/tmp/Sketch.zip")
+                title: "Sketch",
+                thumbnail: FileViewPreviewData.thumbnail(color: .systemOrange)
             ),
-            .init(
-                fileURL: URL(fileURLWithPath: "/tmp/Draft.zip")
-            ),
-            .init(
-                fileURL: URL(fileURLWithPath: "/tmp/LongName.zip")
-            )
+            .init(title: "Draft"),
+            .init(title: "LongName")
         ]
     )
     return FileView(

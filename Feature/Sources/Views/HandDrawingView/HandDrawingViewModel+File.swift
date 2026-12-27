@@ -34,10 +34,10 @@ extension HandDrawingViewModel {
                     )
 
                     return FileItem(
+                        title: zipFileURL.deletingPathExtension().lastPathComponent,
                         createdAt: projectMetaData.createdAt,
                         updatedAt: projectMetaData.updatedAt,
-                        thumbnail: thumbnailData.flatMap(UIImage.init(data:)),
-                        fileURL: zipFileURL
+                        thumbnail: thumbnailData.flatMap(UIImage.init(data:))
                     )
                 }
             } catch {
@@ -74,7 +74,9 @@ extension HandDrawingViewModel {
             )
         }
 
-        try dependencies.documentsProjectFileStorage.removeFile(at: item.fileURL)
+        try dependencies.documentsProjectFileStorage.removeFile(
+            at: fileURL(projectName: item.title)
+        )
         fileList.deleteItem(title: item.title)
     }
 
@@ -97,9 +99,9 @@ extension HandDrawingViewModel {
             )
         }
 
-        let oldFileURL = item.fileURL
         let oldTitle = item.title
-        let normalizedName = URL.normalizedName(
+        let oldFileURL = fileURL(projectName: oldTitle)
+        let normalizedName = normalizedProjectTitle(
             fallbackName: oldTitle,
             newName: newName
         )
@@ -122,7 +124,7 @@ extension HandDrawingViewModel {
 
         try dependencies.documentsProjectFileStorage.renameFile(src: oldFileURL, dst: newFileURL)
 
-        if oldFileURL == fileURL(projectName: project.currentProjectName) {
+        if oldTitle == project.currentProjectName {
             project.update(
                 projectName: uniqueName,
                 updatedAt: Date()
@@ -214,5 +216,16 @@ private extension HandDrawingViewModel {
                 selectedIndex: eraser.index
             )
         }
+    }
+
+    func normalizedProjectTitle(
+        fallbackName: String,
+        newName: String
+    ) -> String {
+        let trimmedName = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let intermediate = trimmedName.isEmpty ? fallbackName : trimmedName
+        let sanitized = URL.sanitizedName(intermediate)
+        let trimmedSanitized = sanitized.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmedSanitized.isEmpty ? fallbackName : trimmedSanitized
     }
 }

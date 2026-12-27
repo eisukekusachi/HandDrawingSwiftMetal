@@ -6,7 +6,7 @@
 //
 
 import XCTest
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 class HandDrawingSwiftMetalTests: XCTestCase {
 

@@ -13,19 +13,17 @@ let package = Package(
             targets: ["FileView"]
         ),
     ],
-    dependencies: [
-        .package(path: "../Core"),
-    ],
+    dependencies: [],
     targets: [
         .target(
             name: "FileView",
-            dependencies: ["Core"],
+            dependencies: [],
             path: "Sources",
             resources: [
                 .process("FileView/Resources")
             ]
         ),
-		.testTarget(
+        .testTarget(
             name: "FileViewTests",
             dependencies: ["FileView"],
             path: "Tests"

@@ -5,12 +5,8 @@
 import SwiftUI
 
 extension View {
-    /// Runs `action` only once for the lifetime of this view identity
-    func onFirstAppear(_ action: @escaping () -> Void) -> some View {
-        modifier(OnFirstAppearModifier(action: action))
-    }
-
     /// Blocks interaction and shows a readable gray when `isDisabled` is true.
+    /// Avoids `.disabled(_:)` so iOS does not apply an extra dimming pass on top of the label color.
     public func grayedOutWhenDisabled(
         _ isDisabled: Bool,
         enabledColor: Color = Color.accentColor,
@@ -68,20 +64,6 @@ extension View {
 }
 
 // MARK: - Modifiers
-
-private struct OnFirstAppearModifier: ViewModifier {
-    @State private var didAppear = false
-    let action: () -> Void
-
-    func body(content: Content) -> some View {
-        content
-            .onAppear {
-                guard !didAppear else { return }
-                didAppear = true
-                action()
-            }
-    }
-}
 
 private struct DestructiveConfirmAlertModifier: ViewModifier {
     let title: String

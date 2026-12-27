@@ -7,7 +7,7 @@
 
 import Testing
 import UIKit
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 @MainActor
 struct DrawingToolTests {

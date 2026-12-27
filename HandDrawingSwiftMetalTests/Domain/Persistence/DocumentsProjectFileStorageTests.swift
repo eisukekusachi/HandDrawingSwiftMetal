@@ -5,7 +5,7 @@
 import Core
 import Foundation
 import Testing
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 @MainActor
 struct DocumentsProjectFileStorageTests {

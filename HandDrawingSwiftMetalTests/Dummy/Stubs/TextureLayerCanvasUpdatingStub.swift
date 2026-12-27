@@ -2,7 +2,7 @@
 //  Created by Eisuke Kusachi
 //
 
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 @MainActor
 final class TextureLayerCanvasUpdatingStub: TextureLayerCanvasUpdating {

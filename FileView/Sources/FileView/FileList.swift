@@ -5,42 +5,26 @@
 //
 
 import Combine
-import Core
 import Foundation
 
 /// Presentation state for the saved-file list shown in FileView.
 ///
-/// - Note: `FileItem.title` values under the Documents directory are unique,
-///   so they are used as the lookup key.
-/// - Note: Only items that match `naming` are kept.
+/// - Note: `FileItem.title` values are unique within the list and are used as the lookup key.
 @MainActor
 public final class FileList: ObservableObject {
 
-    /// Domain rules for file names and supported extensions.
-    public let naming: FileNaming
-
     /// Path extension without `.` accepted by this list.
-    public var fileSuffix: String { naming.fileSuffix }
+    public let fileSuffix: String
 
     /// Files shown in the list
     @Published public private(set) var items: [FileItem] = []
 
     public init(
-        naming: FileNaming,
-        items: [FileItem] = []
-    ) {
-        self.naming = naming
-        self.items = items.filter { naming.isSupportedFileURL($0.fileURL) }
-    }
-
-    public convenience init(
         fileSuffix: String,
         items: [FileItem] = []
     ) {
-        self.init(
-            naming: .init(fileSuffix: fileSuffix),
-            items: items
-        )
+        self.fileSuffix = Self.normalizedFileSuffix(fileSuffix)
+        self.items = items
     }
 }
 
@@ -48,12 +32,6 @@ extension FileList {
     /// Returns the index of the first item that matches the specified title
     public func index(title: String) -> Int? {
         items.firstIndex(where: { $0.title == title })
-    }
-
-    /// Returns the index of the item whose title matches `fileURL.baseName`.
-    public func index(fileURL: URL?) -> Int? {
-        guard let fileURL else { return nil }
-        return index(title: fileURL.baseName)
     }
 
     public func item(_ index: Int) -> FileItem? {
@@ -91,15 +69,15 @@ extension FileList {
         self.items = items
     }
 
-    /// Updates the list from `fileURLs` (one row per URL, sorted by `order`).
+    /// Replaces the list from host-scanned file URLs.
     ///
-    /// Rows whose title is already in memory are reused unchanged; `makeItemFromDocuments` runs only for new titles.
+    /// Rows whose title is already in memory are reused unchanged; `makeItem` runs only for new titles.
     public func updateItems(
         from fileURLs: [URL],
         by order: (FileItem, FileItem) -> Bool = { $0.updatedAt > $1.updatedAt },
-        makeItemFromDocuments: (URL) async throws -> FileItem?
+        makeItem: (URL) async throws -> FileItem?
     ) async rethrows {
-        let supportedURLs = fileURLs.filter(naming.isSupportedFileURL)
+        let supportedURLs = fileURLs.filter(isSupportedFileURL)
 
         let existingItemDictionary = Dictionary(
             uniqueKeysWithValues: items.map { ($0.title, $0) }
@@ -109,12 +87,11 @@ extension FileList {
         loadedItems.reserveCapacity(supportedURLs.count)
 
         for fileURL in supportedURLs {
-            let title = fileURL.baseName
+            let title = fileURL.deletingPathExtension().lastPathComponent
 
-            // Reuse the in-memory row; otherwise load from disk.
             if let existing = existingItemDictionary[title] {
                 loadedItems.append(existing)
-            } else if let newRow = try await makeItemFromDocuments(fileURL) {
+            } else if let newRow = try await makeItem(fileURL) {
                 loadedItems.append(newRow)
             }
         }
@@ -123,24 +100,15 @@ extension FileList {
         self.items = loadedItems
     }
 
-    /// Renames the item with the matching title
+    /// Renames the item with the matching title.
     public func renameItem(
         title: String,
         newTitle: String
     ) {
         guard let index = index(title: title) else { return }
 
-        let item = items[index]
-        let newFileURL = URL.fileURL(
-            in: item.fileURL.deletingLastPathComponent(),
-            name: newTitle,
-            fileSuffix: naming.fileSuffix
-        )
-
         let items = self.items
-        items[index].update(
-            fileURL: newFileURL
-        )
+        items[index].update(title: newTitle)
         self.items = items
     }
 
@@ -149,5 +117,15 @@ extension FileList {
         var items = self.items
         items.removeAll { $0.title == title }
         self.items = items
+    }
+}
+
+private extension FileList {
+    static func normalizedFileSuffix(_ raw: String) -> String {
+        String(raw.drop(while: { $0 == "." }))
+    }
+
+    func isSupportedFileURL(_ url: URL) -> Bool {
+        !url.hasDirectoryPath && url.pathExtension == fileSuffix
     }
 }
