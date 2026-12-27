@@ -1,7 +1,7 @@
 // swift-tools-version: 6.1
 //
-// Feature — presentation layer for HandDrawing. Depends on Core for foundation.
-// View packages and UI code will live here as the migration proceeds.
+// Feature — presentation layer: screens, view models, UI state, and app domain
+// wired to Core and *View packages.
 
 import PackageDescription
 
@@ -18,12 +18,29 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../Core"),
+        .package(path: "../CanvasView"),
+        .package(path: "../FileView"),
+        .package(path: "../TextureLayerView"),
+        .package(path: "../PaletteView"),
+        .package(path: "../PaletteEditView"),
+        .package(path: "../PopupView"),
     ],
     targets: [
         .target(
             name: "Feature",
-            dependencies: ["Core"],
+            dependencies: [
+                "Core",
+                "CanvasView",
+                "FileView",
+                "TextureLayerView",
+                "PaletteView",
+                "PaletteEditView",
+                "PopupView",
+            ],
             path: "Sources",
+            resources: [
+                .process("Resources")
+            ],
             swiftSettings: [
                 .swiftLanguageMode(.v5)
             ]

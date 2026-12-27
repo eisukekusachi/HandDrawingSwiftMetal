@@ -15,7 +15,7 @@ import UIKit
 
 @preconcurrency import MetalKit
 
-class HandDrawingViewController: UIViewController {
+public class HandDrawingViewController: UIViewController {
 
     @IBOutlet private weak var contentView: HandDrawingContentView!
 
@@ -131,7 +131,7 @@ class HandDrawingViewController: UIViewController {
         thumbnailFileName: configuration.thumbnailFileName
     )
 
-    override func viewDidLoad() {
+    public override func viewDidLoad() {
         guard let defaultDevice = MTLCreateSystemDefaultDevice() else {
             fatalError("Metal is not supported on this device.")
         }
@@ -196,7 +196,7 @@ class HandDrawingViewController: UIViewController {
         }
     }
 
-    override func viewDidAppear(_ animated: Bool) {
+    public override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         undoCanvasCoordinator.attachUndoManagerIfNeeded(
             undoCount: configuration.undoCount,
@@ -204,7 +204,7 @@ class HandDrawingViewController: UIViewController {
         )
     }
 
-    override func viewDidLayoutSubviews() {
+    public override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         popupPassthroughView?.syncPopupLayout()
     }
@@ -800,7 +800,7 @@ extension HandDrawingViewController {
 
 extension HandDrawingViewController {
 
-    static func create(
+    public static func create(
         configuration: ProjectConfiguration
     ) -> Self {
         let viewController = Self()

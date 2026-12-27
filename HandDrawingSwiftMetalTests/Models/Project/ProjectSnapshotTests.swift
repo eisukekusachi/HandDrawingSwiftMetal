@@ -4,7 +4,7 @@
 
 import Foundation
 import Testing
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 struct ProjectSnapshotTests {
 

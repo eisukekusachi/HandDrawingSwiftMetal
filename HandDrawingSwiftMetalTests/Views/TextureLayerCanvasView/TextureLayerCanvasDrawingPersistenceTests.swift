@@ -7,7 +7,7 @@ import Core
 import MetalKit
 import Testing
 import TextureLayerView
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 @Suite(.serialized)
 @MainActor

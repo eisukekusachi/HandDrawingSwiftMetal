@@ -3,7 +3,7 @@
 //
 
 import Foundation
-import HandDrawingSwiftMetal
+@testable import Feature
 import TextureLayerView
 
 public extension TextureLayerModel {

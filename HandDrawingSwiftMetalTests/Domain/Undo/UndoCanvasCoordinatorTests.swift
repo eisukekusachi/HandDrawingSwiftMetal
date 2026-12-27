@@ -8,7 +8,7 @@ import MetalKit
 import Testing
 import TextureLayerView
 
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 @MainActor
 struct UndoCanvasCoordinatorTests {

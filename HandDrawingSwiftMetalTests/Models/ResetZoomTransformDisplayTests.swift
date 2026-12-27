@@ -5,7 +5,7 @@
 import CoreGraphics
 import Testing
 
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 struct ResetZoomTransformDisplayTests {
 

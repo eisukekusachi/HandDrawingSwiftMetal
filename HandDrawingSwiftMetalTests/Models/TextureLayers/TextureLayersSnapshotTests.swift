@@ -7,7 +7,7 @@ import CoreGraphics
 import Foundation
 import Testing
 import TextureLayerView
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 struct TextureLayersSnapshotTests {
 

@@ -7,6 +7,7 @@
 
 import CanvasView
 import Core
+import Feature
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {

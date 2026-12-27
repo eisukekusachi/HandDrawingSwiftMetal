@@ -9,7 +9,7 @@ import Foundation
 import MetalKit
 import Testing
 
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 @Suite(.serialized)
 @MainActor

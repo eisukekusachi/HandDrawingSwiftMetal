@@ -5,7 +5,7 @@
 import CanvasView
 import MetalKit
 
-@testable import HandDrawingSwiftMetal
+@testable import Feature
 
 @MainActor
 final class UndoCanvasTargetStub: UndoCanvasTarget {
