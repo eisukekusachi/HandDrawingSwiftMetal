@@ -218,7 +218,7 @@ private extension HandDrawingViewModel {
         }
     }
 
-    func normalizedProjectTitle(
+    static func normalizedProjectTitle(
         fallbackName: String,
         newName: String
     ) -> String {
