@@ -239,6 +239,19 @@ struct FileListTests {
 
     @Suite
     @MainActor
+    struct FileSuffix {
+        @Test
+        func `Verify that fileSuffix drops a leading dot`() {
+            let subject: Subject = .init(fileSuffix: ".zip")
+            #expect(subject.fileSuffix == "zip")
+
+            let subject2: Subject = .init(fileSuffix: "..zip")
+            #expect(subject2.fileSuffix == "zip")
+        }
+    }
+
+    @Suite
+    @MainActor
     struct RenameItem {
         @Test
         func `Verify that the name of the matching item is overwritten`() {

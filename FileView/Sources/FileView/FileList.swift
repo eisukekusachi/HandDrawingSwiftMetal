@@ -13,31 +13,18 @@ import Foundation
 @MainActor
 public final class FileList: ObservableObject {
 
-    /// Domain rules for file names and supported extensions.
-    public let naming: FileNaming
-
     /// Path extension without `.` accepted by this list.
-    public var fileSuffix: String { naming.fileSuffix }
+    public let fileSuffix: String
 
     /// Files shown in the list
     @Published public private(set) var items: [FileItem] = []
 
     public init(
-        naming: FileNaming,
-        items: [FileItem] = []
-    ) {
-        self.naming = naming
-        self.items = items
-    }
-
-    public convenience init(
         fileSuffix: String,
         items: [FileItem] = []
     ) {
-        self.init(
-            naming: .init(fileSuffix: fileSuffix),
-            items: items
-        )
+        self.fileSuffix = Self.normalizedFileSuffix(fileSuffix)
+        self.items = items
     }
 }
 
@@ -90,7 +77,7 @@ extension FileList {
         by order: (FileItem, FileItem) -> Bool = { $0.updatedAt > $1.updatedAt },
         makeItem: (URL) async throws -> FileItem?
     ) async rethrows {
-        let supportedURLs = fileURLs.filter(naming.isSupportedFileURL)
+        let supportedURLs = fileURLs.filter(isSupportedFileURL)
 
         let existingItemDictionary = Dictionary(
             uniqueKeysWithValues: items.map { ($0.title, $0) }
@@ -130,5 +117,15 @@ extension FileList {
         var items = self.items
         items.removeAll { $0.title == title }
         self.items = items
+    }
+}
+
+private extension FileList {
+    static func normalizedFileSuffix(_ raw: String) -> String {
+        String(raw.drop(while: { $0 == "." }))
+    }
+
+    func isSupportedFileURL(_ url: URL) -> Bool {
+        !url.hasDirectoryPath && url.pathExtension == fileSuffix
     }
 }

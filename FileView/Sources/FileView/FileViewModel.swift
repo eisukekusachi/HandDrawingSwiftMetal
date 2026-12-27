@@ -98,17 +98,6 @@ final class FileViewModel: ObservableObject {
             }
             .store(in: &cancellables)
     }
-
-    func setup(
-        selectedProjectTitle: String? = nil
-    ) {
-        currentOpenProjectTitle = selectedProjectTitle
-        if let selectedProjectTitle {
-            selectedIndex = fileList.index(title: selectedProjectTitle)
-        } else {
-            selectedIndex = nil
-        }
-    }
 }
 
 extension FileViewModel {

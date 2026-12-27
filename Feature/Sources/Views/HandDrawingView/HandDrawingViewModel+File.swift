@@ -101,7 +101,7 @@ extension HandDrawingViewModel {
 
         let oldTitle = item.title
         let oldFileURL = fileURL(projectName: oldTitle)
-        let normalizedName = Self.normalizedProjectTitle(
+        let normalizedName = normalizedProjectTitle(
             fallbackName: oldTitle,
             newName: newName
         )
@@ -218,7 +218,7 @@ private extension HandDrawingViewModel {
         }
     }
 
-    static func normalizedProjectTitle(
+    func normalizedProjectTitle(
         fallbackName: String,
         newName: String
     ) -> String {

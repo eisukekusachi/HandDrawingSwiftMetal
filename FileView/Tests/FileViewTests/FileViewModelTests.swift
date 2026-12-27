@@ -41,10 +41,6 @@ struct FileViewModelTests {
                 fileList: .init(fileSuffix: "zip", items: [])
             )
 
-            subject.setup(
-                selectedProjectTitle: nil
-            )
-
             #expect(subject.deleteDisabled == true)
         }
 
@@ -58,10 +54,6 @@ struct FileViewModelTests {
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
                 )
-            )
-
-            subject.setup(
-                selectedProjectTitle: nil
             )
 
             #expect(subject.selectedIndex == nil)
@@ -79,11 +71,8 @@ struct FileViewModelTests {
                 fileList: .init(
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
-                )
-            )
-
-            subject.setup(
-                selectedProjectTitle: fileItemB.title
+                ),
+                currentOpenProjectTitle: fileItemB.title
             )
 
             subject.selectedIndex = index
@@ -121,11 +110,8 @@ struct FileViewModelTests {
                 fileList: .init(
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
-                )
-            )
-
-            subject.setup(
-                selectedProjectTitle: fileItemA.title
+                ),
+                currentOpenProjectTitle: fileItemA.title
             )
 
             #expect(subject.selectedIndex == 0)
@@ -136,10 +122,6 @@ struct FileViewModelTests {
         func `Verify that rename is disabled when the file list is empty`() {
             let subject: Subject = .init(
                 fileList: .init(fileSuffix: "zip", items: [])
-            )
-
-            subject.setup(
-                selectedProjectTitle: nil
             )
 
             #expect(subject.renameDisabled == true)
@@ -157,10 +139,6 @@ struct FileViewModelTests {
                 )
             )
 
-            subject.setup(
-                selectedProjectTitle: nil
-            )
-
             #expect(subject.selectedIndex == nil)
             #expect(subject.renameDisabled == true)
         }
@@ -176,11 +154,8 @@ struct FileViewModelTests {
                 fileList: .init(
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
-                )
-            )
-
-            subject.setup(
-                selectedProjectTitle: fileItemA.title
+                ),
+                currentOpenProjectTitle: fileItemA.title
             )
 
             subject.selectedIndex = index
@@ -219,10 +194,8 @@ struct FileViewModelTests {
                 items: [fileItemA, fileItemB]
             )
             let subject: Subject = .init(
-                fileList: fileList
-            )
-            subject.setup(
-                selectedProjectTitle: fileItemB.title
+                fileList: fileList,
+                currentOpenProjectTitle: fileItemB.title
             )
 
             #expect(subject.selectedIndex == 1)
@@ -247,15 +220,13 @@ struct FileViewModelTests {
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
                 ),
+                currentOpenProjectTitle: fileItemA.title,
                 eventHandler: .init(
                     onTapCreate: {},
                     onTapRename: { _, _ in },
                     onTapDelete: { _ in },
                     onSelectItem: { openedIndex = $0 }
                 )
-            )
-            subject.setup(
-                selectedProjectTitle: fileItemA.title
             )
 
             // Highlight the item
@@ -276,10 +247,8 @@ struct FileViewModelTests {
                 fileList: .init(
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
-                )
-            )
-            subject.setup(
-                selectedProjectTitle: fileItemA.title
+                ),
+                currentOpenProjectTitle: fileItemA.title
             )
 
             var didRequestDismiss = false
@@ -308,6 +277,7 @@ struct FileViewModelTests {
 
             let subject: Subject = .init(
                 fileList: fileList,
+                currentOpenProjectTitle: fileItemA.title,
                 eventHandler: .init(
                     onTapCreate: {},
                     onTapRename: { index, name in
@@ -318,7 +288,6 @@ struct FileViewModelTests {
                     onSelectItem: { _ in }
                 )
             )
-            subject.setup(selectedProjectTitle: fileItemA.title)
 
             subject.onTapRename()
             #expect(subject.isShowingRenameDialog == true)
@@ -388,10 +357,8 @@ struct FileViewModelTests {
                 fileList: .init(
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
-                )
-            )
-            subject.setup(
-                selectedProjectTitle: fileItemB.title
+                ),
+                currentOpenProjectTitle: fileItemB.title
             )
 
             #expect(subject.isShowingDeleteConfirmDialog == false)
@@ -412,9 +379,6 @@ struct FileViewModelTests {
                     items: [fileItemA, fileItemB]
                 )
             )
-            subject.setup(
-                selectedProjectTitle: nil
-            )
 
             subject.onTapDelete()
 
@@ -432,15 +396,13 @@ struct FileViewModelTests {
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
                 ),
+                currentOpenProjectTitle: fileItemB.title,
                 eventHandler: .init(
                     onTapCreate: {},
                     onTapRename: { _, _ in },
                     onTapDelete: { deletedIndex = $0 },
                     onSelectItem: { _ in }
                 )
-            )
-            subject.setup(
-                selectedProjectTitle: fileItemB.title
             )
 
             subject.confirmDelete()
@@ -465,9 +427,6 @@ struct FileViewModelTests {
                     onTapDelete: { deletedIndex = $0 },
                     onSelectItem: { _ in }
                 )
-            )
-            subject.setup(
-                selectedProjectTitle: nil
             )
 
             subject.confirmDelete()
