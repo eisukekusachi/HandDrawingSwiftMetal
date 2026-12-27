@@ -7,15 +7,13 @@
 import UIKit
 
 public class FileItem: Identifiable {
-    /// Documents directory files have unique URLs, so `fileURL` is used as the identity.
-    public var id: URL { fileURL }
+    /// Titles are unique in the host file list, so `title` is the identity.
+    public var id: String { title }
 
+    public private(set) var title: String
     public private(set) var createdAt: Date
     public private(set) var updatedAt: Date
     public private(set) var thumbnail: UIImage?
-    public private(set) var fileURL: URL
-
-    public var title: String { fileURL.baseName }
 
     /// How `update(thumbnail:)` should treat the thumbnail.
     enum ThumbnailUpdate {
@@ -26,23 +24,23 @@ public class FileItem: Identifiable {
     }
 
     public init(
+        title: String,
         createdAt: Date = .init(),
         updatedAt: Date = .init(),
-        thumbnail: UIImage? = nil,
-        fileURL: URL
+        thumbnail: UIImage? = nil
     ) {
+        self.title = title
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.thumbnail = thumbnail
-        self.fileURL = fileURL
     }
 
     func update(
-        fileURL: URL? = nil,
+        title: String? = nil,
         updatedAt: Date? = nil,
         thumbnail: ThumbnailUpdate = .unchanged
     ) {
-        if let fileURL { self.fileURL = fileURL }
+        if let title { self.title = title }
         if let updatedAt { self.updatedAt = updatedAt }
 
         switch thumbnail {

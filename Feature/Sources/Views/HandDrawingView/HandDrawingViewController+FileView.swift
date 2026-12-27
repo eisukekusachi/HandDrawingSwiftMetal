@@ -4,7 +4,6 @@
 //  Created by Eisuke Kusachi on 2026/09/13.
 //
 
-import Core
 import FileView
 import SwiftUI
 import UIKit
@@ -23,13 +22,11 @@ extension HandDrawingViewController {
                 onTapDelete: { [weak self] index in
                     self?.viewModel.onTapDeleteFile(index)
                 },
-                onSelectItem: { [weak self] zipFileURL in
-                    self?.viewModel.onSelectFile(zipFileURL)
+                onSelectItem: { [weak self] index in
+                    self?.viewModel.onSelectFile(at: index)
                 }
             ),
-            currentOpenFileURL: viewModel.fileURL(
-                projectName: viewModel.project.currentProjectName
-            )
+            currentOpenProjectTitle: viewModel.project.currentProjectName
         )
 
         let vc = UIHostingController(rootView: fileView)

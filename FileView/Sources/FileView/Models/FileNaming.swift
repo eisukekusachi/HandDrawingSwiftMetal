@@ -27,7 +27,7 @@ public struct FileNaming: Sendable, Equatable {
         existingTitles: some Sequence<String>
     ) -> String {
         let titles = Set(existingTitles)
-        let sanitized = URL.sanitizedName(baseName)
+        let sanitized = Self.sanitizedTitle(baseName)
         var newName = sanitized
         var suffix = 2
 
@@ -37,5 +37,15 @@ public struct FileNaming: Sendable, Equatable {
         }
 
         return newName
+    }
+}
+
+private extension FileNaming {
+    static func sanitizedTitle(_ raw: String) -> String {
+        var string = raw
+        for char in ["/", "\\", ":", "?", "%", "*", "|", "\"", "<", ">"] {
+            string = string.replacingOccurrences(of: char, with: "")
+        }
+        return string
     }
 }

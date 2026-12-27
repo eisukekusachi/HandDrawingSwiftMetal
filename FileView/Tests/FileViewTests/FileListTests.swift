@@ -20,38 +20,37 @@ struct FileListTests {
         func `Verify that update refreshes updatedAt for an existing title`() {
             let subject: Subject = .init(fileSuffix: "zip")
 
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
+            let fileItemA = FileItem(title: "a")
             let newUpdatedAt = Date()
             let fileItemUpdated = FileItem(
-                updatedAt: newUpdatedAt,
-                fileURL: fileItemA.fileURL
+                title: fileItemA.title,
+                updatedAt: newUpdatedAt
             )
 
             subject.append(fileItemA)
             subject.update(fileItemUpdated)
 
             #expect(subject.items.count == 1)
-            #expect(subject.items[0].fileURL == fileItemA.fileURL)
+            #expect(subject.items[0].title == fileItemA.title)
             #expect(subject.items[0].updatedAt == newUpdatedAt)
         }
 
         @Test
         func `Verify that update clears thumbnail when the update has no thumbnail`() {
-            let fileURL = URL(fileURLWithPath: "/tmp/a.zip")
             let subject: Subject = .init(fileSuffix: "zip")
 
             subject.append(
                 FileItem(
-                    thumbnail: UIImage(),
-                    fileURL: fileURL
+                    title: "a",
+                    thumbnail: UIImage()
                 )
             )
             #expect(subject.items[0].thumbnail != nil)
 
             subject.update(
                 FileItem(
-                    thumbnail: nil,
-                    fileURL: fileURL
+                    title: "a",
+                    thumbnail: nil
                 )
             )
             #expect(subject.items[0].thumbnail == nil)
@@ -61,7 +60,7 @@ struct FileListTests {
         func `Verify that update ignores unknown titles`() {
             let subject: Subject = .init(fileSuffix: "zip")
 
-            subject.update(FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip")))
+            subject.update(FileItem(title: "a"))
 
             #expect(subject.items.isEmpty)
         }
@@ -73,16 +72,16 @@ struct FileListTests {
         @Test
         func `Verify that sortItems orders items by updatedAt with the newest first`() {
             let fileItemA = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 1),
-                fileURL: URL(fileURLWithPath: "/tmp/a.zip")
+                title: "a",
+                updatedAt: Date(timeIntervalSince1970: 1)
             )
             let fileItemB = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 3),
-                fileURL: URL(fileURLWithPath: "/tmp/b.zip")
+                title: "b",
+                updatedAt: Date(timeIntervalSince1970: 3)
             )
             let fileItemC = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 2),
-                fileURL: URL(fileURLWithPath: "/tmp/c.zip")
+                title: "c",
+                updatedAt: Date(timeIntervalSince1970: 2)
             )
 
             let subject: Subject = .init(
@@ -94,7 +93,6 @@ struct FileListTests {
 
             subject.sortItems()
 
-            // Newest updatedAt first.
             #expect(subject.items.map(\.title) == ["b", "c", "a"])
             #expect(subject.items.map(\.updatedAt) == [
                 fileItemB.updatedAt,
@@ -110,51 +108,47 @@ struct FileListTests {
         @Test
         func `Verify that updateItems builds sorted items from the given URLs`() async {
             let older = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 1),
-                fileURL: URL(fileURLWithPath: "/tmp/older.zip")
+                title: "older",
+                updatedAt: Date(timeIntervalSince1970: 1)
             )
             let newer = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 2),
-                fileURL: URL(fileURLWithPath: "/tmp/newer.zip")
+                title: "newer",
+                updatedAt: Date(timeIntervalSince1970: 2)
             )
             let ignored = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 3),
-                fileURL: URL(fileURLWithPath: "/tmp/ignored.txt")
+                title: "ignored",
+                updatedAt: Date(timeIntervalSince1970: 3)
             )
 
             let subject: Subject = .init(fileSuffix: "zip")
 
             await subject.updateItems(
                 from: [
-                    older.fileURL,
-                    newer.fileURL,
-                    ignored.fileURL
+                    URL(fileURLWithPath: "/tmp/older.zip"),
+                    URL(fileURLWithPath: "/tmp/newer.zip"),
+                    URL(fileURLWithPath: "/tmp/ignored.txt")
                 ]
             ) { fileURL in
-                // Production would create a FileItem here, the test reuses the fixtures above.
-                [newer, older, ignored].first { $0.fileURL == fileURL }
+                let title = fileURL.deletingPathExtension().lastPathComponent
+                return [newer, older, ignored].first { $0.title == title }
             }
 
-            // Only suffix-matching items remain, sorted by updatedAt descending.
-            #expect(subject.items.map(\.fileURL) == [
-                newer.fileURL,
-                older.fileURL
-            ])
+            #expect(subject.items.map(\.title) == ["newer", "older"])
         }
 
         @Test
         func `Verify that updateItems reuses existing titles and only builds new ones`() async {
             let existing = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 1),
-                fileURL: URL(fileURLWithPath: "/tmp/existing.zip")
+                title: "existing",
+                updatedAt: Date(timeIntervalSince1970: 1)
             )
             let newItem = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 2),
-                fileURL: URL(fileURLWithPath: "/tmp/new.zip")
+                title: "new",
+                updatedAt: Date(timeIntervalSince1970: 2)
             )
             let removed = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 3),
-                fileURL: URL(fileURLWithPath: "/tmp/removed.zip")
+                title: "removed",
+                updatedAt: Date(timeIntervalSince1970: 3)
             )
 
             let subject: Subject = .init(
@@ -165,18 +159,18 @@ struct FileListTests {
             var madeURLs: [URL] = []
 
             await subject.updateItems(
-                from: [existing.fileURL, newItem.fileURL]
+                from: [
+                    URL(fileURLWithPath: "/tmp/existing.zip"),
+                    URL(fileURLWithPath: "/tmp/new.zip")
+                ]
             ) { fileURL in
                 madeURLs.append(fileURL)
-                // Production would create a FileItem here; the test reuses the fixtures above.
-                return [newItem].first { $0.fileURL == fileURL }
+                let title = fileURL.deletingPathExtension().lastPathComponent
+                return [newItem].first { $0.title == title }
             }
 
-            // New titles are added,
-            // existing titles are reused,
-            // titles absent from the input URLs are removed.
-            #expect(madeURLs == [newItem.fileURL])
-            #expect(subject.items.map(\.fileURL) == [newItem.fileURL, existing.fileURL])
+            #expect(madeURLs == [URL(fileURLWithPath: "/tmp/new.zip")])
+            #expect(subject.items.map(\.title) == ["new", "existing"])
             #expect(subject.items.contains { $0 === existing })
             #expect(subject.items.contains { $0.title == "removed" } == false)
         }
@@ -184,13 +178,13 @@ struct FileListTests {
         @Test
         func `Verify that updateItems does not refresh metadata for existing titles`() async {
             let existing = FileItem(
-                updatedAt: Date(timeIntervalSince1970: 1),
-                fileURL: URL(fileURLWithPath: "/tmp/existing.zip")
+                title: "existing",
+                updatedAt: Date(timeIntervalSince1970: 1)
             )
             let newItem = FileItem(
+                title: "existing",
                 updatedAt: Date(timeIntervalSince1970: 2),
-                thumbnail: UIImage(),
-                fileURL: existing.fileURL
+                thumbnail: UIImage()
             )
             let subject: Subject = .init(
                 fileSuffix: "zip",
@@ -199,13 +193,11 @@ struct FileListTests {
 
             var madeURLs: [URL] = []
 
-            await subject.updateItems(from: [existing.fileURL]) { fileURL in
+            await subject.updateItems(from: [URL(fileURLWithPath: "/tmp/existing.zip")]) { fileURL in
                 madeURLs.append(fileURL)
-                // Production would create a FileItem here; the test reuses the fixtures above.
-                return [newItem].first { $0.fileURL == fileURL }
+                return [newItem].first { $0.title == existing.title }
             }
 
-            // If the file URL is already registered, makeItemFromDocuments is skipped.
             #expect(madeURLs.isEmpty)
             #expect(subject.items.count == 1)
             #expect(subject.items[0] === existing)
@@ -219,55 +211,29 @@ struct FileListTests {
     struct IndexInItems {
         @Test
         func `Verify that index returns the position of the matching item`() {
-            let urlA = URL(fileURLWithPath: "/tmp/a.zip")
-            let urlB = URL(fileURLWithPath: "/tmp/b.zip")
-
             let subject: Subject = .init(
                 fileSuffix: "zip",
                 items: [
-                    .init(fileURL: urlA),
-                    .init(fileURL: urlB)
+                    .init(title: "a"),
+                    .init(title: "b")
                 ]
             )
 
             #expect(subject.index(title: "a") == 0)
             #expect(subject.index(title: "b") == 1)
-            #expect(subject.index(fileURL: urlB) == 1)
         }
 
         @Test
         func `Verify that index returns nil when no item matches`() {
-            let urlA = URL(fileURLWithPath: "/tmp/a.zip")
-            let urlB = URL(fileURLWithPath: "/tmp/b.zip")
-
             let subject: Subject = .init(
                 fileSuffix: "zip",
                 items: [
-                    .init(fileURL: urlA),
-                    .init(fileURL: urlB)
+                    .init(title: "a"),
+                    .init(title: "b")
                 ]
             )
 
             #expect(subject.index(title: "c") == nil)
-            #expect(subject.index(fileURL: nil) == nil)
-            #expect(subject.index(fileURL: URL(fileURLWithPath: "/tmp/c.zip")) == nil)
-        }
-    }
-
-    @Suite
-    @MainActor
-    struct FileSuffixFilter {
-        @Test
-        func `Verify that init keeps only items matching fileSuffix`() {
-            let zipItem = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let txtItem = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.txt"))
-
-            let subject: Subject = .init(
-                fileSuffix: "zip",
-                items: [zipItem, txtItem]
-            )
-
-            #expect(subject.items.map(\.fileURL) == [zipItem.fileURL])
         }
     }
 
@@ -276,15 +242,12 @@ struct FileListTests {
     struct RenameItem {
         @Test
         func `Verify that the name of the matching item is overwritten`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
+            let fileItemA = FileItem(title: "a")
 
             let subject: Subject = .init(
                 fileSuffix: "zip",
                 items: [fileItemA]
             )
-
-            #expect(subject.items[0].title == "a")
-            #expect(subject.items[0].fileURL == URL(fileURLWithPath: "/tmp/a.zip"))
 
             subject.renameItem(
                 title: "a",
@@ -292,12 +255,11 @@ struct FileListTests {
             )
 
             #expect(subject.items[0].title == "b")
-            #expect(subject.items[0].fileURL == URL(fileURLWithPath: "/tmp/b.zip"))
         }
 
         @Test
         func `Verify that the items remain unchanged if the title does not match any item`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
+            let fileItemA = FileItem(title: "a")
 
             let subject: Subject = .init(
                 fileSuffix: "zip",
@@ -310,7 +272,6 @@ struct FileListTests {
             )
 
             #expect(subject.items[0].title == fileItemA.title)
-            #expect(subject.items[0].fileURL == fileItemA.fileURL)
         }
     }
 
@@ -319,44 +280,35 @@ struct FileListTests {
     struct DeleteItem {
         @Test
         func `Verify that the item is removed if its title matches an existing item`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileSuffix: "zip",
                 items: [fileItemA, fileItemB]
             )
 
-            #expect(subject.items.count == 2)
-
-            subject.deleteItem(
-                title: fileItemA.title
-            )
+            subject.deleteItem(title: fileItemA.title)
 
             #expect(subject.items.count == 1)
-            #expect(subject.items[0].fileURL == fileItemB.fileURL)
+            #expect(subject.items[0].title == fileItemB.title)
         }
 
         @Test
         func `Verify that the items remain unchanged if the title does not match any item`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileSuffix: "zip",
                 items: [fileItemA, fileItemB]
             )
 
-            #expect(subject.items.count == 2)
-
-            subject.deleteItem(
-                title: "c"
-            )
+            subject.deleteItem(title: "c")
 
             #expect(subject.items.count == 2)
-            #expect(subject.items[0].fileURL == fileItemA.fileURL)
-            #expect(subject.items[1].fileURL == fileItemB.fileURL)
+            #expect(subject.items[0].title == fileItemA.title)
+            #expect(subject.items[1].title == fileItemB.title)
         }
     }
 }
-

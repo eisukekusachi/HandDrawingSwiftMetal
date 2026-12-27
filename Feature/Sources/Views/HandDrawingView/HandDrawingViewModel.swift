@@ -27,21 +27,19 @@ final class HandDrawingViewModel: ObservableObject {
     let fileList: FileList
     let thumbnailFileName: String
 
-    /// Current file for displaying in the file list
-    func currentFileItem(thumbnail: UIImage?) -> FileItem {
-        .init(
-            createdAt: project.createdAt,
-            updatedAt: project.updatedAt,
-            thumbnail: thumbnail,
-            fileURL: fileURL(projectName: project.currentProjectName)
+    func fileURL(projectName: String) -> URL {
+        dependencies.fileManager.documentsDirectory.appendingPathComponent(
+            URL.fileName(name: projectName, fileSuffix: fileList.fileSuffix)
         )
     }
 
-    func fileURL(projectName: String) -> URL {
-        URL.fileURL(
-            in: dependencies.fileManager.documentsDirectory,
-            name: projectName,
-            fileSuffix: fileList.fileSuffix
+    /// Current file for displaying in the file list
+    func currentFileItem(thumbnail: UIImage?) -> FileItem {
+        .init(
+            title: project.currentProjectName,
+            createdAt: project.createdAt,
+            updatedAt: project.updatedAt,
+            thumbnail: thumbnail
         )
     }
 
@@ -136,8 +134,9 @@ final class HandDrawingViewModel: ObservableObject {
         requestingDeleteFile.send(index)
     }
 
-    func onSelectFile(_ zipFileURL: URL) {
-        requestingLoadFile.send(zipFileURL)
+    func onSelectFile(at index: Int) {
+        guard let item = fileList.item(index) else { return }
+        requestingLoadFile.send(fileURL(projectName: item.title))
     }
 
     func onTapClearCanvas() {

@@ -43,9 +43,9 @@ struct HandDrawingViewModelFileTests {
             subject.project.update(projectName: "second", updatedAt: Date(timeIntervalSince1970: 1))
             let projectUpdatedAtBefore = subject.project.updatedAt
 
-            subject.fileList.append(.init(updatedAt: Date(timeIntervalSince1970: 2), fileURL: firstURL))
-            subject.fileList.append(.init(updatedAt: Date(timeIntervalSince1970: 1), fileURL: secondURL))
-            subject.fileList.append(.init(updatedAt: Date(timeIntervalSince1970: 0), fileURL: thirdURL))
+            subject.fileList.append(.init(title: "first", updatedAt: Date(timeIntervalSince1970: 2)))
+            subject.fileList.append(.init(title: "second", updatedAt: Date(timeIntervalSince1970: 1)))
+            subject.fileList.append(.init(title: "third", updatedAt: Date(timeIntervalSince1970: 0)))
             subject.fileList.sortItems()
 
             #expect(subject.fileList.items.map(\.title) == ["first", "second", "third"])
@@ -94,11 +94,11 @@ struct HandDrawingViewModelFileTests {
 
             subject.project.update(projectName: "first")
 
-            subject.fileList.append(.init(fileURL: firstURL))
-            subject.fileList.append(.init(fileURL: secondURL))
-            subject.fileList.append(.init(fileURL: thirdURL))
+            subject.fileList.append(.init(title: "first"))
+            subject.fileList.append(.init(title: "second"))
+            subject.fileList.append(.init(title: "third"))
 
-            let secondIndex = try #require(subject.fileList.index(fileURL: secondURL))
+            let secondIndex = try #require(subject.fileList.index(title: "second"))
 
             try subject.deleteFile(index: secondIndex)
 
@@ -123,9 +123,9 @@ struct HandDrawingViewModelFileTests {
                     documentsProjectFileStorage: .init(fileManager: fileManager)
                 )
             )
-            subject.fileList.append(.init(fileURL: zipURL(named: "first", fileManager: fileManager)))
-            subject.fileList.append(.init(fileURL: zipURL(named: "second", fileManager: fileManager)))
-            subject.fileList.append(.init(fileURL: zipURL(named: "third", fileManager: fileManager)))
+            subject.fileList.append(.init(title: "first"))
+            subject.fileList.append(.init(title: "second"))
+            subject.fileList.append(.init(title: "third"))
             #expect(subject.fileList.items.count == 3)
 
             #expect(throws: NSError.self) {
@@ -160,9 +160,9 @@ struct HandDrawingViewModelFileTests {
             subject.project.update(projectName: "second", updatedAt: Date(timeIntervalSince1970: 1))
             let projectUpdatedAtBefore = subject.project.updatedAt
 
-            subject.fileList.append(.init(updatedAt: Date(timeIntervalSince1970: 2), fileURL: firstURL))
-            subject.fileList.append(.init(updatedAt: Date(timeIntervalSince1970: 1), fileURL: secondURL))
-            subject.fileList.append(.init(updatedAt: Date(timeIntervalSince1970: 0), fileURL: thirdURL))
+            subject.fileList.append(.init(title: "first", updatedAt: Date(timeIntervalSince1970: 2)))
+            subject.fileList.append(.init(title: "second", updatedAt: Date(timeIntervalSince1970: 1)))
+            subject.fileList.append(.init(title: "third", updatedAt: Date(timeIntervalSince1970: 0)))
             subject.fileList.sortItems()
 
             try await subject.makeBlankLayer(

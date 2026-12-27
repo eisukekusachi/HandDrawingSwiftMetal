@@ -18,15 +18,15 @@ struct FileViewModelTests {
     struct DeleteDisabled {
         @Test
         func `Verify that delete is enabled when a row is selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
                 ),
-                currentOpenFileURL: fileItemA.fileURL
+                currentOpenProjectTitle: fileItemA.title
             )
 
             subject.selectedIndex = 1
@@ -42,7 +42,7 @@ struct FileViewModelTests {
             )
 
             subject.setup(
-                selectedFileURL: nil
+                selectedProjectTitle: nil
             )
 
             #expect(subject.deleteDisabled == true)
@@ -50,8 +50,8 @@ struct FileViewModelTests {
 
         @Test
         func `Verify that delete is disabled when no row is selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -61,7 +61,7 @@ struct FileViewModelTests {
             )
 
             subject.setup(
-                selectedFileURL: nil
+                selectedProjectTitle: nil
             )
 
             #expect(subject.selectedIndex == nil)
@@ -72,8 +72,8 @@ struct FileViewModelTests {
             arguments: [-1, 2]
         )
         func `Verify that delete is disabled when selectedIndex is out of bounds`(index: Int) {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -83,7 +83,7 @@ struct FileViewModelTests {
             )
 
             subject.setup(
-                selectedFileURL: fileItemB.fileURL
+                selectedProjectTitle: fileItemB.title
             )
 
             subject.selectedIndex = index
@@ -93,15 +93,15 @@ struct FileViewModelTests {
 
         @Test
         func `Verify that delete is disabled when the open file is selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
                 ),
-                currentOpenFileURL: fileItemA.fileURL
+                currentOpenProjectTitle: fileItemA.title
             )
 
             #expect(subject.selectedIndex == 0)
@@ -114,8 +114,8 @@ struct FileViewModelTests {
     struct RenameDisabled {
         @Test
         func `Verify that rename is enabled when a row is selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -125,7 +125,7 @@ struct FileViewModelTests {
             )
 
             subject.setup(
-                selectedFileURL: fileItemA.fileURL
+                selectedProjectTitle: fileItemA.title
             )
 
             #expect(subject.selectedIndex == 0)
@@ -139,7 +139,7 @@ struct FileViewModelTests {
             )
 
             subject.setup(
-                selectedFileURL: nil
+                selectedProjectTitle: nil
             )
 
             #expect(subject.renameDisabled == true)
@@ -147,8 +147,8 @@ struct FileViewModelTests {
 
         @Test
         func `Verify that rename is disabled when no row is selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -158,7 +158,7 @@ struct FileViewModelTests {
             )
 
             subject.setup(
-                selectedFileURL: nil
+                selectedProjectTitle: nil
             )
 
             #expect(subject.selectedIndex == nil)
@@ -169,8 +169,8 @@ struct FileViewModelTests {
             arguments: [-1, 2]
         )
         func `Verify that rename is disabled when selectedIndex is out of bounds`(index: Int) {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -180,7 +180,7 @@ struct FileViewModelTests {
             )
 
             subject.setup(
-                selectedFileURL: fileItemA.fileURL
+                selectedProjectTitle: fileItemA.title
             )
 
             subject.selectedIndex = index
@@ -194,15 +194,15 @@ struct FileViewModelTests {
     struct SelectedIndex {
         @Test
         func `Verify that init keeps the current open file selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
                     fileSuffix: "zip",
                     items: [fileItemA, fileItemB]
                 ),
-                currentOpenFileURL: fileItemB.fileURL
+                currentOpenProjectTitle: fileItemB.title
             )
 
             #expect(subject.selectedIndex == 1)
@@ -212,8 +212,8 @@ struct FileViewModelTests {
 
         @Test
         func `Verify that selectedIndex is cleared when the selected file is removed`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
             let fileList: FileList = .init(
                 fileSuffix: "zip",
                 items: [fileItemA, fileItemB]
@@ -222,7 +222,7 @@ struct FileViewModelTests {
                 fileList: fileList
             )
             subject.setup(
-                selectedFileURL: fileItemB.fileURL
+                selectedProjectTitle: fileItemB.title
             )
 
             #expect(subject.selectedIndex == 1)
@@ -238,9 +238,9 @@ struct FileViewModelTests {
     struct OnTapItem {
         @Test
         func `Verify that tapping the selected item opens it when it is not the current file`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
-            var openedURL: URL?
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
+            var openedIndex: Int?
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -251,11 +251,11 @@ struct FileViewModelTests {
                     onTapCreate: {},
                     onTapRename: { _, _ in },
                     onTapDelete: { _ in },
-                    onSelectItem: { openedURL = $0 }
+                    onSelectItem: { openedIndex = $0 }
                 )
             )
             subject.setup(
-                selectedFileURL: fileItemA.fileURL
+                selectedProjectTitle: fileItemA.title
             )
 
             // Highlight the item
@@ -264,13 +264,13 @@ struct FileViewModelTests {
 
             // Open the item
             subject.onTapItem(at: 1)
-            #expect(openedURL == fileItemB.fileURL)
+            #expect(openedIndex == 1)
         }
 
         @Test
         func `Verify that tapping the current file requests dismiss`() async {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -279,7 +279,7 @@ struct FileViewModelTests {
                 )
             )
             subject.setup(
-                selectedFileURL: fileItemA.fileURL
+                selectedProjectTitle: fileItemA.title
             )
 
             var didRequestDismiss = false
@@ -299,7 +299,7 @@ struct FileViewModelTests {
     struct OnTapRename {
         @Test
         func `Verify that confirmRename sends the draft name and updates selection`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
+            let fileItemA = FileItem(title: "a")
             let fileList: FileList = .init(
                 fileSuffix: "zip",
                 items: [fileItemA]
@@ -318,7 +318,7 @@ struct FileViewModelTests {
                     onSelectItem: { _ in }
                 )
             )
-            subject.setup(selectedFileURL: fileItemA.fileURL)
+            subject.setup(selectedProjectTitle: fileItemA.title)
 
             subject.onTapRename()
             #expect(subject.isShowingRenameDialog == true)
@@ -333,26 +333,26 @@ struct FileViewModelTests {
         }
 
         @Test
-        func `Verify that confirmRename keeps the open-file URL in sync when renaming the open file`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+        func `Verify that confirmRename keeps the open project title in sync when renaming the open file`() {
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
             let fileList: FileList = .init(
                 fileSuffix: "zip",
                 items: [fileItemA, fileItemB]
             )
             var didRequestDismiss = false
-            var openedURL: URL?
+            var openedIndex: Int?
 
             let subject: Subject = .init(
                 fileList: fileList,
-                currentOpenFileURL: fileItemA.fileURL,
+                currentOpenProjectTitle: fileItemA.title,
                 eventHandler: .init(
                     onTapCreate: {},
                     onTapRename: { _, name in
                         fileList.renameItem(title: "a", newTitle: name)
                     },
                     onTapDelete: { _ in },
-                    onSelectItem: { openedURL = $0 }
+                    onSelectItem: { openedIndex = $0 }
                 )
             )
             let cancellable = subject.requestingDismiss.sink {
@@ -366,12 +366,12 @@ struct FileViewModelTests {
             subject.confirmRename()
 
             #expect(subject.isSelectedFileOpen == true)
-            #expect(fileItemA.fileURL == URL(fileURLWithPath: "/tmp/renamed.zip"))
+            #expect(fileItemA.title == "renamed")
 
             subject.onTapItem(at: 0)
 
             #expect(didRequestDismiss == true)
-            #expect(openedURL == nil)
+            #expect(openedIndex == nil)
             cancellable.cancel()
         }
     }
@@ -381,8 +381,8 @@ struct FileViewModelTests {
     struct OnTapDelete {
         @Test
         func `Verify that onTapDelete shows the confirmation dialog when a row is selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -391,7 +391,7 @@ struct FileViewModelTests {
                 )
             )
             subject.setup(
-                selectedFileURL: fileItemB.fileURL
+                selectedProjectTitle: fileItemB.title
             )
 
             #expect(subject.isShowingDeleteConfirmDialog == false)
@@ -403,8 +403,8 @@ struct FileViewModelTests {
 
         @Test
         func `Verify that onTapDelete does nothing when no row is selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
 
             let subject: Subject = .init(
                 fileList: .init(
@@ -413,7 +413,7 @@ struct FileViewModelTests {
                 )
             )
             subject.setup(
-                selectedFileURL: nil
+                selectedProjectTitle: nil
             )
 
             subject.onTapDelete()
@@ -423,8 +423,8 @@ struct FileViewModelTests {
 
         @Test
         func `Verify that confirmDelete notifies the event handler with the selected index`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
             var deletedIndex: Int?
 
             let subject: Subject = .init(
@@ -440,7 +440,7 @@ struct FileViewModelTests {
                 )
             )
             subject.setup(
-                selectedFileURL: fileItemB.fileURL
+                selectedProjectTitle: fileItemB.title
             )
 
             subject.confirmDelete()
@@ -450,8 +450,8 @@ struct FileViewModelTests {
 
         @Test
         func `Verify that confirmDelete does nothing when no row is selected`() {
-            let fileItemA = FileItem(fileURL: URL(fileURLWithPath: "/tmp/a.zip"))
-            let fileItemB = FileItem(fileURL: URL(fileURLWithPath: "/tmp/b.zip"))
+            let fileItemA = FileItem(title: "a")
+            let fileItemB = FileItem(title: "b")
             var deletedIndex: Int?
 
             let subject: Subject = .init(
@@ -467,7 +467,7 @@ struct FileViewModelTests {
                 )
             )
             subject.setup(
-                selectedFileURL: nil
+                selectedProjectTitle: nil
             )
 
             subject.confirmDelete()
