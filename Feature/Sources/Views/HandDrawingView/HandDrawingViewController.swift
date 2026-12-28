@@ -31,9 +31,9 @@ public class HandDrawingViewController: UIViewController {
 
     private let toolbarPopupAnchorFrames = HandDrawingToolbarPopupAnchorFrames()
 
-    private var topToolbarHostingController: UIHostingController<HandDrawingTopToolbarSectionView>?
+    private var topToolbarHostingController: UIHostingController<HandDrawingTopToolbarHost>?
 
-    private var bottomToolbarHostingController: UIHostingController<HandDrawingBottomToolbarSectionView>?
+    private var bottomToolbarHostingController: UIHostingController<HandDrawingBottomToolbarHost>?
 
     private var toolbarPopupHostingController: UIHostingController<HandDrawingToolbarPopupOverlayView>?
 
@@ -528,7 +528,7 @@ extension HandDrawingViewController {
         toolbarPopupPassthroughView = popupPassthrough
 
         let topHostingController = UIHostingController(
-            rootView: HandDrawingTopToolbarSectionView(
+            rootView: HandDrawingTopToolbarHost(
                 viewModel: viewModel,
                 actions: toolbarActions,
                 onLayerAnchorViewLaidOut: { [weak self] anchorView in
@@ -541,7 +541,7 @@ extension HandDrawingViewController {
         embedToolbarSection(topHostingController, in: hostView, pinToTop: true)
 
         let bottomHostingController = UIHostingController(
-            rootView: HandDrawingBottomToolbarSectionView(
+            rootView: HandDrawingBottomToolbarHost(
                 viewModel: viewModel,
                 actions: toolbarActions,
                 onPaletteAnchorViewLaidOut: { [weak self] anchorView in
@@ -646,6 +646,89 @@ private struct EraserDiameterSliderHost: View {
 
     var body: some View {
         EraserVerticalDiameterSlider(eraserDiameter: $drawingTool.eraserDiameter)
+    }
+}
+
+/// Upper toolbar host for `UIHostingController` (Rollcanvas builds the same content in `RollcanvasView`).
+@MainActor
+private struct HandDrawingTopToolbarHost: View {
+
+    @ObservedObject var viewModel: HandDrawingViewModel
+
+    let actions: HandDrawingToolbarActions
+
+    let onLayerAnchorViewLaidOut: (UIView) -> Void
+
+    var body: some View {
+        HandDrawingTopToolbar(
+            buttons: [
+                AnyView(
+                    HandDrawingTopToolbarResetZoomButton(
+                        resetZoom: viewModel.resetZoomToolbarPresentation,
+                        action: actions.onResetTransform
+                    )
+                ),
+                AnyView(
+                    IconButton(
+                        systemImage: "square.and.arrow.down",
+                        action: actions.onTapSave
+                    )
+                ),
+                AnyView(
+                    IconButton(
+                        systemImage: "folder",
+                        isGrayedOut: !(viewModel.isFileListReady && viewModel.hasSavedFiles),
+                        action: actions.onTapOpenFiles
+                    )
+                ),
+                AnyView(
+                    IconButton(
+                        systemImage: "trash",
+                        isGrayedOut: viewModel.isShowingActivityIndicator,
+                        enabledColor: Color(.destructiveControlLabel),
+                        action: actions.onTapClearCanvas
+                    )
+                ),
+                AnyView(
+                    IconButton(
+                        systemImage: "square.3.layers.3d",
+                        action: actions.onTapLayer
+                    )
+                    .background {
+                        ToolbarPopupAnchorReporter(onLayout: onLayerAnchorViewLaidOut)
+                    }
+                ),
+            ]
+        )
+        .allowsHitTesting(viewModel.allowsToolbarInteraction)
+    }
+}
+
+/// Lower toolbar host for `UIHostingController` (Rollcanvas builds the same content in `RollcanvasView`).
+@MainActor
+private struct HandDrawingBottomToolbarHost: View {
+
+    @ObservedObject var viewModel: HandDrawingViewModel
+
+    let actions: HandDrawingToolbarActions
+
+    let onPaletteAnchorViewLaidOut: (UIView) -> Void
+
+    var body: some View {
+        HandDrawingBottomToolbar(
+            presentation: .init(
+                drawingToolType: viewModel.drawingTool.type,
+                undoRedoButtonState: viewModel.undoRedoButtonState
+            ),
+            brushPalette: viewModel.brushPalette,
+            eraserPalette: viewModel.eraserPalette,
+            onToggleDrawingTool: actions.onToggleDrawingTool,
+            onUndo: actions.onUndo,
+            onRedo: actions.onRedo,
+            onPaletteItemSelect: actions.onPaletteItemSelect,
+            onPaletteAnchorViewLaidOut: onPaletteAnchorViewLaidOut
+        )
+        .allowsHitTesting(viewModel.allowsToolbarInteraction)
     }
 }
 
