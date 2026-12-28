@@ -38,7 +38,7 @@
                         <constraint firstAttribute="width" constant="44" id="eVt-lc-xIh"/>
                     </constraints>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TBr-Chr-Hst" userLabel="ToolbarChromeHost">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TBr-Chr-Hst" userLabel="ToolbarChromeHost" customClass="PassthroughRootHostingView" customModule="Feature">
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 </view>
             </subviews>
