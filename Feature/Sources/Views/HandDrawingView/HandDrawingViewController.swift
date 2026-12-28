@@ -684,7 +684,6 @@ private struct HandDrawingTopToolbarHost: View {
                 AnyView(
                     IconButton(
                         systemImage: "trash",
-                        isGrayedOut: viewModel.isShowingActivityIndicator,
                         enabledColor: Color(.destructiveControlLabel),
                         action: actions.onTapClearCanvas
                     )

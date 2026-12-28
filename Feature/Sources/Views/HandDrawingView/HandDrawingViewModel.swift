@@ -84,8 +84,6 @@ final class HandDrawingViewModel: ObservableObject {
 
     @Published private(set) var isFileListReady: Bool = false
 
-    @Published private(set) var isShowingActivityIndicator: Bool = false
-
     var hasSavedFiles: Bool {
         !fileList.items.isEmpty
     }
@@ -277,7 +275,6 @@ extension HandDrawingViewModel {
     }
 
     func showActivityIndicator(_ isShown: Bool) {
-        isShowingActivityIndicator = isShown
         requestingShowActivityIndicator.send(isShown)
     }
 
