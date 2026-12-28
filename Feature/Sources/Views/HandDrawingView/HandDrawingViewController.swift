@@ -613,7 +613,6 @@ extension HandDrawingViewController {
     }
 
     func showColorPalettePopup(selectedIndex: Int, immediately: Bool = false) {
-        textureLayerViewModel.hide()
         alphaPaletteEditPopupViewModel.hide()
         viewModel.brushPalette.select(selectedIndex)
         colorPaletteEditPopupViewModel.bringToFront()
@@ -621,7 +620,6 @@ extension HandDrawingViewController {
     }
 
     func showAlphaPalettePopup(selectedIndex: Int, immediately: Bool = false) {
-        textureLayerViewModel.hide()
         colorPaletteEditPopupViewModel.hide()
         viewModel.eraserPalette.select(selectedIndex)
         alphaPaletteEditPopupViewModel.bringToFront()
@@ -919,8 +917,6 @@ private extension HandDrawingViewController {
     }
 
     func toggleTextureLayerPopup() {
-        colorPaletteEditPopupViewModel.hide()
-        alphaPaletteEditPopupViewModel.hide()
         if textureLayerViewModel.isHidden {
             let frame = toolbarPopupAnchorFrames.layerButtonFrameInOverlay
             if frame != .zero {
