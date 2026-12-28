@@ -7,7 +7,6 @@ import Combine
 import Core
 import FileView
 import PaletteEditView
-import PaletteView
 import PopupView
 import SwiftUI
 import TextureLayerView
@@ -15,6 +14,7 @@ import UIKit
 
 @preconcurrency import MetalKit
 
+@MainActor
 public class HandDrawingViewController: UIViewController {
 
     @IBOutlet private weak var contentView: HandDrawingContentView!
@@ -29,11 +29,14 @@ public class HandDrawingViewController: UIViewController {
     private var colorPaletteEditPopupViewModel = PopupViewModel()
     private var alphaPaletteEditPopupViewModel = PopupViewModel()
 
-    private weak var popupPassthroughView: PassthroughHostingView?
+    private var toolbarChromeHostingController: UIHostingController<HandDrawingToolbarChromeView>?
 
     private var cancellables = Set<AnyCancellable>()
 
-    private let paletteHeight: CGFloat = 44
+    private let undoRedoThrottle = Throttle(delay: 0.05)
+
+    private var didInstallToolbarChrome = false
+    private var didEmbedCanvasControls = false
 
     /// The `MTLDevice` used throughout the app
     private(set) lazy var sharedDevice: MTLDevice = {
@@ -139,8 +142,8 @@ public class HandDrawingViewController: UIViewController {
         view.backgroundColor = .white
 
         sharedDevice = defaultDevice
-        addEvents()
         bindData()
+        wireToolbarInteraction()
         viewModel.onViewDidLoad(
             device: sharedDevice,
             commandQueue: canvasView.sharedCommandQueue,
@@ -156,6 +159,10 @@ public class HandDrawingViewController: UIViewController {
         }
 
         updateDrawingComponents()
+
+        if let renderer = drawingRenderers[viewModel.drawingTool.type] {
+            canvasView.setDrawingRenderer(renderer)
+        }
 
         showActivityIndicator(true)
         showContentView(false)
@@ -183,6 +190,7 @@ public class HandDrawingViewController: UIViewController {
                 await viewModel.updateThumbnails(device: sharedDevice)
 
                 await viewModel.setupFileListFromDocumentsDirectory()
+                viewModel.setFileListReady()
 
                 showActivityIndicator(false)
                 showContentView(true)
@@ -206,7 +214,7 @@ public class HandDrawingViewController: UIViewController {
 
     public override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        popupPassthroughView?.syncPopupLayout()
+        installToolbarChromeIfNeeded()
     }
 }
 
@@ -225,7 +233,7 @@ extension HandDrawingViewController {
         canvasView.canvasTransform
             .receive(on: DispatchQueue.main)
             .sink { [weak self] matrix in
-                self?.contentView.updateResetTransformButton(matrix: matrix)
+                self?.viewModel.updateCanvasTransform(matrix)
             }
             .store(in: &cancellables)
 
@@ -426,9 +434,9 @@ extension HandDrawingViewController {
         undoCanvasCoordinator.didChangeUndoState
             .sink { [weak self] in
                 guard let self else { return }
-                DispatchQueue.main.async {
-                    guard let undoManager = self.undoCanvasCoordinator.undoManager else { return }
-                    self.contentView.setUndoRedoButtonState(
+                self.undoRedoThrottle.run { [weak self] in
+                    guard let self, let undoManager = self.undoCanvasCoordinator.undoManager else { return }
+                    self.viewModel.updateUndoRedoButtonState(
                         .init(undoManager)
                     )
                 }
@@ -436,57 +444,10 @@ extension HandDrawingViewController {
             .store(in: &cancellables)
     }
 
-    func addEvents() {
-        contentView.tapResetTransforming = { [weak self] in
-            self?.canvasView.resetTransforming()
-        }
-        contentView.tapLayerButton = { [weak self] in
-            guard let `self` else { return }
-            if self.textureLayerViewModel.isHidden {
-                self.textureLayerViewModel.bringToFront()
-                self.textureLayerViewModel.show()
-            } else {
-                self.textureLayerViewModel.hide()
-            }
-        }
-        contentView.tapClearCanvasButton = { [weak self] in
-            self?.onTapClearCanvasButton()
-        }
-        contentView.tapSaveButton = { [weak self] in
-            self?.viewModel.onTapSave()
-        }
-        contentView.tapLoadButton = { [weak self] in
-            self?.showFileView()
-        }
-
-        contentView.tapExportImageButton = { [weak self] in
-            self?.contentView.exportImageButton.debounce()
-            self?.saveImage()
-        }
-        contentView.tapDrawingToolButton = { [weak self] in
-            guard let `self` else { return }
-            let wasPaletteEditPopupVisible =
-                !self.colorPaletteEditPopupViewModel.isHidden ||
-                !self.alphaPaletteEditPopupViewModel.isHidden
-
-            self.viewModel.toggleDrawingTool()
-            self.contentView.updateDrawingComponents(self.viewModel.drawingTool.type)
-
-            guard let renderer = self.drawingRenderers[self.viewModel.drawingTool.type] else { return }
-            self.canvasView.setDrawingRenderer(renderer)
-            self.updatePalettePopupOnToolSwitch(wasVisible: wasPaletteEditPopupVisible)
-        }
-        contentView.tapUndoButton = { [weak self] in
-            self?.undoCanvasCoordinator.undo()
-        }
-        contentView.tapRedoButton = { [weak self] in
-            self?.undoCanvasCoordinator.redo()
-        }
-
-    }
-
     func layoutViews() {
         guard let baseView = contentView.baseView else { return }
+        guard !didEmbedCanvasControls else { return }
+        didEmbedCanvasControls = true
 
         baseView.addSubview(canvasView)
         canvasView.translatesAutoresizingMaskIntoConstraints = false
@@ -497,47 +458,10 @@ extension HandDrawingViewController {
             canvasView.bottomAnchor.constraint(equalTo: baseView.bottomAnchor)
         ])
 
-        addBrushPalette()
-        addEraserPalette()
         addBrushDiameterControl()
         addEraserDiameterControl()
-        addOverlayHostingView()
 
         contentView.layoutIfNeeded()
-    }
-
-    func addBrushPalette() {
-        let hostingController = UIHostingController(
-            rootView: ColorPaletteView(
-                palette: viewModel.brushPalette,
-                paletteHeight: paletteHeight
-            ) { [weak self] index, didReselect in
-                guard let `self`, didReselect else { return }
-                if self.colorPaletteEditPopupViewModel.isHidden {
-                    self.showColorPalettePopup(selectedIndex: index)
-                } else {
-                    self.colorPaletteEditPopupViewModel.hide()
-                }
-            }
-        )
-        embedHostingController(hostingController, in: contentView.brushPaletteView)
-    }
-
-    func addEraserPalette() {
-        let hostingController = UIHostingController(
-            rootView: AlphaPaletteView(
-                palette: viewModel.eraserPalette,
-                paletteHeight: paletteHeight
-            ) { [weak self] index, didReselect in
-                guard let `self`, didReselect else { return }
-                if self.alphaPaletteEditPopupViewModel.isHidden {
-                    self.showAlphaPalettePopup(selectedIndex: index)
-                } else {
-                    self.alphaPaletteEditPopupViewModel.hide()
-                }
-            }
-        )
-        embedHostingController(hostingController, in: contentView.eraserPaletteView)
     }
 
     func addBrushDiameterControl() {
@@ -554,91 +478,39 @@ extension HandDrawingViewController {
         embedHostingController(hostingController, in: contentView.eraserDiameterView)
     }
 
-    func addOverlayHostingView() {
-        let targetView: HandDrawingContentView = contentView
+    func installToolbarChromeIfNeeded() {
+        guard !didInstallToolbarChrome else { return }
+        guard let hostView = contentView.toolbarChromeHostView else { return }
+        guard hostView.bounds.width > 0 else { return }
+        guard toolbarChromeHostingController == nil else { return }
 
-        let bindings: [PopupAnchorBinding] = [
-            .init(
-                target: targetView.layerButton,
-                viewModel: textureLayerViewModel,
-                placement: .belowAnchor,
-                content: {
-                    textureLayerView
-                        .frame(height: 315)
-                }
-            ),
-            .init(
-                target: targetView.brushPaletteView,
-                viewModel: colorPaletteEditPopupViewModel,
-                placement: .aboveAnchor,
-                onClose: { [weak self] in
-                    self?.colorPaletteEditPopupViewModel.hide()
-                },
-                content: {
-                    ColorPaletteEditView(
-                        viewModel: colorPaletteEditViewModel,
-                        onRemove: { [weak self] in
-                            guard let `self` else { return }
-                            self.viewModel.brushPalette.removeSelected()
-                            if let color = self.viewModel.brushPalette.color {
-                                (self.drawingRenderers[.brush] as? BrushDrawingRenderer)?.setColor(color)
-                            }
-                        },
-                        onDuplicate: { [weak self] in
-                            self?.viewModel.brushPalette.duplicateSelected()
-                        }
-                    )
-                }
-            ),
-            .init(
-                target: targetView.eraserPaletteView,
-                viewModel: alphaPaletteEditPopupViewModel,
-                placement: .aboveAnchor,
-                onClose: { [weak self] in
-                    self?.alphaPaletteEditPopupViewModel.hide()
-                },
-                content: {
-                    AlphaPaletteEditView(
-                        viewModel: alphaPaletteEditViewModel,
-                        onRemove: { [weak self] in
-                            guard let `self` else { return }
-                            self.viewModel.eraserPalette.removeSelected()
-                            if let alpha = self.viewModel.eraserPalette.alpha {
-                                (self.drawingRenderers[.eraser] as? EraserDrawingRenderer)?.setAlpha(alpha)
-                            }
-                        },
-                        onDuplicate: { [weak self] in
-                            self?.viewModel.eraserPalette.duplicateSelected()
-                        }
-                    )
-                }
-            )
-        ]
+        let chromeView = HandDrawingToolbarChromeView(
+            viewModel: viewModel,
+            textureLayerPopupViewModel: textureLayerViewModel,
+            colorPaletteEditPopupViewModel: colorPaletteEditPopupViewModel,
+            alphaPaletteEditPopupViewModel: alphaPaletteEditPopupViewModel,
+            colorPaletteEditViewModel: colorPaletteEditViewModel,
+            alphaPaletteEditViewModel: alphaPaletteEditViewModel,
+            textureLayerView: textureLayerView,
+            actions: makeToolbarActions()
+        )
 
-        let passthroughHostingView = PassthroughHostingView()
-        passthroughHostingView.translatesAutoresizingMaskIntoConstraints = false
-        targetView.addSubview(passthroughHostingView)
-        targetView.bringSubviewToFront(passthroughHostingView)
+        let hostingController = UIHostingController(rootView: chromeView)
+        hostingController.view.backgroundColor = .clear
+        toolbarChromeHostingController = hostingController
 
-        // HandDrawingContentView.xib lays out popup anchors (layer button, palettes, etc.)
-        // against the safe area, so the overlay must use the same guide for correct popup placement.
-        let safeAreaTargetView = targetView.safeAreaLayoutGuide
+        let passthroughContainer = PassthroughRootHostingView()
+        passthroughContainer.translatesAutoresizingMaskIntoConstraints = false
+        hostView.addSubview(passthroughContainer)
         NSLayoutConstraint.activate([
-            passthroughHostingView.leadingAnchor.constraint(equalTo: safeAreaTargetView.leadingAnchor),
-            passthroughHostingView.trailingAnchor.constraint(equalTo: safeAreaTargetView.trailingAnchor),
-            passthroughHostingView.topAnchor.constraint(equalTo: safeAreaTargetView.topAnchor),
-            passthroughHostingView.bottomAnchor.constraint(equalTo: safeAreaTargetView.bottomAnchor)
+            passthroughContainer.leadingAnchor.constraint(equalTo: hostView.leadingAnchor),
+            passthroughContainer.trailingAnchor.constraint(equalTo: hostView.trailingAnchor),
+            passthroughContainer.topAnchor.constraint(equalTo: hostView.topAnchor),
+            passthroughContainer.bottomAnchor.constraint(equalTo: hostView.bottomAnchor)
         ])
 
-        let hostingController = UIHostingController(
-            rootView: HandDrawingPopupOverlayContentView(bindings: bindings)
-        )
-        hostingController.view.isOpaque = false
-        embedHostingController(hostingController, in: passthroughHostingView)
-
-        passthroughHostingView.hostingView = hostingController.view
-        passthroughHostingView.anchorBindings = bindings
-        popupPassthroughView = passthroughHostingView
+        embedHostingController(hostingController, in: passthroughContainer)
+        didInstallToolbarChrome = true
     }
 
     func updatePalettePopupOnToolSwitch(wasVisible: Bool) {
@@ -658,6 +530,7 @@ extension HandDrawingViewController {
     }
 
     func showColorPalettePopup(selectedIndex: Int, immediately: Bool = false) {
+        textureLayerViewModel.hide()
         alphaPaletteEditPopupViewModel.hide()
         viewModel.brushPalette.select(selectedIndex)
         colorPaletteEditPopupViewModel.bringToFront()
@@ -665,6 +538,7 @@ extension HandDrawingViewController {
     }
 
     func showAlphaPalettePopup(selectedIndex: Int, immediately: Bool = false) {
+        textureLayerViewModel.hide()
         colorPaletteEditPopupViewModel.hide()
         viewModel.eraserPalette.select(selectedIndex)
         alphaPaletteEditPopupViewModel.bringToFront()
@@ -672,14 +546,7 @@ extension HandDrawingViewController {
     }
 
     func updateDrawingComponents() {
-        (drawingRenderers[.brush] as? BrushDrawingRenderer)?.setDiameter(viewModel.drawingTool.brushDiameter)
-        (drawingRenderers[.eraser] as? EraserDrawingRenderer)?.setDiameter(viewModel.drawingTool.eraserDiameter)
-
-        contentView.updateDrawingComponents(viewModel.drawingTool.type)
-
-        if let renderer = drawingRenderers[viewModel.drawingTool.type] {
-            canvasView.setDrawingRenderer(renderer)
-        }
+        contentView.updateDiameterVisibility(for: viewModel.drawingTool.type)
     }
 }
 
@@ -702,25 +569,6 @@ private struct EraserDiameterSliderHost: View {
 }
 
 extension HandDrawingViewController {
-
-    func embedHostingController<Content: View>(
-        _ hostingController: UIHostingController<Content>,
-        in containerView: UIView
-    ) {
-        hostingController.view.backgroundColor = .clear
-        addChild(hostingController)
-
-        hostingController.view.translatesAutoresizingMaskIntoConstraints = false
-        containerView.addSubview(hostingController.view)
-        NSLayoutConstraint.activate([
-            hostingController.view.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
-            hostingController.view.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
-            hostingController.view.topAnchor.constraint(equalTo: containerView.topAnchor),
-            hostingController.view.bottomAnchor.constraint(equalTo: containerView.bottomAnchor)
-        ])
-
-        hostingController.didMove(toParent: self)
-    }
 
     func showAlert(_ error: CanvasError) {
         dialogPresenter.configuration = .init(
@@ -752,7 +600,7 @@ extension HandDrawingViewController {
     }
 
     func showActivityIndicator(_ isShown: Bool) {
-        activityIndicatorView.isHidden = !isShown
+        viewModel.showActivityIndicator(isShown)
     }
 
     func showContentView(_ isShown: Bool) {
@@ -761,7 +609,6 @@ extension HandDrawingViewController {
 
     func enableComponentsInteraction(_ isUserInteractionEnabled: Bool) {
         contentView.enableComponentsInteraction(isUserInteractionEnabled)
-        popupPassthroughView?.enablePopupInteraction(isUserInteractionEnabled)
     }
 }
 
@@ -806,5 +653,116 @@ extension HandDrawingViewController {
         let viewController = HandDrawingViewController(nibName: "HandDrawingViewController", bundle: .module)
         viewController.configuration = configuration
         return viewController
+    }
+}
+
+private extension HandDrawingViewController {
+
+    func makeToolbarActions() -> HandDrawingToolbarActions {
+        HandDrawingToolbarActions(
+            onResetTransform: { [weak self] in
+                self?.canvasView.resetTransforming()
+            },
+            onTapLayer: { [weak self] in
+                self?.toggleTextureLayerPopup()
+            },
+            onTapClearCanvas: { [weak self] in
+                self?.onTapClearCanvasButton()
+            },
+            onTapSave: { [weak self] in
+                self?.viewModel.onTapSave()
+            },
+            onTapOpenFiles: { [weak self] in
+                self?.showFileView()
+            },
+            onToggleDrawingTool: { [weak self] in
+                guard let self else { return }
+                let wasPaletteEditPopupVisible =
+                    !self.colorPaletteEditPopupViewModel.isHidden ||
+                    !self.alphaPaletteEditPopupViewModel.isHidden
+
+                self.viewModel.toggleDrawingTool()
+                self.contentView.updateDiameterVisibility(for: self.viewModel.drawingTool.type)
+
+                guard let renderer = self.drawingRenderers[self.viewModel.drawingTool.type] else { return }
+                self.canvasView.setDrawingRenderer(renderer)
+                self.updatePalettePopupOnToolSwitch(wasVisible: wasPaletteEditPopupVisible)
+            },
+            onUndo: { [weak self] in
+                self?.undoCanvasCoordinator.undo()
+            },
+            onRedo: { [weak self] in
+                self?.undoCanvasCoordinator.redo()
+            },
+            onPaletteItemSelect: { [weak self] index, didReselect in
+                self?.onBottomToolbarPaletteItemSelect(index: index, didReselect: didReselect)
+            },
+            onBrushPaletteRemove: { [weak self] in
+                guard let self else { return }
+                self.viewModel.brushPalette.removeSelected()
+                if let color = self.viewModel.brushPalette.color {
+                    (self.drawingRenderers[.brush] as? BrushDrawingRenderer)?.setColor(color)
+                }
+            },
+            onBrushPaletteDuplicate: { [weak self] in
+                self?.viewModel.brushPalette.duplicateSelected()
+            },
+            onEraserPaletteRemove: { [weak self] in
+                guard let self else { return }
+                self.viewModel.eraserPalette.removeSelected()
+                if let alpha = self.viewModel.eraserPalette.alpha {
+                    (self.drawingRenderers[.eraser] as? EraserDrawingRenderer)?.setAlpha(alpha)
+                }
+            },
+            onEraserPaletteDuplicate: { [weak self] in
+                self?.viewModel.eraserPalette.duplicateSelected()
+            }
+        )
+    }
+
+    func onBottomToolbarPaletteItemSelect(index: Int, didReselect: Bool) {
+        switch viewModel.drawingTool.type {
+        case .brush:
+            if didReselect {
+                if colorPaletteEditPopupViewModel.isHidden {
+                    showColorPalettePopup(selectedIndex: index)
+                } else {
+                    colorPaletteEditPopupViewModel.hide()
+                }
+            } else if let color = viewModel.brushPalette.color(at: index) {
+                (drawingRenderers[.brush] as? BrushDrawingRenderer)?.setColor(color)
+            }
+        case .eraser:
+            if didReselect {
+                if alphaPaletteEditPopupViewModel.isHidden {
+                    showAlphaPalettePopup(selectedIndex: index)
+                } else {
+                    alphaPaletteEditPopupViewModel.hide()
+                }
+            } else if let alpha = viewModel.eraserPalette.alpha(at: index) {
+                (drawingRenderers[.eraser] as? EraserDrawingRenderer)?.setAlpha(alpha)
+            }
+        }
+    }
+
+    func wireToolbarInteraction() {
+        contentView.onToolbarInteractionEnabledChanged = { [weak self] isEnabled in
+            guard let self else { return }
+            self.viewModel.setAllowsToolbarInteraction(isEnabled)
+            self.textureLayerViewModel.enableComponentInteraction(isEnabled)
+            self.colorPaletteEditPopupViewModel.enableComponentInteraction(isEnabled)
+            self.alphaPaletteEditPopupViewModel.enableComponentInteraction(isEnabled)
+        }
+    }
+
+    func toggleTextureLayerPopup() {
+        colorPaletteEditPopupViewModel.hide()
+        alphaPaletteEditPopupViewModel.hide()
+        if textureLayerViewModel.isHidden {
+            textureLayerViewModel.bringToFront()
+            textureLayerViewModel.show()
+        } else {
+            textureLayerViewModel.hide()
+        }
     }
 }
