@@ -7,7 +7,7 @@ import PopupView
 import SwiftUI
 import TextureLayerView
 
-/// Layer and palette edit popups only; anchor frames come from `HandDrawingToolbarLayoutView`.
+/// Layer and palette edit popups; anchor frames are in the popup overlay container coordinate space.
 @MainActor
 struct HandDrawingToolbarPopupOverlayView: View {
 
@@ -46,9 +46,9 @@ struct HandDrawingToolbarPopupOverlayView: View {
             }
         )
         .onAppear {
-            textureLayerPopupViewModel.setTargetFrame(anchorFrames.layerButtonFrame)
+            textureLayerPopupViewModel.setTargetFrame(anchorFrames.layerButtonFrameInOverlay)
         }
-        .onChange(of: anchorFrames.layerButtonFrame) { frame in
+        .onChange(of: anchorFrames.layerButtonFrameInOverlay) { frame in
             textureLayerPopupViewModel.setTargetFrame(frame)
         }
     }
@@ -86,9 +86,9 @@ struct HandDrawingToolbarPopupOverlayView: View {
             )
         }
         .onAppear {
-            setPaletteTargetFrame(anchorFrames.paletteAnchorFrame)
+            setPaletteTargetFrame(anchorFrames.paletteAnchorFrameInOverlay)
         }
-        .onChange(of: anchorFrames.paletteAnchorFrame) { frame in
+        .onChange(of: anchorFrames.paletteAnchorFrameInOverlay) { frame in
             setPaletteTargetFrame(frame)
         }
     }

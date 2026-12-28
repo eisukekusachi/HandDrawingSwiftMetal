@@ -37,7 +37,7 @@ public class HandDrawingViewController: UIViewController {
 
     private var toolbarPopupHostingController: UIHostingController<HandDrawingToolbarPopupOverlayView>?
 
-    private weak var toolbarPopupPassthroughView: PassthroughRootHostingView?
+    private weak var toolbarPopupPassthroughView: ToolbarPopupPassthroughHostingView?
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -495,28 +495,6 @@ extension HandDrawingViewController {
 
         let toolbarActions = makeToolbarActions()
 
-        let topHostingController = UIHostingController(
-            rootView: HandDrawingTopToolbarSectionView(
-                viewModel: viewModel,
-                anchorFrames: toolbarPopupAnchorFrames,
-                actions: toolbarActions
-            )
-        )
-        topHostingController.view.backgroundColor = .clear
-        topToolbarHostingController = topHostingController
-        embedToolbarSection(topHostingController, in: hostView, pinToTop: true)
-
-        let bottomHostingController = UIHostingController(
-            rootView: HandDrawingBottomToolbarSectionView(
-                viewModel: viewModel,
-                anchorFrames: toolbarPopupAnchorFrames,
-                actions: toolbarActions
-            )
-        )
-        bottomHostingController.view.backgroundColor = .clear
-        bottomToolbarHostingController = bottomHostingController
-        embedToolbarSection(bottomHostingController, in: hostView, pinToTop: false)
-
         let popupView = HandDrawingToolbarPopupOverlayView(
             anchorFrames: toolbarPopupAnchorFrames,
             textureLayerPopupViewModel: textureLayerViewModel,
@@ -531,9 +509,12 @@ extension HandDrawingViewController {
         popupHostingController.view.backgroundColor = .clear
         toolbarPopupHostingController = popupHostingController
 
-        let popupPassthrough = PassthroughRootHostingView()
+        let popupPassthrough = ToolbarPopupPassthroughHostingView()
         popupPassthrough.translatesAutoresizingMaskIntoConstraints = false
         popupPassthrough.isUserInteractionEnabled = false
+        popupPassthrough.shouldReceiveTouch = { [weak self] point in
+            self?.shouldToolbarPopupOverlayReceiveTouch(at: point) ?? false
+        }
         contentView.addSubview(popupPassthrough)
         let safeArea = contentView.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
@@ -545,6 +526,36 @@ extension HandDrawingViewController {
         embedHostingController(popupHostingController, in: popupPassthrough)
         popupHostingController.view.isUserInteractionEnabled = false
         toolbarPopupPassthroughView = popupPassthrough
+
+        let topHostingController = UIHostingController(
+            rootView: HandDrawingTopToolbarSectionView(
+                viewModel: viewModel,
+                actions: toolbarActions,
+                onLayerAnchorViewLaidOut: { [weak self] anchorView in
+                    self?.updateLayerPopupAnchorFrame(from: anchorView)
+                }
+            )
+        )
+        topHostingController.view.backgroundColor = .clear
+        topToolbarHostingController = topHostingController
+        embedToolbarSection(topHostingController, in: hostView, pinToTop: true)
+
+        let bottomHostingController = UIHostingController(
+            rootView: HandDrawingBottomToolbarSectionView(
+                viewModel: viewModel,
+                actions: toolbarActions,
+                onPaletteAnchorViewLaidOut: { [weak self] anchorView in
+                    self?.updatePalettePopupAnchorFrame(from: anchorView)
+                }
+            )
+        )
+        bottomHostingController.view.backgroundColor = .clear
+        bottomToolbarHostingController = bottomHostingController
+        embedToolbarSection(bottomHostingController, in: hostView, pinToTop: false)
+
+        topHostingController.view.setNeedsLayout()
+        bottomHostingController.view.setNeedsLayout()
+        contentView.layoutIfNeeded()
 
         contentView.bringSubviewToFront(popupPassthrough)
         contentView.bringSubviewToFront(contentView.brushDiameterView)
@@ -838,17 +849,83 @@ private extension HandDrawingViewController {
         }
         .removeDuplicates()
         .receive(on: DispatchQueue.main)
-        .sink { [weak self] needsHitTesting in
-            self?.toolbarPopupPassthroughView?.isUserInteractionEnabled = needsHitTesting
-            self?.toolbarPopupHostingController?.view.isUserInteractionEnabled = needsHitTesting
+        .sink { [weak self] anyPopupVisible in
+            self?.toolbarPopupPassthroughView?.isUserInteractionEnabled = anyPopupVisible
+            self?.toolbarPopupHostingController?.view.isUserInteractionEnabled = anyPopupVisible
         }
         .store(in: &cancellables)
+    }
+
+    func updateLayerPopupAnchorFrame(from anchorView: UIView) {
+        guard let popupContainer = toolbarPopupPassthroughView else { return }
+        let frame = anchorView.convert(anchorView.bounds, to: popupContainer)
+        toolbarPopupAnchorFrames.setLayerButtonFrameInOverlay(frame)
+        if !textureLayerViewModel.isHidden {
+            textureLayerViewModel.setTargetFrame(frame)
+        }
+    }
+
+    func updatePalettePopupAnchorFrame(from anchorView: UIView) {
+        guard let popupContainer = toolbarPopupPassthroughView else { return }
+        let frame = anchorView.convert(anchorView.bounds, to: popupContainer)
+        toolbarPopupAnchorFrames.setPaletteAnchorFrameInOverlay(frame)
+        if !colorPaletteEditPopupViewModel.isHidden || !alphaPaletteEditPopupViewModel.isHidden {
+            colorPaletteEditPopupViewModel.setTargetFrame(frame)
+            alphaPaletteEditPopupViewModel.setTargetFrame(frame)
+        }
+    }
+
+    func shouldToolbarPopupOverlayReceiveTouch(at point: CGPoint) -> Bool {
+        guard let container = toolbarPopupPassthroughView else { return false }
+
+        let containerSize = container.bounds.size
+        guard containerSize.width > 0, containerSize.height > 0 else { return false }
+
+        return visibleToolbarPopupCardRects(containerSize: containerSize)
+            .contains { $0.contains(point) }
+    }
+
+    func visibleToolbarPopupCardRects(containerSize: CGSize) -> [CGRect] {
+        var rects: [CGRect] = []
+
+        if !textureLayerViewModel.isHidden {
+            rects.append(
+                textureLayerViewModel.popupRect(
+                    containerWidth: containerSize.width,
+                    containerHeight: containerSize.height,
+                    placement: .belowAnchor
+                )
+            )
+        }
+        if !colorPaletteEditPopupViewModel.isHidden {
+            rects.append(
+                colorPaletteEditPopupViewModel.popupRect(
+                    containerWidth: containerSize.width,
+                    containerHeight: containerSize.height,
+                    placement: .aboveAnchor
+                )
+            )
+        }
+        if !alphaPaletteEditPopupViewModel.isHidden {
+            rects.append(
+                alphaPaletteEditPopupViewModel.popupRect(
+                    containerWidth: containerSize.width,
+                    containerHeight: containerSize.height,
+                    placement: .aboveAnchor
+                )
+            )
+        }
+        return rects
     }
 
     func toggleTextureLayerPopup() {
         colorPaletteEditPopupViewModel.hide()
         alphaPaletteEditPopupViewModel.hide()
         if textureLayerViewModel.isHidden {
+            let frame = toolbarPopupAnchorFrames.layerButtonFrameInOverlay
+            if frame != .zero {
+                textureLayerViewModel.setTargetFrame(frame)
+            }
             textureLayerViewModel.bringToFront()
             textureLayerViewModel.show()
         } else {

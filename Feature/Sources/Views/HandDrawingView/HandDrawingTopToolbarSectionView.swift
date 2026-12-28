@@ -9,9 +9,9 @@ struct HandDrawingTopToolbarSectionView: View {
 
     @ObservedObject var viewModel: HandDrawingViewModel
 
-    @ObservedObject var anchorFrames: HandDrawingToolbarPopupAnchorFrames
-
     let actions: HandDrawingToolbarActions
+
+    let onLayerAnchorViewLaidOut: (UIView) -> Void
 
     var body: some View {
         HandDrawingTopToolbar(
@@ -48,21 +48,12 @@ struct HandDrawingTopToolbarSectionView: View {
                         systemImage: "square.3.layers.3d",
                         action: actions.onTapLayer
                     )
-                    .textureLayerPopupAnchor()
+                    .background {
+                        ToolbarPopupAnchorReporter(onLayout: onLayerAnchorViewLaidOut)
+                    }
                 ),
             ]
         )
         .allowsHitTesting(viewModel.allowsToolbarInteraction)
-        .background {
-            GeometryReader { geometry in
-                Color.clear
-                    .onPreferenceChange(TextureLayerAnchorKey.self) { anchor in
-                        guard let anchor else { return }
-                        let frame = geometry[anchor]
-                        guard anchorFrames.layerButtonFrame != frame else { return }
-                        anchorFrames.layerButtonFrame = frame
-                    }
-            }
-        }
     }
 }

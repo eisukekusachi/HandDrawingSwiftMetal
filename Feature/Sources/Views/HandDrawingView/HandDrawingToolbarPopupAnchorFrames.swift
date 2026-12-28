@@ -5,11 +5,21 @@
 import CoreGraphics
 import SwiftUI
 
-/// Popup anchor rectangles in the toolbar layout coordinate space (shared with the popup overlay host).
+/// Toolbar anchor rectangles in the popup overlay container coordinate space.
 @MainActor
 final class HandDrawingToolbarPopupAnchorFrames: ObservableObject {
 
-    @Published var layerButtonFrame: CGRect = .zero
+    @Published private(set) var layerButtonFrameInOverlay: CGRect = .zero
 
-    @Published var paletteAnchorFrame: CGRect = .zero
+    @Published private(set) var paletteAnchorFrameInOverlay: CGRect = .zero
+
+    func setLayerButtonFrameInOverlay(_ frame: CGRect) {
+        guard layerButtonFrameInOverlay != frame else { return }
+        layerButtonFrameInOverlay = frame
+    }
+
+    func setPaletteAnchorFrameInOverlay(_ frame: CGRect) {
+        guard paletteAnchorFrameInOverlay != frame else { return }
+        paletteAnchorFrameInOverlay = frame
+    }
 }

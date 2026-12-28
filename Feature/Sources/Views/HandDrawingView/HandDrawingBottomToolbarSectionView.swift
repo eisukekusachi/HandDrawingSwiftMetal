@@ -9,9 +9,9 @@ struct HandDrawingBottomToolbarSectionView: View {
 
     @ObservedObject var viewModel: HandDrawingViewModel
 
-    @ObservedObject var anchorFrames: HandDrawingToolbarPopupAnchorFrames
-
     let actions: HandDrawingToolbarActions
+
+    let onPaletteAnchorViewLaidOut: (UIView) -> Void
 
     var body: some View {
         HandDrawingBottomToolbar(
@@ -24,19 +24,9 @@ struct HandDrawingBottomToolbarSectionView: View {
             onToggleDrawingTool: actions.onToggleDrawingTool,
             onUndo: actions.onUndo,
             onRedo: actions.onRedo,
-            onPaletteItemSelect: actions.onPaletteItemSelect
+            onPaletteItemSelect: actions.onPaletteItemSelect,
+            onPaletteAnchorViewLaidOut: onPaletteAnchorViewLaidOut
         )
         .allowsHitTesting(viewModel.allowsToolbarInteraction)
-        .background {
-            GeometryReader { geometry in
-                Color.clear
-                    .onPreferenceChange(PaletteAnchorKey.self) { anchor in
-                        guard let anchor else { return }
-                        let frame = geometry[anchor]
-                        guard anchorFrames.paletteAnchorFrame != frame else { return }
-                        anchorFrames.paletteAnchorFrame = frame
-                    }
-            }
-        }
     }
 }
