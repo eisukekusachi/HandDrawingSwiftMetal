@@ -55,7 +55,6 @@ struct HandDrawingTopToolbar: View {
             ),
             AnyView(
                 IconButton(systemImage: "square.3.layers.3d")
-                    .textureLayerPopupAnchor()
             ),
         ]
     )
