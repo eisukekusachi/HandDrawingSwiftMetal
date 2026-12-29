@@ -26,6 +26,12 @@
                     <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                 </view>
+                <view contentMode="scaleToFill" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SaF-top" userLabel="TopSafeAreaFill">
+                    <color key="backgroundColor" white="1" alpha="0.80000000000000004" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SaF-bot" userLabel="BottomSafeAreaFill">
+                    <color key="backgroundColor" white="1" alpha="0.80000000000000004" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="s4f-db-5LA" userLabel="EraserDiameterView">
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
@@ -45,6 +51,14 @@
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
+                <constraint firstItem="SaF-top" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="SaF-top-lead"/>
+                <constraint firstAttribute="trailing" secondItem="SaF-top" secondAttribute="trailing" id="SaF-top-trail"/>
+                <constraint firstItem="SaF-top" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="SaF-top-top"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="top" secondItem="SaF-top" secondAttribute="bottom" id="SaF-top-bot"/>
+                <constraint firstItem="SaF-bot" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="SaF-bot-lead"/>
+                <constraint firstAttribute="trailing" secondItem="SaF-bot" secondAttribute="trailing" id="SaF-bot-trail"/>
+                <constraint firstItem="SaF-bot" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="bottom" id="SaF-bot-top"/>
+                <constraint firstAttribute="bottom" secondItem="SaF-bot" secondAttribute="bottom" id="SaF-bot-bot"/>
                 <constraint firstItem="Rri-Cz-Fww" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="3hA-PR-FpI"/>
                 <constraint firstItem="UxJ-dV-AbQ" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="4lu-2J-etw"/>
                 <constraint firstItem="s4f-db-5LA" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="Epa-wm-YYq"/>
