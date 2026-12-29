@@ -38,6 +38,9 @@ final class HandDrawingViewModel: ObservableObject {
     /// A publisher that emits a request to save the open project file
     let requestingSaveFile: PassthroughSubject<Void, Never> = .init()
 
+    /// A publisher that emits a request to save the canvas image to the photo library
+    let requestingExportImageToPhotos: PassthroughSubject<Void, Never> = .init()
+
     /// A publisher that emits a request to load a project from a zip file
     let requestingLoadFile: PassthroughSubject<URL, Never> = .init()
 
@@ -324,6 +327,10 @@ final class HandDrawingViewModel: ObservableObject {
 
     func onTapSave() {
         requestingSaveFile.send()
+    }
+
+    func onTapExportImageToPhotos() {
+        requestingExportImageToPhotos.send()
     }
 
     func onTapRename(_ index: Int, _ newName: String) {

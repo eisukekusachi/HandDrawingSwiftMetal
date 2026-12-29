@@ -48,6 +48,9 @@ struct HandDrawingTopToolbar: View {
                 )
             ),
             AnyView(
+                IconButton(systemImage: "photo")
+            ),
+            AnyView(
                 IconButton(systemImage: "folder")
             ),
             AnyView(
