@@ -4,7 +4,6 @@
 
 import PaletteView
 import SwiftUI
-import UIKit
 
 struct HandDrawingBottomToolbar: View {
 
@@ -17,7 +16,6 @@ struct HandDrawingBottomToolbar: View {
     private let onUndo: () -> Void
     private let onRedo: () -> Void
     private let onPaletteItemSelect: (Int, Bool) -> Void
-    private let onPaletteAnchorViewLaidOut: (UIView) -> Void
 
     init(
         presentation: HandDrawingBottomToolbarPresentation,
@@ -26,8 +24,7 @@ struct HandDrawingBottomToolbar: View {
         onToggleDrawingTool: @escaping () -> Void = {},
         onUndo: @escaping () -> Void = {},
         onRedo: @escaping () -> Void = {},
-        onPaletteItemSelect: @escaping (Int, Bool) -> Void = { _, _ in },
-        onPaletteAnchorViewLaidOut: @escaping (UIView) -> Void = { _ in }
+        onPaletteItemSelect: @escaping (Int, Bool) -> Void = { _, _ in }
     ) {
         self.presentation = presentation
         self._brushPalette = ObservedObject(wrappedValue: brushPalette)
@@ -36,7 +33,6 @@ struct HandDrawingBottomToolbar: View {
         self.onUndo = onUndo
         self.onRedo = onRedo
         self.onPaletteItemSelect = onPaletteItemSelect
-        self.onPaletteAnchorViewLaidOut = onPaletteAnchorViewLaidOut
     }
 
     var body: some View {
@@ -58,9 +54,11 @@ struct HandDrawingBottomToolbar: View {
                     }
                 }
             }
-            .background {
-                ToolbarPopupAnchorReporter(onLayout: onPaletteAnchorViewLaidOut)
-            }
+            .anchorPreference(
+                key: PaletteAnchorKey.self,
+                value: .bounds,
+                transform: { $0 }
+            )
             .frame(maxWidth: .infinity)
 
             HStack(spacing: 0) {
@@ -83,7 +81,10 @@ struct HandDrawingBottomToolbar: View {
         .padding(.horizontal, 8)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
-        .background(Color.white.opacity(0.8))
+        .background {
+            Color.white.opacity(0.8)
+                .ignoresSafeArea(edges: .bottom)
+        }
         .contentShape(Rectangle())
     }
 }

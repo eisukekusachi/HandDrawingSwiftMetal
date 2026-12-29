@@ -6,6 +6,7 @@
 //
 
 import CanvasView
+import Core
 import UIKit
 
 @MainActor
@@ -67,4 +68,12 @@ public struct ProjectConfiguration {
 
         return ext
     }
+}
+
+extension ProjectConfiguration {
+    @MainActor
+    public static let `default` = ProjectConfiguration(
+        fileSuffix: "zip",
+        canvasConfiguration: CanvasConfiguration(textureMinimumLength: textureMinimumLength)
+    )
 }

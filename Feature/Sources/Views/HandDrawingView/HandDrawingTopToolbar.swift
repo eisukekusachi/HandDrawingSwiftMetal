@@ -25,7 +25,10 @@ struct HandDrawingTopToolbar: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
-        .background(Color.white.opacity(0.8))
+        .background {
+            Color.white.opacity(0.8)
+                .ignoresSafeArea(edges: .top)
+        }
         .contentShape(Rectangle())
     }
 }
