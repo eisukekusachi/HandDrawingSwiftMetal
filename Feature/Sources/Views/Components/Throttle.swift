@@ -16,6 +16,15 @@ final class Throttle {
         self.delay = delay
     }
 
+    func run(_ action: () -> Void) {
+        if isLocked { return }
+        isLocked = true
+        action()
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            self?.isLocked = false
+        }
+    }
+
     func run(_ button: UIButton, _ action: () -> Void) {
         run([button], action)
     }

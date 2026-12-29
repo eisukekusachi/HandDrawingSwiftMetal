@@ -14,17 +14,7 @@
                 <outlet property="baseView" destination="Rri-Cz-Fww" id="uqQ-av-Sq0"/>
                 <outlet property="brushDiameterView" destination="UxJ-dV-AbQ" id="bsG-sU-Tdc"/>
                 <outlet property="eraserDiameterView" destination="s4f-db-5LA" id="moF-b6-DPQ"/>
-                <outlet property="brushPaletteView" destination="450-qS-bWU" id="Uhd-6C-8eF"/>
-                <outlet property="drawingToolButton" destination="5LT-Wg-ht9" id="dK3-Ho-3Nb"/>
-                <outlet property="eraserPaletteView" destination="gZx-i3-2bH" id="DeH-vJ-8z5"/>
-                <outlet property="exportImageButton" destination="ioX-rL-sY3" id="eAt-Cd-vUS"/>
-                <outlet property="layerButton" destination="RSE-Ca-Pvz" id="dIw-HO-d4T"/>
-                <outlet property="clearCanvasButton" destination="Clr-Ca-nvs" id="Clr-Ca-out"/>
-                <outlet property="loadButton" destination="4Ve-sD-YOE" id="xqZ-2r-6f6"/>
-                <outlet property="redoButton" destination="UCl-eJ-tD6" id="kxf-0N-cn7"/>
-                <outlet property="resetTransformButton" destination="IVg-Dj-hIn" id="dWm-1g-ASc"/>
-                <outlet property="saveButton" destination="Ugs-EZ-K7D" id="HVF-Y2-eRP"/>
-                <outlet property="undoButton" destination="7Ib-t7-xwq" id="yhi-6f-YLD"/>
+                <outlet property="toolbarChromeHostView" destination="TBr-Chr-Hst" id="TBr-Chr-out"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -36,153 +26,57 @@
                     <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IVg-Dj-hIn">
-                    <rect key="frame" x="16.000000000000007" y="117.99999999999999" width="113.66666666666669" height="34.333333333333329"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Angle: 0.0"/>
-                </button>
-                <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="P50-DK-emi">
-                    <rect key="frame" x="175.66666666666663" y="117.99999999999999" width="201.33333333333337" height="34.333333333333329"/>
-                    <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RSE-Ca-Pvz">
-                            <rect key="frame" x="0.0" y="0.0" width="51" height="34.333333333333336"/>
-                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                            <buttonConfiguration key="configuration" style="plain" image="square.3.layers.3d" catalog="system"/>
-                        </button>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Clr-Ca-nvs">
-                            <rect key="frame" x="51" y="0.0" width="48" height="34.333333333333336"/>
-                            <buttonConfiguration key="configuration" style="plain" image="trash" catalog="system"/>
-                        </button>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ioX-rL-sY3">
-                            <rect key="frame" x="99" y="0.0" width="54.666666666666657" height="34.333333333333336"/>
-                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                            <state key="normal" image="photo" catalog="system"/>
-                            <buttonConfiguration key="configuration" style="plain" image="photo" catalog="system"/>
-                        </button>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ugs-EZ-K7D">
-                            <rect key="frame" x="153.66666666666669" y="0.0" width="44" height="34.333333333333336"/>
-                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                            <buttonConfiguration key="configuration" style="plain" image="document.fill" catalog="system"/>
-                        </button>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4Ve-sD-YOE">
-                            <rect key="frame" x="197.66666666666669" y="0.0" width="47.333333333333343" height="34.333333333333336"/>
-                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                            <buttonConfiguration key="configuration" style="plain" image="folder" catalog="system"/>
-                        </button>
-                    </subviews>
-                </stackView>
+                <view contentMode="scaleToFill" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SaF-top" userLabel="TopSafeAreaFill">
+                    <color key="backgroundColor" white="1" alpha="0.80000000000000004" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SaF-bot" userLabel="BottomSafeAreaFill">
+                    <color key="backgroundColor" white="1" alpha="0.80000000000000004" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="s4f-db-5LA" userLabel="EraserDiameterView">
-                    <rect key="frame" x="0.0" y="59" width="44" height="637"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="44" id="6ok-UP-3hK"/>
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UxJ-dV-AbQ" userLabel="BrushDiameterView">
-                    <rect key="frame" x="0.0" y="59" width="44" height="637"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="44" id="eVt-lc-xIh"/>
                     </constraints>
                 </view>
-                <stackView opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="w1G-k3-kW5" userLabel="UndoStackView">
-                    <rect key="frame" x="289" y="745" width="96" height="34.333333333333371"/>
-                    <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="999" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="999" verticalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7Ib-t7-xwq">
-                            <rect key="frame" x="0.0" y="0.0" width="49" height="34.333333333333336"/>
-                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                            <state key="normal" image="arrow.uturn.backward.square" catalog="system"/>
-                            <buttonConfiguration key="configuration" style="plain" image="arrow.uturn.backward.square" catalog="system"/>
-                        </button>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="1000" verticalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UCl-eJ-tD6">
-                            <rect key="frame" x="49" y="0.0" width="47" height="34.333333333333336"/>
-                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                            <state key="normal" image="arrow.uturn.forward.square" catalog="system"/>
-                            <buttonConfiguration key="configuration" style="plain" image="arrow.uturn.forward.square" catalog="system"/>
-                        </button>
-                    </subviews>
-                    <color key="backgroundColor" white="1" alpha="0.014167033450704225" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="96" id="7q1-tn-YPt"/>
-                    </constraints>
-                    <userDefinedRuntimeAttributes>
-                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                            <integer key="value" value="8"/>
-                        </userDefinedRuntimeAttribute>
-                    </userDefinedRuntimeAttributes>
-                </stackView>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="59x-cS-eat" userLabel="ContentView">
-                    <rect key="frame" x="68" y="746" width="213" height="32"/>
-                    <subviews>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="450-qS-bWU">
-                            <rect key="frame" x="0.0" y="0.0" width="213" height="32"/>
-                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        </view>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gZx-i3-2bH">
-                            <rect key="frame" x="0.0" y="0.0" width="213" height="32"/>
-                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        </view>
-                    </subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TBr-Chr-Hst" userLabel="ToolbarChromeHost" customClass="PassthroughRootHostingView" customModule="Feature">
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <constraints>
-                        <constraint firstItem="450-qS-bWU" firstAttribute="leading" secondItem="59x-cS-eat" secondAttribute="leading" id="0Ys-Pt-IeP"/>
-                        <constraint firstItem="450-qS-bWU" firstAttribute="top" secondItem="59x-cS-eat" secondAttribute="top" id="8Ns-uX-V1L"/>
-                        <constraint firstAttribute="trailing" secondItem="gZx-i3-2bH" secondAttribute="trailing" id="BdR-Be-Jco"/>
-                        <constraint firstAttribute="bottom" secondItem="gZx-i3-2bH" secondAttribute="bottom" id="C5p-XF-iZP"/>
-                        <constraint firstAttribute="height" priority="750" constant="32" id="IFB-nU-GUb"/>
-                        <constraint firstAttribute="trailing" secondItem="450-qS-bWU" secondAttribute="trailing" id="Pk1-ts-ojd"/>
-                        <constraint firstItem="gZx-i3-2bH" firstAttribute="leading" secondItem="59x-cS-eat" secondAttribute="leading" id="PxN-fy-CC8"/>
-                        <constraint firstAttribute="bottom" secondItem="450-qS-bWU" secondAttribute="bottom" id="gnn-TM-lsC"/>
-                        <constraint firstItem="gZx-i3-2bH" firstAttribute="top" secondItem="59x-cS-eat" secondAttribute="top" id="lWH-jR-1vZ"/>
-                        <constraint firstAttribute="width" relation="lessThanOrEqual" constant="250" id="xuK-IF-5BV"/>
-                    </constraints>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5LT-Wg-ht9" userLabel="DrawingToolButton">
-                    <rect key="frame" x="16" y="740" width="44" height="44"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="44" id="EnK-FW-Nkg"/>
-                        <constraint firstAttribute="height" constant="44" id="sUD-Pe-cqd"/>
-                    </constraints>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain"/>
-                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
-                <constraint firstItem="UxJ-dV-AbQ" firstAttribute="bottom" secondItem="5LT-Wg-ht9" secondAttribute="top" id="1ki-Ki-Gw5"/>
-                <constraint firstItem="UxJ-dV-AbQ" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="1ki-Ki-Gw6"/>
+                <constraint firstItem="SaF-top" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="SaF-top-lead"/>
+                <constraint firstAttribute="trailing" secondItem="SaF-top" secondAttribute="trailing" id="SaF-top-trail"/>
+                <constraint firstItem="SaF-top" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="SaF-top-top"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="top" secondItem="SaF-top" secondAttribute="bottom" id="SaF-top-bot"/>
+                <constraint firstItem="SaF-bot" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="SaF-bot-lead"/>
+                <constraint firstAttribute="trailing" secondItem="SaF-bot" secondAttribute="trailing" id="SaF-bot-trail"/>
+                <constraint firstItem="SaF-bot" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="bottom" id="SaF-bot-top"/>
+                <constraint firstAttribute="bottom" secondItem="SaF-bot" secondAttribute="bottom" id="SaF-bot-bot"/>
                 <constraint firstItem="Rri-Cz-Fww" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="3hA-PR-FpI"/>
                 <constraint firstItem="UxJ-dV-AbQ" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="4lu-2J-etw"/>
-                <constraint firstItem="w1G-k3-kW5" firstAttribute="leading" secondItem="59x-cS-eat" secondAttribute="trailing" priority="999" constant="8" id="BfW-B7-6aH"/>
-                <constraint firstItem="w1G-k3-kW5" firstAttribute="centerY" secondItem="5LT-Wg-ht9" secondAttribute="centerY" id="E8G-aa-3GT"/>
                 <constraint firstItem="s4f-db-5LA" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="Epa-wm-YYq"/>
                 <constraint firstAttribute="trailing" secondItem="Rri-Cz-Fww" secondAttribute="trailing" id="GBO-3G-gPJ"/>
                 <constraint firstItem="Rri-Cz-Fww" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="GzD-nN-Z2I"/>
-                <constraint firstItem="IVg-Dj-hIn" firstAttribute="centerY" secondItem="P50-DK-emi" secondAttribute="centerY" id="IJP-iX-eIY"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="5LT-Wg-ht9" secondAttribute="bottom" id="JUX-Jd-dHq"/>
-                <constraint firstItem="P50-DK-emi" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="ZLC-p5-E1x"/>
-                <constraint firstItem="5LT-Wg-ht9" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="16" id="aM2-7s-yDd"/>
-                <constraint firstItem="59x-cS-eat" firstAttribute="centerY" secondItem="5LT-Wg-ht9" secondAttribute="centerY" id="f73-fO-sl7"/>
-                <constraint firstItem="IVg-Dj-hIn" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="16" id="fM0-qC-Agx"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="P50-DK-emi" secondAttribute="trailing" constant="16" id="gUB-QZ-nmC"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="w1G-k3-kW5" secondAttribute="trailing" constant="8" id="jZ6-yZ-QRD"/>
-                <constraint firstItem="59x-cS-eat" firstAttribute="leading" secondItem="5LT-Wg-ht9" secondAttribute="trailing" constant="8" id="kxp-6s-qsY"/>
+                <constraint firstItem="TBr-Chr-Hst" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="TBr-lead"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="TBr-Chr-Hst" secondAttribute="trailing" id="TBr-trail"/>
+                <constraint firstItem="TBr-Chr-Hst" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="TBr-top"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="TBr-Chr-Hst" secondAttribute="bottom" id="TBr-bottom"/>
+                <constraint firstItem="UxJ-dV-AbQ" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="dia-top-brush"/>
+                <constraint firstItem="s4f-db-5LA" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="dia-top-eraser"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="UxJ-dV-AbQ" secondAttribute="bottom" constant="60" id="dia-bot-brush"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="s4f-db-5LA" secondAttribute="bottom" constant="60" id="dia-bot-eraser"/>
                 <constraint firstAttribute="bottom" secondItem="Rri-Cz-Fww" secondAttribute="bottom" id="npb-fh-cuo"/>
-                <constraint firstItem="s4f-db-5LA" firstAttribute="bottom" secondItem="5LT-Wg-ht9" secondAttribute="top" id="uNl-Qs-2Na"/>
-                <constraint firstItem="s4f-db-5LA" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="uNl-Qs-2Nb"/>
             </constraints>
-            <point key="canvasLocation" x="90.839694656488547" y="20.422535211267608"/>
         </view>
     </objects>
     <resources>
-        <image name="arrow.uturn.backward.square" catalog="system" width="128" height="114"/>
-        <image name="arrow.uturn.forward.square" catalog="system" width="128" height="114"/>
-        <image name="folder" catalog="system" width="128" height="94"/>
-        <image name="photo" catalog="system" width="128" height="93"/>
-        <image name="trash" catalog="system" width="117" height="128"/>
-        <image name="square.3.layers.3d" catalog="system" width="128" height="125"/>
-        <image name="document.fill" catalog="system" width="115" height="128"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

@@ -7,6 +7,7 @@ import Combine
 import Core
 import FileView
 import Metal
+import SwiftUI
 import TextureLayerView
 import UIKit
 
@@ -75,6 +76,22 @@ final class HandDrawingViewModel: ObservableObject {
     /// Updates the canvas and drawing components after project state changes.
     private(set) var onCanvasUpdate: (@MainActor () async throws -> Void)?
 
+    @Published private(set) var canvasTransform: CGAffineTransform = .identity
+
+    @Published private(set) var undoRedoButtonState: UndoRedoButtonState = .init()
+
+    @Published private(set) var allowsToolbarInteraction: Bool = true
+
+    @Published private(set) var isFileListReady: Bool = false
+
+    var hasSavedFiles: Bool {
+        !fileList.items.isEmpty
+    }
+
+    var resetZoomToolbarPresentation: ResetZoomToolbarPresentation {
+        ResetZoomToolbarPresentation(matrix: canvasTransform)
+    }
+
     private var cancellables = Set<AnyCancellable>()
 
     init(
@@ -88,6 +105,36 @@ final class HandDrawingViewModel: ObservableObject {
         self.undoableTextureLayers = .init(repository: dependencies.localTextureFileRepository)
 
         self.fileList.objectWillChange
+            .sink { [weak self] _ in
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+
+        project.objectWillChange
+            .sink { [weak self] _ in
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+
+        drawingTool.objectWillChange
+            .sink { [weak self] _ in
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+
+        brushPalette.objectWillChange
+            .sink { [weak self] _ in
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+
+        eraserPalette.objectWillChange
+            .sink { [weak self] _ in
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+
+        undoableTextureLayers.objectWillChange
             .sink { [weak self] _ in
                 self?.objectWillChange.send()
             }
@@ -141,6 +188,22 @@ final class HandDrawingViewModel: ObservableObject {
 
     func onTapClearCanvas() {
         requestingClearCanvas.send()
+    }
+
+    func updateUndoRedoButtonState(_ state: UndoRedoButtonState) {
+        undoRedoButtonState = state
+    }
+
+    func setAllowsToolbarInteraction(_ allows: Bool) {
+        allowsToolbarInteraction = allows
+    }
+
+    func updateCanvasTransform(_ matrix: CGAffineTransform) {
+        canvasTransform = matrix
+    }
+
+    func setFileListReady() {
+        isFileListReady = true
     }
 }
 
