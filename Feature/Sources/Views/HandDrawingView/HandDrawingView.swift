@@ -84,6 +84,12 @@ public struct HandDrawingView: View {
                         ),
                         AnyView(
                             IconButton(
+                                systemImage: "photo",
+                                action: { viewModel.onTapExportImageToPhotos() }
+                            )
+                        ),
+                        AnyView(
+                            IconButton(
                                 systemImage: "folder",
                                 isGrayedOut: !(isFileListReady && viewModel.hasSavedFiles),
                                 action: { openFileView() }

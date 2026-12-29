@@ -358,6 +358,24 @@ struct HandDrawingViewRepresentable: UIViewRepresentable {
                 }
                 .store(in: &cancellables)
 
+            viewModel.requestingExportImageToPhotos
+                .sink { [weak self, weak viewModel] in
+                    Task { @MainActor [weak self, weak viewModel] in
+                        guard
+                            let canvasView = self?.canvasView,
+                            let viewModel,
+                            let image = canvasView.canvasTexture?.uiImage
+                        else { return }
+                        do {
+                            try await PhotosAlbumImage.save(image)
+                            viewModel.showToast(.success)
+                        } catch {
+                            viewModel.showError(error)
+                        }
+                    }
+                }
+                .store(in: &cancellables)
+
             viewModel.requestingLoadFile
                 .sink { [weak self, weak viewModel] zipFileURL in
                     viewModel?.showActivityIndicator(true)
