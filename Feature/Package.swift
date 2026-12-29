@@ -40,8 +40,6 @@ let package = Package(
             path: "Sources",
             resources: [
                 .process("Resources"),
-                .process("Views/HandDrawingView/HandDrawingViewController.xib"),
-                .process("Views/HandDrawingView/HandDrawingContentView.xib"),
             ],
             swiftSettings: [
                 .swiftLanguageMode(.v5)

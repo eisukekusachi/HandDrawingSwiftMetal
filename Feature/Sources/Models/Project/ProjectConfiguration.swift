@@ -6,19 +6,19 @@
 //
 
 import CanvasView
+import Core
 import UIKit
 
-@MainActor
 public struct ProjectConfiguration {
     /// File extension used when saving a file
-    public let fileSuffix: String
+    let fileSuffix: String
 
     /// Thumbnail file name stored inside a project zip
-    public let thumbnailFileName: String
+    let thumbnailFileName: String
 
-    public let undoCount: Int
+    let undoCount: Int
 
-    public let canvasConfiguration: CanvasConfiguration
+    let canvasConfiguration: CanvasConfiguration
 
     public init(
         fileSuffix: String = "",
@@ -67,4 +67,12 @@ public struct ProjectConfiguration {
 
         return ext
     }
+}
+
+extension ProjectConfiguration {
+    @MainActor
+    public static let `default` = ProjectConfiguration(
+        fileSuffix: "zip",
+        canvasConfiguration: CanvasConfiguration(textureMinimumLength: textureMinimumLength)
+    )
 }
