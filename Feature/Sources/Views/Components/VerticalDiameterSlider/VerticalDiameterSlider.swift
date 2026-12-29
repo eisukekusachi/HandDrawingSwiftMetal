@@ -40,6 +40,7 @@ struct VerticalDiameterSlider: View {
                 maxHeight: .infinity,
                 alignment: .bottomLeading
             )
+            .environment(\.colorScheme, .light)
         }
     }
 }
